@@ -1,17 +1,22 @@
 var searchData=
 [
-  ['data_0',['data',['../classtinyredis_1_1RedisArg.html#ad12d4b26f20dbd591da48dab3d204e72',1,'tinyredis::RedisArg::data()'],['../classtinyredis_1_1RespRequestParser.html#ab7c4b574acb2ddb78630b4755d68bf49af6068daa29dbb05a7ead1e3b5a48bbee',1,'tinyredis::RespRequestParser::Data'],['../structtinyredis_1_1RedisLocalConnection_1_1Output.html#a0c40586fdde39b88fa7f590277f822ab',1,'tinyredis::RedisLocalConnection::Output::data']]],
+  ['data_0',['data',['../classtinyredis_1_1RedisArg.html#ad12d4b26f20dbd591da48dab3d204e72',1,'tinyredis::RedisArg::data()'],['../classtinyredis_1_1RespRequestParser.html#ab7c4b574acb2ddb78630b4755d68bf49af6068daa29dbb05a7ead1e3b5a48bbee',1,'tinyredis::RespRequestParser::Data'],['../structtinyredis_1_1RedisLocalConnection_1_1Output.html#ab68070b6b8bd16c2844d26186f665dec',1,'tinyredis::RedisLocalConnection::Output::data']]],
   ['database_1',['database',['../classtinyredis_1_1RedisServer.html#ac4c4839c9905cd3b1ef1eb61d51f384b',1,'tinyredis::RedisServer']]],
   ['dataend_2',['DataEnd',['../classtinyredis_1_1RespRequestParser.html#ab7c4b574acb2ddb78630b4755d68bf49a6891531d1ec9133d55c9194bb09485f4',1,'tinyredis::RespRequestParser']]],
   ['db_3',['db',['../classtinyredis_1_1RedisConnection.html#a443c4f34418573b6a36fb2f59be7d3ee',1,'tinyredis::RedisConnection::db'],['../classtinyredis_1_1RedisServer.html#ae20ddf4247e2b444e1a61402df5187f4',1,'tinyredis::RedisServer::db']]],
   ['dbsize_4',['dbSize',['../classtinyredis_1_1RedisClient.html#a55f6fdbb0973a52998c4ebf080f10794',1,'tinyredis::RedisClient']]],
   ['deallocate_5',['deallocate',['../structtinyredis_1_1RedisPSRAMAllocator.html#af9d1f3cbe9d07d1691f65a950b692ace',1,'tinyredis::RedisPSRAMAllocator::deallocate()'],['../structtinyredis_1_1RedisAllocator.html#a6b52d2116d5493199a78f8c4c07884ac',1,'tinyredis::RedisAllocator::deallocate()']]],
   ['decr_6',['decr',['../classtinyredis_1_1RedisClient.html#ad6e9104900b70ff046724ed2ed85c4db',1,'tinyredis::RedisClient']]],
-  ['del_7',['del',['../classtinyredis_1_1RedisClient.html#a62fd3662fb6211634905094bf4c75559',1,'tinyredis::RedisClient']]],
-  ['denyoom_8',['DenyOom',['../classtinyredis_1_1RedisDatabase.html#aefdbc04e79cdc6b2d9d0652995f91f79a0ee2f23245b03a6680163155ff8995f1',1,'tinyredis::RedisDatabase']]],
-  ['destroy_9',['destroy',['../classtinyredis_1_1RedisValue.html#a18158af1831b69da5c6092ab433f2318',1,'tinyredis::RedisValue']]],
-  ['directory_10',['directory',['../classtinyredis_1_1RedisFileStorage.html#a3c3bcb9598cc6aa3c3f6e3c66ee54fd2',1,'tinyredis::RedisFileStorage']]],
-  ['disconnect_11',['disconnect',['../classtinyredis_1_1RedisClient.html#ae588fba29304135dcad254e6b82419d8',1,'tinyredis::RedisClient::disconnect()'],['../classtinyredis_1_1RedisServer.html#a43c7a9b6908f78d031912ace0c060772',1,'tinyredis::RedisServer::disconnect()']]],
-  ['documentation_12',['Documentation',['../index.html#autotoc_md1',1,'']]],
-  ['doloop_13',['doloop',['../classtinyredis_1_1RedisClient.html#a8f75c38eb15865a16983f9c815e54d79',1,'tinyredis::RedisClient::doLoop()'],['../classtinyredis_1_1RedisDatabase.html#a05fc37287119b9ea2378e1da0e03c0a2',1,'tinyredis::RedisDatabase::doLoop()'],['../classtinyredis_1_1RedisServer.html#a773d494ac1dc154746a8bba6da80d57b',1,'tinyredis::RedisServer::doLoop()']]]
+  ['defaultvalue_7',['defaultValue',['../classtinyredis_1_1RedisValue.html#a29ffe0d4c72a5d29bf6e8ef81f4c0a21',1,'tinyredis::RedisValue']]],
+  ['del_8',['del',['../classtinyredis_1_1RedisClient.html#a62fd3662fb6211634905094bf4c75559',1,'tinyredis::RedisClient']]],
+  ['delta_9',['Delta',['../classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b',1,'tinyredis::RedisKey']]],
+  ['denyoom_10',['DenyOom',['../classtinyredis_1_1RedisDatabase.html#aefdbc04e79cdc6b2d9d0652995f91f79a0ee2f23245b03a6680163155ff8995f1',1,'tinyredis::RedisDatabase']]],
+  ['destroy_11',['destroy',['../classtinyredis_1_1StoredValue.html#ac24a7ab5c6f8be19662f3fbfaa76caa7',1,'tinyredis::StoredValue']]],
+  ['difference_12',['difference',['../classtinyredis_1_1RedisSet.html#ac13cb117164b821306f549fdd18e2ab2',1,'tinyredis::RedisSet']]],
+  ['difference_5ftype_13',['difference_type',['../classtinyredis_1_1RedisIterator.html#adcf1e9cb261159a91bc830466ddb5a10',1,'tinyredis::RedisIterator']]],
+  ['directory_14',['directory',['../classtinyredis_1_1RedisFileStorage.html#a3c3bcb9598cc6aa3c3f6e3c66ee54fd2',1,'tinyredis::RedisFileStorage']]],
+  ['discard_15',['discard',['../classtinyredis_1_1RedisTransaction.html#a0f0c5420d2f41cf5c24409f1f5ba6996',1,'tinyredis::RedisTransaction']]],
+  ['disconnect_16',['disconnect',['../classtinyredis_1_1RedisClient.html#ae588fba29304135dcad254e6b82419d8',1,'tinyredis::RedisClient::disconnect()'],['../classtinyredis_1_1RedisServer.html#a43c7a9b6908f78d031912ace0c060772',1,'tinyredis::RedisServer::disconnect()']]],
+  ['documentation_17',['Documentation',['../index.html#autotoc_md2',1,'']]],
+  ['doloop_18',['doloop',['../classtinyredis_1_1RedisTopic.html#ae528399f71042508bbe6dd6830f5c2ec',1,'tinyredis::RedisTopic::doLoop()'],['../classtinyredis_1_1RedisClient.html#a8f75c38eb15865a16983f9c815e54d79',1,'tinyredis::RedisClient::doLoop()'],['../classtinyredis_1_1RedisDatabase.html#a05fc37287119b9ea2378e1da0e03c0a2',1,'tinyredis::RedisDatabase::doLoop()'],['../classtinyredis_1_1RedisServer.html#a773d494ac1dc154746a8bba6da80d57b',1,'tinyredis::RedisServer::doLoop()']]]
 ];

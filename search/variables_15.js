@@ -1,4 +1,7 @@
 var searchData=
 [
-  ['xx_0',['xx',['../structtinyredis_1_1RedisZSetCommands_1_1ZAddOptions.html#adff73b09cd0beb902ce58e79297b5577',1,'tinyredis::RedisZSetCommands::ZAddOptions']]]
+  ['watchchanged_0',['watchChanged',['../structtinyredis_1_1RedisSession.html#a9871b536ab14494488166db4faf4ebfa',1,'tinyredis::RedisSession']]],
+  ['watched_1',['watched',['../structtinyredis_1_1RedisSession.html#a80d6802108a20d6c8cd77076cec94026',1,'tinyredis::RedisSession']]],
+  ['writedelay_2',['writeDelay',['../classtinyredis_1_1RedisStore.html#af623e05c9337bfbd4f266564b355d26d',1,'tinyredis::RedisStore']]],
+  ['writer_3',['writer',['../classtinyredis_1_1RedisClient.html#a286c0280ed13fa5ef3134fcd58e43057',1,'tinyredis::RedisClient::writer'],['../classtinyredis_1_1RedisConnection.html#a91a2d189fff7f82e6248851834d90411',1,'tinyredis::RedisConnection::writer']]]
 ];

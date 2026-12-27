@@ -7,5 +7,5 @@ var searchData=
   ['zrange_4',['zrange',['../classtinyredis_1_1RedisClient.html#a6dfda47687b399e8073b6d6571b26c0d',1,'tinyredis::RedisClient']]],
   ['zrem_5',['zrem',['../classtinyredis_1_1RedisClient.html#a05e2c28905eaeb179d90748964c75df7',1,'tinyredis::RedisClient']]],
   ['zscore_6',['zscore',['../classtinyredis_1_1RedisClient.html#a09f66a396b9003bc86a34b25c61f0446',1,'tinyredis::RedisClient']]],
-  ['zset_7',['zset',['../classtinyredis_1_1RedisValue.html#a9bfc1cceb7338345efd41e8ca2a88f46',1,'tinyredis::RedisValue::zset()'],['../namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0cae53b9d34dac3ff7577164bc010d91373',1,'tinyredis::ZSet']]]
+  ['zset_7',['zset',['../classtinyredis_1_1StoredValue.html#aa8958703d9ba725e0d9f673e2836a99e',1,'tinyredis::StoredValue::zset()'],['../namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0cae53b9d34dac3ff7577164bc010d91373',1,'tinyredis::ZSet']]]
 ];

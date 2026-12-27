@@ -1,9 +1,12 @@
 var searchData=
 [
-  ['zadd_0',['zadd',['../classtinyredis_1_1RedisClient.html#a9ba30289080acf19c0bd82cd463ca485',1,'tinyredis::RedisClient']]],
-  ['zcard_1',['zcard',['../classtinyredis_1_1RedisClient.html#aa93d8777950500d4cef3e0cec961576e',1,'tinyredis::RedisClient']]],
-  ['zrange_2',['zrange',['../classtinyredis_1_1RedisClient.html#a6dfda47687b399e8073b6d6571b26c0d',1,'tinyredis::RedisClient']]],
-  ['zrem_3',['zrem',['../classtinyredis_1_1RedisClient.html#a05e2c28905eaeb179d90748964c75df7',1,'tinyredis::RedisClient']]],
-  ['zscore_4',['zscore',['../classtinyredis_1_1RedisClient.html#a09f66a396b9003bc86a34b25c61f0446',1,'tinyredis::RedisClient']]],
-  ['zset_5',['zset',['../classtinyredis_1_1RedisValue.html#a9bfc1cceb7338345efd41e8ca2a88f46',1,'tinyredis::RedisValue']]]
+  ['watch_0',['watch',['../classtinyredis_1_1RedisTransaction.html#a64789a8aa1bd85a99f0e32c166ab0e1e',1,'tinyredis::RedisTransaction::watch(const RedisArg &amp;key)'],['../classtinyredis_1_1RedisTransaction.html#a2d01186f1040784e19df35218a4512ab',1,'tinyredis::RedisTransaction::watch(const Collection &amp;collection) -&gt; decltype(collection.lastError(), bool())']]],
+  ['write_1',['write',['../structtinyredis_1_1RedisFileStorage_1_1Counter.html#ad3bced994118fd4f303d4291a09cbf61',1,'tinyredis::RedisFileStorage::Counter::write()'],['../structtinyredis_1_1RedisFileStorage_1_1FileSink.html#ad9d4bb53b2edbfff46c4eb46542b03b8',1,'tinyredis::RedisFileStorage::FileSink::write()'],['../classtinyredis_1_1RedisLocalConnection.html#a843899d80562a8da4167d86a86a4b057',1,'tinyredis::RedisLocalConnection::write(uint8_t c) override'],['../classtinyredis_1_1RedisLocalConnection.html#a336b9771f94a066861f4cd3d553af86b',1,'tinyredis::RedisLocalConnection::write(const uint8_t *data, size_t len) override'],['../structtinyredis_1_1RedisLocalConnection_1_1Output.html#a4cca19c8e217822c49ca9ac1b98eb86f',1,'tinyredis::RedisLocalConnection::Output::write(uint8_t c) override'],['../structtinyredis_1_1RedisLocalConnection_1_1Output.html#a8cb350e06aabab8da3b78d7f508d02fa',1,'tinyredis::RedisLocalConnection::Output::write(const uint8_t *buffer, size_t len) override'],['../structtinyredis_1_1RedisSerializer.html#a0fffe98450625f63137f1e47cac21253',1,'tinyredis::RedisSerializer::write()']]],
+  ['writeall_2',['writeAll',['../classtinyredis_1_1RedisStore.html#aa9ef0752bdd21eb9881672610ddec92d',1,'tinyredis::RedisStore']]],
+  ['writefield_3',['writeField',['../classtinyredis_1_1RedisHashCommands.html#a4b66fb9f794cfc6dedf0b6e3022254fb',1,'tinyredis::RedisHashCommands']]],
+  ['writefile_4',['writeFile',['../structtinyredis_1_1RedisFileStorage_1_1FileSink.html#a3f3109358a3d1f00b9511848fd6e6f36',1,'tinyredis::RedisFileStorage::FileSink']]],
+  ['writescore_5',['writeScore',['../classtinyredis_1_1RedisZSetCommands.html#a02adb13acb92df2064221c3867887f34',1,'tinyredis::RedisZSetCommands']]],
+  ['writestring_6',['writeString',['../classtinyredis_1_1RedisStringCommands.html#a368c24d129393e91bd34fe0608567ca7',1,'tinyredis::RedisStringCommands']]],
+  ['writetext_7',['writeText',['../structtinyredis_1_1RedisSerializer.html#ab9ef2c479e6f086c016c0a93240621c7',1,'tinyredis::RedisSerializer']]],
+  ['wrongargs_8',['wrongArgs',['../classtinyredis_1_1RedisStore.html#a0c85658b6f4dc9d301f6ad0ecf6be6a9',1,'tinyredis::RedisStore']]]
 ];

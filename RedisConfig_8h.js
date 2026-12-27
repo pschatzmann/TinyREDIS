@@ -1,6 +1,7 @@
 var RedisConfig_8h =
 [
     [ "REDIS_ALLOCATOR", "RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0", null ],
+    [ "REDIS_COLLECTION_PAGE", "RedisConfig_8h.html#af8ff8479cb16392b9f7e92eb4a756538", null ],
     [ "REDIS_COMPATIBLE_VERSION", "RedisConfig_8h.html#ae3ea67e5f98a203039fe8b30af53c716", null ],
     [ "REDIS_DESKTOP", "RedisConfig_8h.html#af77b3a33a710a9b5ebff5e879e031eb1", null ],
     [ "REDIS_IDLE_DELAY", "RedisConfig_8h.html#acf8b7535ece4d0cdf704b5ab9c8a5f32", null ],

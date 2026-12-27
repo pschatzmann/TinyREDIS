@@ -25,9 +25,10 @@
 var NAVTREE =
 [
   [ "TinyREDIS", "index.html", [
-    [ "Documentation", "index.html#autotoc_md1", null ],
-    [ "Installation", "index.html#autotoc_md2", null ],
-    [ "License", "index.html#autotoc_md3", null ],
+    [ "STL Inspired Collection Classes", "index.html#autotoc_md1", null ],
+    [ "Documentation", "index.html#autotoc_md2", null ],
+    [ "Installation", "index.html#autotoc_md3", null ],
+    [ "License", "index.html#autotoc_md4", null ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
       [ "Namespace Members", "namespacemembers.html", [
@@ -65,17 +66,23 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "RedisAllocator_8h.html",
-"classtinyredis_1_1RedisClient.html#a98351921613de5afd5162f4fdd4cb70e",
-"classtinyredis_1_1RedisDatabase.html#a6c251503eab130056c5f9af983427aed",
-"classtinyredis_1_1RedisFileStorage.html",
-"classtinyredis_1_1RedisKeyCommands.html#a2a996f09950acb8c036d185ddf583f58",
-"classtinyredis_1_1RedisListCommands.html#aa9ef0752bdd21eb9881672610ddec92d",
-"classtinyredis_1_1RedisSetCommands.html#a3f225821733a9055367a50e9ab4c2a53",
-"classtinyredis_1_1RedisStore.html#aa477291cb84108bbc8e1a681d672369a",
-"classtinyredis_1_1RedisValue.html#ac383eeb28c51853ecd0fedbc8b41c05c",
-"classtinyredis_1_1RedisZSetCommands.html#ac850170dca194562c8cb1ee3f2d2e25f",
-"namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0cae53b9d34dac3ff7577164bc010d91373",
-"structtinyredis_1_1RedisZSetCommands_1_1ZAddOptions.html#a7f6e0a046304dd9681092c89d6926f8b"
+"classtinyredis_1_1RedisBitset.html#af4dbbb4cb21d02a8485c2ad5de7cbeb4",
+"classtinyredis_1_1RedisConnection.html#a771dc73d30026e663565e6b29f679fd0",
+"classtinyredis_1_1RedisDatabase.html#aa589ca5d19f78971a3f824e3cdecedf5",
+"classtinyredis_1_1RedisDeque.html#aadf8c0d611f2615d4ff5e40137e13154",
+"classtinyredis_1_1RedisHashCommands.html#ae298fbfd8dd1c9083b1812cc041ef356",
+"classtinyredis_1_1RedisListBase.html#a2fa00b611514b79aa11cfc9fa224f637",
+"classtinyredis_1_1RedisListCommands.html#ae298fbfd8dd1c9083b1812cc041ef356",
+"classtinyredis_1_1RedisPriorityQueue.html#aebbcc28f71578a65fa5437d96f8e650e",
+"classtinyredis_1_1RedisRingBuffer.html#ae51acc7bdf76e906ed075c629a4c523c",
+"classtinyredis_1_1RedisSetCommands.html#a679498ed8dcc343b0d5061a26c0674bc",
+"classtinyredis_1_1RedisStorage.html",
+"classtinyredis_1_1RedisStringCommands.html#a1a2a65841db6d9d5ab82d53dfc01268d",
+"classtinyredis_1_1RedisValue.html#a7c7447a034b978157a1a3dd2545bb66b",
+"classtinyredis_1_1RedisZSetCommands.html#a3e4901cf358a34732ad9e6cb15a4de15",
+"classtinyredis_1_1RespRequestParser.html#ae763e8dd3b9c455493bf4f987d2ae17da902b0d55fddef6f8d651fe1035b7d4bd",
+"redis_2RedisServer_8h_source.html",
+"structtinyredis_1_1StoredKey.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

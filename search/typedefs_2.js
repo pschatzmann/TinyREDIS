@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['handler_0',['Handler',['../classtinyredis_1_1RedisDatabase.html#a9cbd325b25846e01ca5cdffd69ef73e8',1,'tinyredis::RedisDatabase']]]
+  ['filetype_0',['FileType',['../classtinyredis_1_1RedisFileStorage.html#addddc1f93404e4b7f448df40aaeac642',1,'tinyredis::RedisFileStorage']]]
 ];

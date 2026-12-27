@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>TinyREDIS: tinyredis::RedisValue Class Reference</title>
+<title>TinyREDIS: tinyredis::RedisValue&lt; T &gt; Class Template Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -91,121 +91,294 @@ $(document).ready(function(){initNavTree('classtinyredis_1_1RedisValue.html','')
 
 <div class="header">
   <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
-<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#pro-types">Protected Types</a> &#124;
 <a href="#pro-methods">Protected Member Functions</a> &#124;
-<a href="#pro-static-methods">Static Protected Member Functions</a> &#124;
 <a href="#pro-attribs">Protected Attributes</a> &#124;
+<a href="#pro-static-attribs">Static Protected Attributes</a> &#124;
 <a href="classtinyredis_1_1RedisValue-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">tinyredis::RedisValue Class Reference</div></div>
+  <div class="headertitle"><div class="title">tinyredis::RedisValue&lt; T &gt; Class Template Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Value of a key with its (optional) expiration time.  
+<p>Single value on the server, inspired by std::atomic: the changes with ++, &ndash;, += and -= are executed by the server, so that no update is lost if multiple devices are changing the value at the same time.  
  <a href="classtinyredis_1_1RedisValue.html#details">More...</a></p>
 
-<p><code>#include &lt;<a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for tinyredis::RedisValue&lt; T &gt;:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classtinyredis_1_1RedisValue.png" usemap="#tinyredis::RedisValue_3C_20T_20_3E_map" alt=""/>
+  <map id="tinyredis::RedisValue_3C_20T_20_3E_map" name="tinyredis::RedisValue_3C_20T_20_3E_map">
+<area href="classtinyredis_1_1RedisKey.html" title="A key on the server: this is the base class of all collections and provides the functions which are a..." alt="tinyredis::RedisKey" shape="rect" coords="0,0,161,24"/>
+  </map>
+</div></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:af94e9b440be03430ce7ce01efd946551" id="r_af94e9b440be03430ce7ce01efd946551"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#af94e9b440be03430ce7ce01efd946551">value_type</a> = T</td></tr>
+<tr class="separator:af94e9b440be03430ce7ce01efd946551"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a4350eb5e84cba856663bf4d5cac30ac9" id="r_a4350eb5e84cba856663bf4d5cac30ac9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a4350eb5e84cba856663bf4d5cac30ac9">RedisValue</a> ()=<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">default</a></td></tr>
-<tr class="separator:a4350eb5e84cba856663bf4d5cac30ac9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0093f264cf1cbd0debb83841e085f84a" id="r_a0093f264cf1cbd0debb83841e085f84a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a0093f264cf1cbd0debb83841e085f84a">RedisValue</a> (<a class="el" href="namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0c">RedisType</a> <a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">t</a>)</td></tr>
-<tr class="separator:a0093f264cf1cbd0debb83841e085f84a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a46ef85b8302dd4d1887fd5a1f92df705" id="r_a46ef85b8302dd4d1887fd5a1f92df705"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a46ef85b8302dd4d1887fd5a1f92df705">RedisValue</a> (<a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;&amp;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">other</a>)</td></tr>
-<tr class="separator:a46ef85b8302dd4d1887fd5a1f92df705"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac383eeb28c51853ecd0fedbc8b41c05c" id="r_ac383eeb28c51853ecd0fedbc8b41c05c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#ac383eeb28c51853ecd0fedbc8b41c05c">operator=</a> (<a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;&amp;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">other</a>)</td></tr>
-<tr class="separator:ac383eeb28c51853ecd0fedbc8b41c05c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a55e36afca97a84f2c0396ab3a71b6e30" id="r_a55e36afca97a84f2c0396ab3a71b6e30"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a55e36afca97a84f2c0396ab3a71b6e30">RedisValue</a> (<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">const</a> <a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;)=<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">delete</a></td></tr>
-<tr class="separator:a55e36afca97a84f2c0396ab3a71b6e30"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adc7b83a9aa8492535a6752a064c3b385" id="r_adc7b83a9aa8492535a6752a064c3b385"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#adc7b83a9aa8492535a6752a064c3b385">operator=</a> (<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">const</a> <a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;)=<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">delete</a></td></tr>
-<tr class="separator:adc7b83a9aa8492535a6752a064c3b385"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1810bc082e4a18a5af7e1ec5156e0ac3" id="r_a1810bc082e4a18a5af7e1ec5156e0ac3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a1810bc082e4a18a5af7e1ec5156e0ac3">~RedisValue</a> ()</td></tr>
-<tr class="separator:a1810bc082e4a18a5af7e1ec5156e0ac3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a76d3b5c15c2f2431007292351e66dd39" id="r_a76d3b5c15c2f2431007292351e66dd39"><td class="memItemLeft" align="right" valign="top"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a76d3b5c15c2f2431007292351e66dd39">isLoaded</a> () <a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">const</a></td></tr>
-<tr class="separator:a76d3b5c15c2f2431007292351e66dd39"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a32082bb4ca752418a7d434b9215f112e" id="r_a32082bb4ca752418a7d434b9215f112e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a32082bb4ca752418a7d434b9215f112e">unload</a> ()</td></tr>
-<tr class="memdesc:a32082bb4ca752418a7d434b9215f112e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases the memory of a value which is available in the storage.  <br /></td></tr>
-<tr class="separator:a32082bb4ca752418a7d434b9215f112e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aac8e2090e1d8ead3f0ade6bb3af04a05" id="r_aac8e2090e1d8ead3f0ade6bb3af04a05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#aac8e2090e1d8ead3f0ade6bb3af04a05">setContent</a> (<a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">other</a>)</td></tr>
-<tr class="memdesc:aac8e2090e1d8ead3f0ade6bb3af04a05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes over the content of another value with the same type.  <br /></td></tr>
-<tr class="separator:aac8e2090e1d8ead3f0ade6bb3af04a05"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a833072342baa89ac6b6a50050d62a223" id="r_a833072342baa89ac6b6a50050d62a223"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0c">RedisType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a833072342baa89ac6b6a50050d62a223">type</a> () <a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">const</a></td></tr>
-<tr class="separator:a833072342baa89ac6b6a50050d62a223"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a124f28cd4fe02d5dea1615646a86c206" id="r_a124f28cd4fe02d5dea1615646a86c206"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacetinyredis.html#a1de265feb9517602d6dc9bba5e2f71c7">RedisString</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a124f28cd4fe02d5dea1615646a86c206">str</a> ()</td></tr>
-<tr class="separator:a124f28cd4fe02d5dea1615646a86c206"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8a0f8fc18b9284e3ad6db167db94616e" id="r_a8a0f8fc18b9284e3ad6db167db94616e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacetinyredis.html#adf4f999507f07bc19aca75c71d22b48b">RedisList</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a8a0f8fc18b9284e3ad6db167db94616e">list</a> ()</td></tr>
-<tr class="separator:a8a0f8fc18b9284e3ad6db167db94616e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a71e87339f206c6c5b6aef7426a60f083" id="r_a71e87339f206c6c5b6aef7426a60f083"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacetinyredis.html#a5cbc88732a1ca4042a0802dc8c9c11da">RedisHash</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a71e87339f206c6c5b6aef7426a60f083">hash</a> ()</td></tr>
-<tr class="separator:a71e87339f206c6c5b6aef7426a60f083"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab45c0487404c8c8d44bec5a53cbe3231" id="r_ab45c0487404c8c8d44bec5a53cbe3231"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacetinyredis.html#ad309b76d1bce161a1b7ccba7feb9adfa">RedisSet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#ab45c0487404c8c8d44bec5a53cbe3231">set</a> ()</td></tr>
-<tr class="separator:ab45c0487404c8c8d44bec5a53cbe3231"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9bfc1cceb7338345efd41e8ca2a88f46" id="r_a9bfc1cceb7338345efd41e8ca2a88f46"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisZSet.html">RedisZSet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a9bfc1cceb7338345efd41e8ca2a88f46">zset</a> ()</td></tr>
-<tr class="separator:a9bfc1cceb7338345efd41e8ca2a88f46"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af6d3550a754122a77c78666de155b9c8" id="r_af6d3550a754122a77c78666de155b9c8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#af6d3550a754122a77c78666de155b9c8">isEmptyCollection</a> ()</td></tr>
-<tr class="memdesc:af6d3550a754122a77c78666de155b9c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collections without any entries must be removed from the database.  <br /></td></tr>
-<tr class="separator:af6d3550a754122a77c78666de155b9c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3c267f21a550d04cc59a13f140747ade" id="r_a3c267f21a550d04cc59a13f140747ade"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a3c267f21a550d04cc59a13f140747ade">clone</a> ()</td></tr>
-<tr class="memdesc:a3c267f21a550d04cc59a13f140747ade"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides a deep copy.  <br /></td></tr>
-<tr class="separator:a3c267f21a550d04cc59a13f140747ade"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ee2f84452110c905505abfaf6ff4f8d" id="r_a8ee2f84452110c905505abfaf6ff4f8d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a8ee2f84452110c905505abfaf6ff4f8d">RedisValue</a> (<a class="el" href="classtinyredis_1_1RedisClient.html">RedisClient</a> &amp;<a class="el" href="classtinyredis_1_1RedisKey.html#ab3b92f0074398dcc3f0ede0546590311">client</a>, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;<a class="el" href="classtinyredis_1_1RedisKey.html#aa79bb5c97e490af4922b997603b4b7a2">key</a>, T <a class="el" href="classtinyredis_1_1RedisValue.html#a29ffe0d4c72a5d29bf6e8ef81f4c0a21">defaultValue</a>=T())</td></tr>
+<tr class="separator:a8ee2f84452110c905505abfaf6ff4f8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55a946287cc49bc6d2639712f5a505da" id="r_a55a946287cc49bc6d2639712f5a505da"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a55a946287cc49bc6d2639712f5a505da">RedisValue</a> (const <a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;)=default</td></tr>
+<tr class="separator:a55a946287cc49bc6d2639712f5a505da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c88365baf33c6114525c9fe50ade8d3" id="r_a9c88365baf33c6114525c9fe50ade8d3"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a9c88365baf33c6114525c9fe50ade8d3">get</a> () const</td></tr>
+<tr class="separator:a9c88365baf33c6114525c9fe50ade8d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc7b8ce3cac0457ed701c6869a46c71c" id="r_acc7b8ce3cac0457ed701c6869a46c71c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#acc7b8ce3cac0457ed701c6869a46c71c">get</a> (T &amp;result) const</td></tr>
+<tr class="separator:acc7b8ce3cac0457ed701c6869a46c71c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5628f493b03f4dda287318c169aef2ec" id="r_a5628f493b03f4dda287318c169aef2ec"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a5628f493b03f4dda287318c169aef2ec">operator T</a> () const</td></tr>
+<tr class="separator:a5628f493b03f4dda287318c169aef2ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52d2ecc1a6204f4105154887186934f4" id="r_a52d2ecc1a6204f4105154887186934f4"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a52d2ecc1a6204f4105154887186934f4">load</a> () const</td></tr>
+<tr class="memdesc:a52d2ecc1a6204f4105154887186934f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <a class="el" href="classtinyredis_1_1RedisValue.html#a9c88365baf33c6114525c9fe50ade8d3">get()</a>  <br /></td></tr>
+<tr class="separator:a52d2ecc1a6204f4105154887186934f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ec73c68b4f8b4fbebf9273704fa3be3" id="r_a7ec73c68b4f8b4fbebf9273704fa3be3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a7ec73c68b4f8b4fbebf9273704fa3be3">store</a> (const T &amp;value)</td></tr>
+<tr class="memdesc:a7ec73c68b4f8b4fbebf9273704fa3be3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <a class="el" href="classtinyredis_1_1RedisValue.html#afe87422a58123232fdeac364101ffaac">set()</a>  <br /></td></tr>
+<tr class="separator:a7ec73c68b4f8b4fbebf9273704fa3be3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe87422a58123232fdeac364101ffaac" id="r_afe87422a58123232fdeac364101ffaac"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#afe87422a58123232fdeac364101ffaac">set</a> (const T &amp;value)</td></tr>
+<tr class="separator:afe87422a58123232fdeac364101ffaac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbfc34c76e130bf5c972deeeaf40f766" id="r_afbfc34c76e130bf5c972deeeaf40f766"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#afbfc34c76e130bf5c972deeeaf40f766">set</a> (const T &amp;value, uint32_t seconds)</td></tr>
+<tr class="memdesc:afbfc34c76e130bf5c972deeeaf40f766"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a value which expires.  <br /></td></tr>
+<tr class="separator:afbfc34c76e130bf5c972deeeaf40f766"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a27376f4830b6d7dd16a021a25a967b25" id="r_a27376f4830b6d7dd16a021a25a967b25"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a27376f4830b6d7dd16a021a25a967b25">setIfAbsent</a> (const T &amp;value)</td></tr>
+<tr class="memdesc:a27376f4830b6d7dd16a021a25a967b25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the value only if there is none.  <br /></td></tr>
+<tr class="separator:a27376f4830b6d7dd16a021a25a967b25"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a377bec1fa9e1fee4ade8cb01b2a59c52" id="r_a377bec1fa9e1fee4ade8cb01b2a59c52"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a377bec1fa9e1fee4ade8cb01b2a59c52">operator=</a> (const T &amp;value)</td></tr>
+<tr class="separator:a377bec1fa9e1fee4ade8cb01b2a59c52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c6ae01c6a0160a21c84c03fbe2b6806" id="r_a6c6ae01c6a0160a21c84c03fbe2b6806"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a6c6ae01c6a0160a21c84c03fbe2b6806">operator=</a> (const <a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;other)</td></tr>
+<tr class="memdesc:a6c6ae01c6a0160a21c84c03fbe2b6806"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies the value.  <br /></td></tr>
+<tr class="separator:a6c6ae01c6a0160a21c84c03fbe2b6806"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d91a1accced8b66ce039247f2105c96" id="r_a6d91a1accced8b66ce039247f2105c96"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a6d91a1accced8b66ce039247f2105c96">exchange</a> (const T &amp;value)</td></tr>
+<tr class="memdesc:a6d91a1accced8b66ce039247f2105c96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the value and provides the prior one.  <br /></td></tr>
+<tr class="separator:a6d91a1accced8b66ce039247f2105c96"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5c79f30e629527d6744dea9695d725f" id="r_ab5c79f30e629527d6744dea9695d725f"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#ab5c79f30e629527d6744dea9695d725f">increment</a> (<a class="el" href="classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b">Delta</a>&lt; T &gt; delta=1)</td></tr>
+<tr class="memdesc:ab5c79f30e629527d6744dea9695d725f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a number and provides the result: a missing value is handled as 0.  <br /></td></tr>
+<tr class="separator:ab5c79f30e629527d6744dea9695d725f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16e94e9223f92234ba4783a966f9f946" id="r_a16e94e9223f92234ba4783a966f9f946"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a16e94e9223f92234ba4783a966f9f946">fetch_add</a> (<a class="el" href="classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b">Delta</a>&lt; T &gt; delta)</td></tr>
+<tr class="memdesc:a16e94e9223f92234ba4783a966f9f946"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a number and provides the prior value.  <br /></td></tr>
+<tr class="separator:a16e94e9223f92234ba4783a966f9f946"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab53375b32325a518bdb24a2460aae516" id="r_ab53375b32325a518bdb24a2460aae516"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#ab53375b32325a518bdb24a2460aae516">fetch_sub</a> (<a class="el" href="classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b">Delta</a>&lt; T &gt; delta)</td></tr>
+<tr class="memdesc:ab53375b32325a518bdb24a2460aae516"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtracts a number and provides the prior value.  <br /></td></tr>
+<tr class="separator:ab53375b32325a518bdb24a2460aae516"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a301307980343d9adcde14da83c0f835a" id="r_a301307980343d9adcde14da83c0f835a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a301307980343d9adcde14da83c0f835a">compare_exchange_strong</a> (T &amp;expected, const T &amp;value)</td></tr>
+<tr class="memdesc:a301307980343d9adcde14da83c0f835a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the new value only if the actual value is the expected one.  <br /></td></tr>
+<tr class="separator:a301307980343d9adcde14da83c0f835a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04c2a3045d039d8d226f26e11471f56f" id="r_a04c2a3045d039d8d226f26e11471f56f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a04c2a3045d039d8d226f26e11471f56f">compare_exchange_weak</a> (T &amp;expected, const T &amp;value)</td></tr>
+<tr class="separator:a04c2a3045d039d8d226f26e11471f56f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af41c60e538480616bf3ca61c5cced2fe" id="r_af41c60e538480616bf3ca61c5cced2fe"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#af41c60e538480616bf3ca61c5cced2fe">operator++</a> ()</td></tr>
+<tr class="separator:af41c60e538480616bf3ca61c5cced2fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e0b8aeaabef1704a07e25262831e6e0" id="r_a3e0b8aeaabef1704a07e25262831e6e0"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a3e0b8aeaabef1704a07e25262831e6e0">operator--</a> ()</td></tr>
+<tr class="separator:a3e0b8aeaabef1704a07e25262831e6e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80af68156df1ff09a27c2cc03d18a04f" id="r_a80af68156df1ff09a27c2cc03d18a04f"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a80af68156df1ff09a27c2cc03d18a04f">operator++</a> (int)</td></tr>
+<tr class="separator:a80af68156df1ff09a27c2cc03d18a04f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f439e0f8caa5f4618f91f93e0e33159" id="r_a4f439e0f8caa5f4618f91f93e0e33159"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a4f439e0f8caa5f4618f91f93e0e33159">operator--</a> (int)</td></tr>
+<tr class="separator:a4f439e0f8caa5f4618f91f93e0e33159"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab22cea66cc7d85bfae9474d8c327d40e" id="r_ab22cea66cc7d85bfae9474d8c327d40e"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#ab22cea66cc7d85bfae9474d8c327d40e">operator+=</a> (<a class="el" href="classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b">Delta</a>&lt; T &gt; delta)</td></tr>
+<tr class="separator:ab22cea66cc7d85bfae9474d8c327d40e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e96bd71ad69f4e0df3bac8c0962df63" id="r_a4e96bd71ad69f4e0df3bac8c0962df63"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a4e96bd71ad69f4e0df3bac8c0962df63">operator-=</a> (<a class="el" href="classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b">Delta</a>&lt; T &gt; delta)</td></tr>
+<tr class="separator:a4e96bd71ad69f4e0df3bac8c0962df63"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa79bb5c97e490af4922b997603b4b7a2" id="r_aa79bb5c97e490af4922b997603b4b7a2"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#aa79bb5c97e490af4922b997603b4b7a2">key</a> () const</td></tr>
+<tr class="memdesc:aa79bb5c97e490af4922b997603b4b7a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the key.  <br /></td></tr>
+<tr class="separator:aa79bb5c97e490af4922b997603b4b7a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0071c516b77f1c6c8d819f15e26347b" id="r_ae0071c516b77f1c6c8d819f15e26347b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#ae0071c516b77f1c6c8d819f15e26347b">exists</a> () const</td></tr>
+<tr class="memdesc:ae0071c516b77f1c6c8d819f15e26347b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if there is any data: empty collections do not exist.  <br /></td></tr>
+<tr class="separator:ae0071c516b77f1c6c8d819f15e26347b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acdf03c6e67ba2056d99e947288556e3f" id="r_acdf03c6e67ba2056d99e947288556e3f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#acdf03c6e67ba2056d99e947288556e3f">clear</a> ()</td></tr>
+<tr class="memdesc:acdf03c6e67ba2056d99e947288556e3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes all data.  <br /></td></tr>
+<tr class="separator:acdf03c6e67ba2056d99e947288556e3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9542d612b1aff92b4bc170f941d9107" id="r_ac9542d612b1aff92b4bc170f941d9107"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#ac9542d612b1aff92b4bc170f941d9107">expire</a> (uint32_t seconds)</td></tr>
+<tr class="memdesc:ac9542d612b1aff92b4bc170f941d9107"><td class="mdescLeft">&#160;</td><td class="mdescRight">The data is deleted after the indicated number of seconds.  <br /></td></tr>
+<tr class="separator:ac9542d612b1aff92b4bc170f941d9107"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebbcc28f71578a65fa5437d96f8e650e" id="r_aebbcc28f71578a65fa5437d96f8e650e"><td class="memItemLeft" align="right" valign="top">long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#aebbcc28f71578a65fa5437d96f8e650e">ttl</a> () const</td></tr>
+<tr class="memdesc:aebbcc28f71578a65fa5437d96f8e650e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remaining time in seconds: -1 = does not expire, -2 = no data or error.  <br /></td></tr>
+<tr class="separator:aebbcc28f71578a65fa5437d96f8e650e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd44814502972adeb10969b59489759a" id="r_acd44814502972adeb10969b59489759a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#acd44814502972adeb10969b59489759a">persist</a> ()</td></tr>
+<tr class="memdesc:acd44814502972adeb10969b59489759a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The data does not expire any more.  <br /></td></tr>
+<tr class="separator:acd44814502972adeb10969b59489759a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9789cfb5810724443ea6c565543caa36" id="r_a9789cfb5810724443ea6c565543caa36"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#a9789cfb5810724443ea6c565543caa36">rename</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;newName)</td></tr>
+<tr class="memdesc:a9789cfb5810724443ea6c565543caa36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renames the key: existing data with the new name is replaced.  <br /></td></tr>
+<tr class="separator:a9789cfb5810724443ea6c565543caa36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a207a5da0951f0c780038e8fc85785869" id="r_a207a5da0951f0c780038e8fc85785869"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#a207a5da0951f0c780038e8fc85785869">lastError</a> () const</td></tr>
+<tr class="memdesc:a207a5da0951f0c780038e8fc85785869"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message of the last error of the client.  <br /></td></tr>
+<tr class="separator:a207a5da0951f0c780038e8fc85785869"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
-Static Public Member Functions</h2></td></tr>
-<tr class="memitem:affb4f53b30ac5bf9efa2aed879338f21" id="r_affb4f53b30ac5bf9efa2aed879338f21"><td class="memItemLeft" align="right" valign="top"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">static</a> <a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#affb4f53b30ac5bf9efa2aed879338f21">unloaded</a> (<a class="el" href="namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0c">RedisType</a> <a class="el" href="classtinyredis_1_1RedisValue.html#a833072342baa89ac6b6a50050d62a223">type</a>)</td></tr>
-<tr class="memdesc:affb4f53b30ac5bf9efa2aed879338f21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value which is only available in the storage.  <br /></td></tr>
-<tr class="separator:affb4f53b30ac5bf9efa2aed879338f21"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
-Public Attributes</h2></td></tr>
-<tr class="memitem:a5a1f815c8fda57bcdf1a0abb14b03ac3" id="r_a5a1f815c8fda57bcdf1a0abb14b03ac3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">uint64_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a5a1f815c8fda57bcdf1a0abb14b03ac3">expires</a> = 0</td></tr>
-<tr class="memdesc:a5a1f815c8fda57bcdf1a0abb14b03ac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expiration time in ms of the internal clock: 0 = never.  <br /></td></tr>
-<tr class="separator:a5a1f815c8fda57bcdf1a0abb14b03ac3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac4e3a0aa7e7e7901970194a22e98acb7" id="r_ac4e3a0aa7e7e7901970194a22e98acb7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">uint16_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#ac4e3a0aa7e7e7901970194a22e98acb7">storageId</a> = 0</td></tr>
-<tr class="memdesc:ac4e3a0aa7e7e7901970194a22e98acb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifies the value in the storage: 0 = not stored.  <br /></td></tr>
-<tr class="separator:ac4e3a0aa7e7e7901970194a22e98acb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aca225f988a29c72b07f79695cc77e83c" id="r_aca225f988a29c72b07f79695cc77e83c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">uint32_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#aca225f988a29c72b07f79695cc77e83c">lastUsed</a> = 0</td></tr>
-<tr class="memdesc:aca225f988a29c72b07f79695cc77e83c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is used to remove the least recently used values from the RAM.  <br /></td></tr>
-<tr class="separator:aca225f988a29c72b07f79695cc77e83c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-types" name="pro-types"></a>
+Protected Types</h2></td></tr>
+<tr class="memitem:a7c7447a034b978157a1a3dd2545bb66b" id="r_a7c7447a034b978157a1a3dd2545bb66b"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a7c7447a034b978157a1a3dd2545bb66b"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b">Delta</a> = typename std::conditional&lt; std::is_floating_point&lt; T &gt;::value, T, long long &gt;::type</td></tr>
+<tr class="memdesc:a7c7447a034b978157a1a3dd2545bb66b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Increments are integers or have the type of the value.  <br /></td></tr>
+<tr class="separator:a7c7447a034b978157a1a3dd2545bb66b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
-<tr class="memitem:a9841f92031de0f1daac92f7db68ea463" id="r_a9841f92031de0f1daac92f7db68ea463"><td class="memItemLeft" align="right" valign="top"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a9841f92031de0f1daac92f7db68ea463">swap</a> (<a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">other</a>)</td></tr>
-<tr class="separator:a9841f92031de0f1daac92f7db68ea463"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a18158af1831b69da5c6092ab433f2318" id="r_a18158af1831b69da5c6092ab433f2318"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">typename</a> T &gt; </td></tr>
-<tr class="memitem:a18158af1831b69da5c6092ab433f2318"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a18158af1831b69da5c6092ab433f2318">destroy</a> ()</td></tr>
-<tr class="separator:a18158af1831b69da5c6092ab433f2318"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-static-methods" name="pro-static-methods"></a>
-Static Protected Member Functions</h2></td></tr>
-<tr class="memitem:a840bcedbe67ba996d852267e22025d57" id="r_a840bcedbe67ba996d852267e22025d57"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">typename</a> T &gt; </td></tr>
-<tr class="memitem:a840bcedbe67ba996d852267e22025d57"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">static</a> <a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">void</a> *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a840bcedbe67ba996d852267e22025d57">create</a> ()</td></tr>
-<tr class="separator:a840bcedbe67ba996d852267e22025d57"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98285e3fe526d016c7fa338450e64ea0" id="r_a98285e3fe526d016c7fa338450e64ea0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#a98285e3fe526d016c7fa338450e64ea0">fail</a> (const char *text) const</td></tr>
+<tr class="memdesc:a98285e3fe526d016c7fa338450e64ea0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the last error of the client.  <br /></td></tr>
+<tr class="separator:a98285e3fe526d016c7fa338450e64ea0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38e40ab707f0eb1b4abe6271d10aebcd" id="r_a38e40ab707f0eb1b4abe6271d10aebcd"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a38e40ab707f0eb1b4abe6271d10aebcd"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#a38e40ab707f0eb1b4abe6271d10aebcd">convert</a> (const <a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a> &amp;reply, T &amp;value) const</td></tr>
+<tr class="memdesc:a38e40ab707f0eb1b4abe6271d10aebcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the reply: returns false for errors and missing values.  <br /></td></tr>
+<tr class="separator:a38e40ab707f0eb1b4abe6271d10aebcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac915e4b18fb68382116ff26ee8ae5397" id="r_ac915e4b18fb68382116ff26ee8ae5397"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:ac915e4b18fb68382116ff26ee8ae5397"><td class="memTemplItemLeft" align="right" valign="top">std::vector&lt; T &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#ac915e4b18fb68382116ff26ee8ae5397">toVector</a> (const <a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a> &amp;reply) const</td></tr>
+<tr class="separator:ac915e4b18fb68382116ff26ee8ae5397"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d521ab36ee7f543a45fbf0c2175df7c" id="r_a5d521ab36ee7f543a45fbf0c2175df7c"><td class="memTemplParams" colspan="2">template&lt;typename Change &gt; </td></tr>
+<tr class="memitem:a5d521ab36ee7f543a45fbf0c2175df7c"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#a5d521ab36ee7f543a45fbf0c2175df7c">modify</a> (Change change)</td></tr>
+<tr class="memdesc:a5d521ab36ee7f543a45fbf0c2175df7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads, changes and writes a text: this is repeated if it was changed by others at the same time.  <br /></td></tr>
+<tr class="separator:a5d521ab36ee7f543a45fbf0c2175df7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ab228ce42f94d76af0e446b352ac05d" id="r_a1ab228ce42f94d76af0e446b352ac05d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#a1ab228ce42f94d76af0e446b352ac05d">isTransaction</a> () const</td></tr>
+<tr class="memdesc:a1ab228ce42f94d76af0e446b352ac05d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The commands are collected and do not provide any values.  <br /></td></tr>
+<tr class="separator:a1ab228ce42f94d76af0e446b352ac05d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a69303134c47a318ebf25f55b39f7d765" id="r_a69303134c47a318ebf25f55b39f7d765"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#a69303134c47a318ebf25f55b39f7d765">isPipelineAvailable</a> () const</td></tr>
+<tr class="memdesc:a69303134c47a318ebf25f55b39f7d765"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pipelining is not possible if the sketch is using it already.  <br /></td></tr>
+<tr class="separator:a69303134c47a318ebf25f55b39f7d765"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2338d92e97f346b862f5ab7f7e445661" id="r_a2338d92e97f346b862f5ab7f7e445661"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#a2338d92e97f346b862f5ab7f7e445661">receiveAll</a> (int count) const</td></tr>
+<tr class="memdesc:a2338d92e97f346b862f5ab7f7e445661"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides the open replies: returns false if there was any error.  <br /></td></tr>
+<tr class="separator:a2338d92e97f346b862f5ab7f7e445661"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aadf8c0d611f2615d4ff5e40137e13154" id="r_aadf8c0d611f2615d4ff5e40137e13154"><td class="memTemplParams" colspan="2">template&lt;typename InputIt , typename Send &gt; </td></tr>
+<tr class="memitem:aadf8c0d611f2615d4ff5e40137e13154"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#aadf8c0d611f2615d4ff5e40137e13154">sendAll</a> (InputIt it, InputIt last, Send send) const</td></tr>
+<tr class="memdesc:aadf8c0d611f2615d4ff5e40137e13154"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls send(iterator) for all elements without waiting for each reply.  <br /></td></tr>
+<tr class="separator:aadf8c0d611f2615d4ff5e40137e13154"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
-<tr class="memitem:a39489ad8935498e8fa288c9d19398c90" id="r_a39489ad8935498e8fa288c9d19398c90"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0c">RedisType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a39489ad8935498e8fa288c9d19398c90">type_</a> = <a class="el" href="namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0ca6adf97f83acf6453d4a6a4b1070f3754">RedisType::None</a></td></tr>
-<tr class="separator:a39489ad8935498e8fa288c9d19398c90"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad46ae209a258626e502e20ba35d683b7" id="r_ad46ae209a258626e502e20ba35d683b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">void</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#ad46ae209a258626e502e20ba35d683b7">ptr</a> = <a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">nullptr</a></td></tr>
-<tr class="separator:ad46ae209a258626e502e20ba35d683b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a29ffe0d4c72a5d29bf6e8ef81f4c0a21" id="r_a29ffe0d4c72a5d29bf6e8ef81f4c0a21"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisValue.html#a29ffe0d4c72a5d29bf6e8ef81f4c0a21">defaultValue</a></td></tr>
+<tr class="separator:a29ffe0d4c72a5d29bf6e8ef81f4c0a21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3b92f0074398dcc3f0ede0546590311" id="r_ab3b92f0074398dcc3f0ede0546590311"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisClient.html">RedisClient</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#ab3b92f0074398dcc3f0ede0546590311">client</a></td></tr>
+<tr class="separator:ab3b92f0074398dcc3f0ede0546590311"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a7c1cc7d25a313780777cb2ab034621" id="r_a2a7c1cc7d25a313780777cb2ab034621"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#a2a7c1cc7d25a313780777cb2ab034621">name</a></td></tr>
+<tr class="separator:a2a7c1cc7d25a313780777cb2ab034621"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-static-attribs" name="pro-static-attribs"></a>
+Static Protected Attributes</h2></td></tr>
+<tr class="memitem:a2d1db2b79a16178510156968e4780a6c" id="r_a2d1db2b79a16178510156968e4780a6c"><td class="memItemLeft" align="right" valign="top">static constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisKey.html#a2d1db2b79a16178510156968e4780a6c">kMaxRetry</a> = 20</td></tr>
+<tr class="separator:a2d1db2b79a16178510156968e4780a6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Value of a key with its (optional) expiration time. </p>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
+class tinyredis::RedisValue&lt; T &gt;</div><p>Single value on the server, inspired by std::atomic: the changes with ++, &ndash;, += and -= are executed by the server, so that no update is lost if multiple devices are changing the value at the same time. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00095">95</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
-</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a4350eb5e84cba856663bf4d5cac30ac9" name="a4350eb5e84cba856663bf4d5cac30ac9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4350eb5e84cba856663bf4d5cac30ac9">&#9670;&#160;</a></span>RedisValue() <span class="overload">[1/4]</span></h2>
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00012">12</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="a7c7447a034b978157a1a3dd2545bb66b" name="a7c7447a034b978157a1a3dd2545bb66b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c7447a034b978157a1a3dd2545bb66b">&#9670;&#160;</a></span>Delta</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">tinyredis::RedisValue::RedisValue </td>
+          <td class="memname">using <a class="el" href="classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b">tinyredis::RedisKey::Delta</a> =  typename std::conditional&lt;std::is_floating_point&lt;T&gt;::value, T, long long&gt;::type</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Increments are integers or have the type of the value. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00063">63</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="af94e9b440be03430ce7ce01efd946551" name="af94e9b440be03430ce7ce01efd946551"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af94e9b440be03430ce7ce01efd946551">&#9670;&#160;</a></span>value_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::value_type =  T</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00014">14</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a8ee2f84452110c905505abfaf6ff4f8d" name="a8ee2f84452110c905505abfaf6ff4f8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ee2f84452110c905505abfaf6ff4f8d">&#9670;&#160;</a></span>RedisValue() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::RedisValue </td>
           <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinyredis_1_1RedisClient.html">RedisClient</a> &amp;&#160;</td>
+          <td class="paramname"><em>client</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T&#160;</td>
+          <td class="paramname"><em>defaultValue</em> = <code>T()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">client</td><td>connection to the server </td></tr>
+    <tr><td class="paramname">key</td><td>name of the key </td></tr>
+    <tr><td class="paramname">defaultValue</td><td>result if there is no value or an error </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00019">19</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="a55a946287cc49bc6d2639712f5a505da" name="a55a946287cc49bc6d2639712f5a505da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55a946287cc49bc6d2639712f5a505da">&#9670;&#160;</a></span>RedisValue() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::RedisValue </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a>&lt; T &gt; &amp;&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -219,118 +392,9 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a0093f264cf1cbd0debb83841e085f84a" name="a0093f264cf1cbd0debb83841e085f84a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0093f264cf1cbd0debb83841e085f84a">&#9670;&#160;</a></span>RedisValue() <span class="overload">[2/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tinyredis::RedisValue::RedisValue </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0c">RedisType</a>&#160;</td>
-          <td class="paramname"><em>t</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00098">98</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
-
-</div>
-</div>
-<a id="a46ef85b8302dd4d1887fd5a1f92df705" name="a46ef85b8302dd4d1887fd5a1f92df705"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a46ef85b8302dd4d1887fd5a1f92df705">&#9670;&#160;</a></span>RedisValue() <span class="overload">[3/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tinyredis::RedisValue::RedisValue </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;&amp;&#160;</td>
-          <td class="paramname"><em>other</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00108">108</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
-
-</div>
-</div>
-<a id="a55e36afca97a84f2c0396ab3a71b6e30" name="a55e36afca97a84f2c0396ab3a71b6e30"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a55e36afca97a84f2c0396ab3a71b6e30">&#9670;&#160;</a></span>RedisValue() <span class="overload">[4/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tinyredis::RedisValue::RedisValue </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">const</a> <a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a1810bc082e4a18a5af7e1ec5156e0ac3" name="a1810bc082e4a18a5af7e1ec5156e0ac3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1810bc082e4a18a5af7e1ec5156e0ac3">&#9670;&#160;</a></span>~RedisValue()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">tinyredis::RedisValue::~RedisValue </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00115">115</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
-
-</div>
-</div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a3c267f21a550d04cc59a13f140747ade" name="a3c267f21a550d04cc59a13f140747ade"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3c267f21a550d04cc59a13f140747ade">&#9670;&#160;</a></span>clone()</h2>
+<a id="acdf03c6e67ba2056d99e947288556e3f" name="acdf03c6e67ba2056d99e947288556e3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdf03c6e67ba2056d99e947288556e3f">&#9670;&#160;</a></span>clear()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -339,7 +403,7 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> tinyredis::RedisValue::clone </td>
+          <td class="memname">bool tinyredis::RedisKey::clear </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -347,88 +411,166 @@ Protected Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">inherited</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Provides a deep copy. </p>
+<p>Deletes all data. </p>
+<dl class="section return"><dt>Returns</dt><dd>false if there was an error </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00166">166</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00035">35</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
 
 </div>
 </div>
-<a id="a840bcedbe67ba996d852267e22025d57" name="a840bcedbe67ba996d852267e22025d57"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a840bcedbe67ba996d852267e22025d57">&#9670;&#160;</a></span>create()</h2>
+<a id="a301307980343d9adcde14da83c0f835a" name="a301307980343d9adcde14da83c0f835a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a301307980343d9adcde14da83c0f835a">&#9670;&#160;</a></span>compare_exchange_strong()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">typename</a> T &gt; </div>
+template&lt;typename T &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">static</a> <a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">void</a> * tinyredis::RedisValue::create </td>
+          <td class="memname">bool <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::compare_exchange_strong </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramtype">T &amp;&#160;</td>
+          <td class="paramname"><em>expected</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">const T &amp;&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">protected</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00201">201</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p>Sets the new value only if the actual value is the expected one. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">expected</td><td>is updated with the actual value if it is different </td></tr>
+    <tr><td class="paramname">value</td><td>new value </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the value was set </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00077">77</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
 
 </div>
 </div>
-<a id="a18158af1831b69da5c6092ab433f2318" name="a18158af1831b69da5c6092ab433f2318"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a18158af1831b69da5c6092ab433f2318">&#9670;&#160;</a></span>destroy()</h2>
+<a id="a04c2a3045d039d8d226f26e11471f56f" name="a04c2a3045d039d8d226f26e11471f56f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04c2a3045d039d8d226f26e11471f56f">&#9670;&#160;</a></span>compare_exchange_weak()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">typename</a> T &gt; </div>
+template&lt;typename T &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">void</a> tinyredis::RedisValue::destroy </td>
+          <td class="memname">bool <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::compare_exchange_weak </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramtype">T &amp;&#160;</td>
+          <td class="paramname"><em>expected</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">const T &amp;&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00205">205</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00090">90</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
 
 </div>
 </div>
-<a id="a71e87339f206c6c5b6aef7426a60f083" name="a71e87339f206c6c5b6aef7426a60f083"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a71e87339f206c6c5b6aef7426a60f083">&#9670;&#160;</a></span>hash()</h2>
+<a id="a38e40ab707f0eb1b4abe6271d10aebcd" name="a38e40ab707f0eb1b4abe6271d10aebcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38e40ab707f0eb1b4abe6271d10aebcd">&#9670;&#160;</a></span>convert()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacetinyredis.html#a5cbc88732a1ca4042a0802dc8c9c11da">RedisHash</a> &amp; tinyredis::RedisValue::hash </td>
+          <td class="memname">bool tinyredis::RedisKey::convert </td>
           <td>(</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a> &amp;&#160;</td>
+          <td class="paramname"><em>reply</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T &amp;&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts the reply: returns false for errors and missing values. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00074">74</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="a6d91a1accced8b66ce039247f2105c96" name="a6d91a1accced8b66ce039247f2105c96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d91a1accced8b66ce039247f2105c96">&#9670;&#160;</a></span>exchange()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::exchange </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -439,12 +581,14 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00149">149</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p>Sets the value and provides the prior one. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00055">55</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
 
 </div>
 </div>
-<a id="af6d3550a754122a77c78666de155b9c8" name="af6d3550a754122a77c78666de155b9c8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af6d3550a754122a77c78666de155b9c8">&#9670;&#160;</a></span>isEmptyCollection()</h2>
+<a id="ae0071c516b77f1c6c8d819f15e26347b" name="ae0071c516b77f1c6c8d819f15e26347b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0071c516b77f1c6c8d819f15e26347b">&#9670;&#160;</a></span>exists()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -453,9 +597,101 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">bool</a> tinyredis::RedisValue::isEmptyCollection </td>
+          <td class="memname">bool tinyredis::RedisKey::exists </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks if there is any data: empty collections do not exist. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00032">32</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="ac9542d612b1aff92b4bc170f941d9107" name="ac9542d612b1aff92b4bc170f941d9107"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9542d612b1aff92b4bc170f941d9107">&#9670;&#160;</a></span>expire()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinyredis::RedisKey::expire </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The data is deleted after the indicated number of seconds. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00038">38</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="a98285e3fe526d016c7fa338450e64ea0" name="a98285e3fe526d016c7fa338450e64ea0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98285e3fe526d016c7fa338450e64ea0">&#9670;&#160;</a></span>fail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinyredis::RedisKey::fail </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>text</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the last error of the client. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00067">67</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="a16e94e9223f92234ba4783a966f9f946" name="a16e94e9223f92234ba4783a966f9f946"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16e94e9223f92234ba4783a966f9f946">&#9670;&#160;</a></span>fetch_add()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::fetch_add </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b">Delta</a>&lt; T &gt;&#160;</td>
+          <td class="paramname"><em>delta</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -466,23 +702,57 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 </table>
 </div><div class="memdoc">
 
-<p>Collections without any entries must be removed from the database. </p>
+<p>Adds a number and provides the prior value. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00154">154</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00069">69</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
 
 </div>
 </div>
-<a id="a76d3b5c15c2f2431007292351e66dd39" name="a76d3b5c15c2f2431007292351e66dd39"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a76d3b5c15c2f2431007292351e66dd39">&#9670;&#160;</a></span>isLoaded()</h2>
+<a id="ab53375b32325a518bdb24a2460aae516" name="ab53375b32325a518bdb24a2460aae516"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab53375b32325a518bdb24a2460aae516">&#9670;&#160;</a></span>fetch_sub()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">bool</a> tinyredis::RedisValue::isLoaded </td>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::fetch_sub </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b">Delta</a>&lt; T &gt;&#160;</td>
+          <td class="paramname"><em>delta</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Subtracts a number and provides the prior value. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00071">71</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="a9c88365baf33c6114525c9fe50ade8d3" name="a9c88365baf33c6114525c9fe50ade8d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c88365baf33c6114525c9fe50ade8d3">&#9670;&#160;</a></span>get() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::get </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -495,12 +765,75 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00134">134</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00023">23</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
 
 </div>
 </div>
-<a id="a8a0f8fc18b9284e3ad6db167db94616e" name="a8a0f8fc18b9284e3ad6db167db94616e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8a0f8fc18b9284e3ad6db167db94616e">&#9670;&#160;</a></span>list()</h2>
+<a id="acc7b8ce3cac0457ed701c6869a46c71c" name="acc7b8ce3cac0457ed701c6869a46c71c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc7b8ce3cac0457ed701c6869a46c71c">&#9670;&#160;</a></span>get() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::get </td>
+          <td>(</td>
+          <td class="paramtype">T &amp;&#160;</td>
+          <td class="paramname"><em>result</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>false if there is no value or an error: result is not changed </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00028">28</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="ab5c79f30e629527d6744dea9695d725f" name="ab5c79f30e629527d6744dea9695d725f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5c79f30e629527d6744dea9695d725f">&#9670;&#160;</a></span>increment()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::increment </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b">Delta</a>&lt; T &gt;&#160;</td>
+          <td class="paramname"><em>delta</em> = <code>1</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds a number and provides the result: a missing value is handled as 0. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00062">62</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="a69303134c47a318ebf25f55b39f7d765" name="a69303134c47a318ebf25f55b39f7d765"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69303134c47a318ebf25f55b39f7d765">&#9670;&#160;</a></span>isPipelineAvailable()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -509,25 +842,27 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacetinyredis.html#adf4f999507f07bc19aca75c71d22b48b">RedisList</a> &amp; tinyredis::RedisValue::list </td>
+          <td class="memname">bool tinyredis::RedisKey::isPipelineAvailable </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
-          <td></td>
+          <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00148">148</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p>Pipelining is not possible if the sketch is using it already. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00121">121</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
 
 </div>
 </div>
-<a id="adc7b83a9aa8492535a6752a064c3b385" name="adc7b83a9aa8492535a6752a064c3b385"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adc7b83a9aa8492535a6752a064c3b385">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+<a id="a1ab228ce42f94d76af0e446b352ac05d" name="a1ab228ce42f94d76af0e446b352ac05d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ab228ce42f94d76af0e446b352ac05d">&#9670;&#160;</a></span>isTransaction()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -536,79 +871,27 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp; tinyredis::RedisValue::operator= </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">const</a> <a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ac383eeb28c51853ecd0fedbc8b41c05c" name="ac383eeb28c51853ecd0fedbc8b41c05c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac383eeb28c51853ecd0fedbc8b41c05c">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp; tinyredis::RedisValue::operator= </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;&amp;&#160;</td>
-          <td class="paramname"><em>other</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00109">109</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
-
-</div>
-</div>
-<a id="ab45c0487404c8c8d44bec5a53cbe3231" name="ab45c0487404c8c8d44bec5a53cbe3231"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab45c0487404c8c8d44bec5a53cbe3231">&#9670;&#160;</a></span>set()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespacetinyredis.html#ad309b76d1bce161a1b7ccba7feb9adfa">RedisSet</a> &amp; tinyredis::RedisValue::set </td>
+          <td class="memname">bool tinyredis::RedisKey::isTransaction </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
-          <td></td>
+          <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00150">150</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p>The commands are collected and do not provide any values. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00118">118</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
 
 </div>
 </div>
-<a id="aac8e2090e1d8ead3f0ade6bb3af04a05" name="aac8e2090e1d8ead3f0ade6bb3af04a05"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac8e2090e1d8ead3f0ade6bb3af04a05">&#9670;&#160;</a></span>setContent()</h2>
+<a id="aa79bb5c97e490af4922b997603b4b7a2" name="aa79bb5c97e490af4922b997603b4b7a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa79bb5c97e490af4922b997603b4b7a2">&#9670;&#160;</a></span>key()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -617,55 +900,27 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">void</a> tinyredis::RedisValue::setContent </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;&#160;</td>
-          <td class="paramname"><em>other</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Takes over the content of another value with the same type. </p>
-
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00144">144</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
-
-</div>
-</div>
-<a id="a124f28cd4fe02d5dea1615646a86c206" name="a124f28cd4fe02d5dea1615646a86c206"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a124f28cd4fe02d5dea1615646a86c206">&#9670;&#160;</a></span>str()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespacetinyredis.html#a1de265feb9517602d6dc9bba5e2f71c7">RedisString</a> &amp; tinyredis::RedisValue::str </td>
+          <td class="memname">const std::string &amp; tinyredis::RedisKey::key </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
-          <td></td>
+          <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">inherited</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00147">147</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p>Name of the key. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00029">29</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
 
 </div>
 </div>
-<a id="a9841f92031de0f1daac92f7db68ea463" name="a9841f92031de0f1daac92f7db68ea463"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9841f92031de0f1daac92f7db68ea463">&#9670;&#160;</a></span>swap()</h2>
+<a id="a207a5da0951f0c780038e8fc85785869" name="a207a5da0951f0c780038e8fc85785869"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a207a5da0951f0c780038e8fc85785869">&#9670;&#160;</a></span>lastError()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -674,35 +929,38 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">void</a> tinyredis::RedisValue::swap </td>
+          <td class="memname">const char * tinyredis::RedisKey::lastError </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp;&#160;</td>
-          <td class="paramname"><em>other</em></td><td>)</td>
-          <td></td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">inherited</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00195">195</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p>Message of the last error of the client. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00055">55</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
 
 </div>
 </div>
-<a id="a833072342baa89ac6b6a50050d62a223" name="a833072342baa89ac6b6a50050d62a223"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a833072342baa89ac6b6a50050d62a223">&#9670;&#160;</a></span>type()</h2>
+<a id="a52d2ecc1a6204f4105154887186934f4" name="a52d2ecc1a6204f4105154887186934f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52d2ecc1a6204f4105154887186934f4">&#9670;&#160;</a></span>load()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0c">RedisType</a> tinyredis::RedisValue::type </td>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::load </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -715,21 +973,92 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00146">146</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p>Same as <a class="el" href="classtinyredis_1_1RedisValue.html#a9c88365baf33c6114525c9fe50ade8d3">get()</a> </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00031">31</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
 
 </div>
 </div>
-<a id="a32082bb4ca752418a7d434b9215f112e" name="a32082bb4ca752418a7d434b9215f112e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32082bb4ca752418a7d434b9215f112e">&#9670;&#160;</a></span>unload()</h2>
+<a id="a5d521ab36ee7f543a45fbf0c2175df7c" name="a5d521ab36ee7f543a45fbf0c2175df7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d521ab36ee7f543a45fbf0c2175df7c">&#9670;&#160;</a></span>modify()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename Change &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">void</a> tinyredis::RedisValue::unload </td>
+          <td class="memname">bool tinyredis::RedisKey::modify </td>
+          <td>(</td>
+          <td class="paramtype">Change&#160;</td>
+          <td class="paramname"><em>change</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads, changes and writes a text: this is repeated if it was changed by others at the same time. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">change</td><td>function which gets a std::string&amp;: false = no change </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00099">99</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="a5628f493b03f4dda287318c169aef2ec" name="a5628f493b03f4dda287318c169aef2ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5628f493b03f4dda287318c169aef2ec">&#9670;&#160;</a></span>operator T()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::operator T </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00029">29</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="af41c60e538480616bf3ca61c5cced2fe" name="af41c60e538480616bf3ca61c5cced2fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af41c60e538480616bf3ca61c5cced2fe">&#9670;&#160;</a></span>operator++() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::operator++ </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -742,53 +1071,83 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 </table>
 </div><div class="memdoc">
 
-<p>Releases the memory of a value which is available in the storage. </p>
-
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00137">137</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00094">94</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
 
 </div>
 </div>
-<a id="affb4f53b30ac5bf9efa2aed879338f21" name="affb4f53b30ac5bf9efa2aed879338f21"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#affb4f53b30ac5bf9efa2aed879338f21">&#9670;&#160;</a></span>unloaded()</h2>
+<a id="a80af68156df1ff09a27c2cc03d18a04f" name="a80af68156df1ff09a27c2cc03d18a04f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80af68156df1ff09a27c2cc03d18a04f">&#9670;&#160;</a></span>operator++() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">static</a> <a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> tinyredis::RedisValue::unloaded </td>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::operator++ </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0c">RedisType</a>&#160;</td>
-          <td class="paramname"><em>type</em></td><td>)</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Value which is only available in the storage. </p>
-
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00128">128</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00096">96</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
 
 </div>
 </div>
-<a id="a9bfc1cceb7338345efd41e8ca2a88f46" name="a9bfc1cceb7338345efd41e8ca2a88f46"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9bfc1cceb7338345efd41e8ca2a88f46">&#9670;&#160;</a></span>zset()</h2>
+<a id="ab22cea66cc7d85bfae9474d8c327d40e" name="ab22cea66cc7d85bfae9474d8c327d40e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab22cea66cc7d85bfae9474d8c327d40e">&#9670;&#160;</a></span>operator+=()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classtinyredis_1_1RedisZSet.html">RedisZSet</a> &amp; tinyredis::RedisValue::zset </td>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::operator+= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b">Delta</a>&lt; T &gt;&#160;</td>
+          <td class="paramname"><em>delta</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00098">98</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="a3e0b8aeaabef1704a07e25262831e6e0" name="a3e0b8aeaabef1704a07e25262831e6e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e0b8aeaabef1704a07e25262831e6e0">&#9670;&#160;</a></span>operator--() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::operator-- </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -801,49 +1160,468 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00151">151</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00095">95</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="a4f439e0f8caa5f4618f91f93e0e33159" name="a4f439e0f8caa5f4618f91f93e0e33159"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f439e0f8caa5f4618f91f93e0e33159">&#9670;&#160;</a></span>operator--() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::operator-- </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00097">97</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="a4e96bd71ad69f4e0df3bac8c0962df63" name="a4e96bd71ad69f4e0df3bac8c0962df63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e96bd71ad69f4e0df3bac8c0962df63">&#9670;&#160;</a></span>operator-=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::operator-= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinyredis_1_1RedisKey.html#a7c7447a034b978157a1a3dd2545bb66b">Delta</a>&lt; T &gt;&#160;</td>
+          <td class="paramname"><em>delta</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00099">99</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="a6c6ae01c6a0160a21c84c03fbe2b6806" name="a6c6ae01c6a0160a21c84c03fbe2b6806"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c6ae01c6a0160a21c84c03fbe2b6806">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp; <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a>&lt; T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copies the value. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00052">52</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="a377bec1fa9e1fee4ade8cb01b2a59c52" name="a377bec1fa9e1fee4ade8cb01b2a59c52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a377bec1fa9e1fee4ade8cb01b2a59c52">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> &amp; <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00047">47</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="acd44814502972adeb10969b59489759a" name="acd44814502972adeb10969b59489759a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd44814502972adeb10969b59489759a">&#9670;&#160;</a></span>persist()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinyredis::RedisKey::persist </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The data does not expire any more. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00044">44</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="a2338d92e97f346b862f5ab7f7e445661" name="a2338d92e97f346b862f5ab7f7e445661"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2338d92e97f346b862f5ab7f7e445661">&#9670;&#160;</a></span>receiveAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinyredis::RedisKey::receiveAll </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>count</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Provides the open replies: returns false if there was any error. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00127">127</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="a9789cfb5810724443ea6c565543caa36" name="a9789cfb5810724443ea6c565543caa36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9789cfb5810724443ea6c565543caa36">&#9670;&#160;</a></span>rename()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinyredis::RedisKey::rename </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;&#160;</td>
+          <td class="paramname"><em>newName</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Renames the key: existing data with the new name is replaced. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00047">47</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="aadf8c0d611f2615d4ff5e40137e13154" name="aadf8c0d611f2615d4ff5e40137e13154"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadf8c0d611f2615d4ff5e40137e13154">&#9670;&#160;</a></span>sendAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename InputIt , typename Send &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tinyredis::RedisKey::sendAll </td>
+          <td>(</td>
+          <td class="paramtype">InputIt&#160;</td>
+          <td class="paramname"><em>it</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">InputIt&#160;</td>
+          <td class="paramname"><em>last</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Send&#160;</td>
+          <td class="paramname"><em>send</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calls send(iterator) for all elements without waiting for each reply. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00137">137</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="afe87422a58123232fdeac364101ffaac" name="afe87422a58123232fdeac364101ffaac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe87422a58123232fdeac364101ffaac">&#9670;&#160;</a></span>set() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::set </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00035">35</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="afbfc34c76e130bf5c972deeeaf40f766" name="afbfc34c76e130bf5c972deeeaf40f766"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbfc34c76e130bf5c972deeeaf40f766">&#9670;&#160;</a></span>set() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::set </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>seconds</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets a value which expires. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00039">39</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="a27376f4830b6d7dd16a021a25a967b25" name="a27376f4830b6d7dd16a021a25a967b25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27376f4830b6d7dd16a021a25a967b25">&#9670;&#160;</a></span>setIfAbsent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::setIfAbsent </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the value only if there is none. </p>
+<dl class="section return"><dt>Returns</dt><dd>true if the value was set </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00044">44</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="a7ec73c68b4f8b4fbebf9273704fa3be3" name="a7ec73c68b4f8b4fbebf9273704fa3be3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ec73c68b4f8b4fbebf9273704fa3be3">&#9670;&#160;</a></span>store()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::store </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Same as <a class="el" href="classtinyredis_1_1RedisValue.html#afe87422a58123232fdeac364101ffaac">set()</a> </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00033">33</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
+
+</div>
+</div>
+<a id="ac915e4b18fb68382116ff26ee8ae5397" name="ac915e4b18fb68382116ff26ee8ae5397"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac915e4b18fb68382116ff26ee8ae5397">&#9670;&#160;</a></span>toVector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; T &gt; tinyredis::RedisKey::toVector </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a> &amp;&#160;</td>
+          <td class="paramname"><em>reply</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00084">84</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="aebbcc28f71578a65fa5437d96f8e650e" name="aebbcc28f71578a65fa5437d96f8e650e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebbcc28f71578a65fa5437d96f8e650e">&#9670;&#160;</a></span>ttl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">long tinyredis::RedisKey::ttl </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Remaining time in seconds: -1 = does not expire, -2 = no data or error. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00041">41</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
-<a id="a5a1f815c8fda57bcdf1a0abb14b03ac3" name="a5a1f815c8fda57bcdf1a0abb14b03ac3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5a1f815c8fda57bcdf1a0abb14b03ac3">&#9670;&#160;</a></span>expires</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">uint64_t</a> tinyredis::RedisValue::expires = 0</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Expiration time in ms of the internal clock: 0 = never. </p>
-
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00181">181</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
-
-</div>
-</div>
-<a id="aca225f988a29c72b07f79695cc77e83c" name="aca225f988a29c72b07f79695cc77e83c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aca225f988a29c72b07f79695cc77e83c">&#9670;&#160;</a></span>lastUsed</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">uint32_t</a> tinyredis::RedisValue::lastUsed = 0</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Is used to remove the least recently used values from the RAM. </p>
-
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00189">189</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
-
-</div>
-</div>
-<a id="ad46ae209a258626e502e20ba35d683b7" name="ad46ae209a258626e502e20ba35d683b7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad46ae209a258626e502e20ba35d683b7">&#9670;&#160;</a></span>ptr</h2>
+<a id="ab3b92f0074398dcc3f0ede0546590311" name="ab3b92f0074398dcc3f0ede0546590311"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3b92f0074398dcc3f0ede0546590311">&#9670;&#160;</a></span>client</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -852,7 +1630,33 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">void</a>* tinyredis::RedisValue::ptr = <a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">nullptr</a></td>
+          <td class="memname"><a class="el" href="classtinyredis_1_1RedisClient.html">RedisClient</a>&amp; tinyredis::RedisKey::client</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00058">58</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="a29ffe0d4c72a5d29bf6e8ef81f4c0a21" name="a29ffe0d4c72a5d29bf6e8ef81f4c0a21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29ffe0d4c72a5d29bf6e8ef81f4c0a21">&#9670;&#160;</a></span>defaultValue</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T <a class="el" href="classtinyredis_1_1RedisValue.html">tinyredis::RedisValue</a>&lt; T &gt;::defaultValue</td>
         </tr>
       </table>
   </td>
@@ -862,30 +1666,12 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00193">193</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisValue_8h_source.html#l00102">102</a> of file <a class="el" href="RedisValue_8h_source.html">RedisValue.h</a>.</p>
 
 </div>
 </div>
-<a id="ac4e3a0aa7e7e7901970194a22e98acb7" name="ac4e3a0aa7e7e7901970194a22e98acb7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac4e3a0aa7e7e7901970194a22e98acb7">&#9670;&#160;</a></span>storageId</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913c20c0">uint16_t</a> tinyredis::RedisValue::storageId = 0</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Identifies the value in the storage: 0 = not stored. </p>
-
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00187">187</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
-
-</div>
-</div>
-<a id="a39489ad8935498e8fa288c9d19398c90" name="a39489ad8935498e8fa288c9d19398c90"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a39489ad8935498e8fa288c9d19398c90">&#9670;&#160;</a></span>type_</h2>
+<a id="a2d1db2b79a16178510156968e4780a6c" name="a2d1db2b79a16178510156968e4780a6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d1db2b79a16178510156968e4780a6c">&#9670;&#160;</a></span>kMaxRetry</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -894,22 +1680,46 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0c">RedisType</a> tinyredis::RedisValue::type_ = <a class="el" href="namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0ca6adf97f83acf6453d4a6a4b1070f3754">RedisType::None</a></td>
+          <td class="memname">constexpr int tinyredis::RedisKey::kMaxRetry = 20</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTypes_8h_source.html#l00192">192</a> of file <a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00115">115</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
+
+</div>
+</div>
+<a id="a2a7c1cc7d25a313780777cb2ab034621" name="a2a7c1cc7d25a313780777cb2ab034621"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a7c1cc7d25a313780777cb2ab034621">&#9670;&#160;</a></span>name</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string tinyredis::RedisKey::name</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="RedisKey_8h_source.html#l00059">59</a> of file <a class="el" href="RedisKey_8h_source.html">RedisKey.h</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>src/redis/<a class="el" href="RedisTypes_8h_source.html">RedisTypes.h</a></li>
+<li>src/redis/collections/<a class="el" href="RedisValue_8h_source.html">RedisValue.h</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

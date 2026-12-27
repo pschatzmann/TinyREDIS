@@ -1,30 +1,4 @@
 var searchData=
 [
-  ['redisallocator_0',['RedisAllocator',['../structtinyredis_1_1RedisAllocator.html',1,'tinyredis']]],
-  ['redisarg_1',['RedisArg',['../classtinyredis_1_1RedisArg.html',1,'tinyredis']]],
-  ['redisclient_2',['RedisClient',['../classtinyredis_1_1RedisClient.html',1,'tinyredis']]],
-  ['redisconnection_3',['RedisConnection',['../classtinyredis_1_1RedisConnection.html',1,'tinyredis']]],
-  ['redisdatabase_4',['RedisDatabase',['../classtinyredis_1_1RedisDatabase.html',1,'tinyredis']]],
-  ['redisfilestorage_5',['RedisFileStorage',['../classtinyredis_1_1RedisFileStorage.html',1,'tinyredis']]],
-  ['redishashcommands_6',['RedisHashCommands',['../classtinyredis_1_1RedisHashCommands.html',1,'tinyredis']]],
-  ['rediskey_7',['RedisKey',['../structtinyredis_1_1RedisKey.html',1,'tinyredis']]],
-  ['rediskeycommands_8',['RedisKeyCommands',['../classtinyredis_1_1RedisKeyCommands.html',1,'tinyredis']]],
-  ['redislistcommands_9',['RedisListCommands',['../classtinyredis_1_1RedisListCommands.html',1,'tinyredis']]],
-  ['redislocalconnection_10',['RedisLocalConnection',['../classtinyredis_1_1RedisLocalConnection.html',1,'tinyredis']]],
-  ['redispsramallocator_11',['RedisPSRAMAllocator',['../structtinyredis_1_1RedisPSRAMAllocator.html',1,'tinyredis']]],
-  ['redisrecord_12',['RedisRecord',['../structtinyredis_1_1RedisRecord.html',1,'tinyredis']]],
-  ['redisreply_13',['RedisReply',['../classtinyredis_1_1RedisReply.html',1,'tinyredis']]],
-  ['redisserializer_14',['RedisSerializer',['../structtinyredis_1_1RedisSerializer.html',1,'tinyredis']]],
-  ['redisserver_15',['RedisServer',['../classtinyredis_1_1RedisServer.html',1,'tinyredis']]],
-  ['redissession_16',['RedisSession',['../structtinyredis_1_1RedisSession.html',1,'tinyredis']]],
-  ['redissetcommands_17',['RedisSetCommands',['../classtinyredis_1_1RedisSetCommands.html',1,'tinyredis']]],
-  ['redisstorage_18',['RedisStorage',['../classtinyredis_1_1RedisStorage.html',1,'tinyredis']]],
-  ['redisstore_19',['RedisStore',['../classtinyredis_1_1RedisStore.html',1,'tinyredis']]],
-  ['redisstringcommands_20',['RedisStringCommands',['../classtinyredis_1_1RedisStringCommands.html',1,'tinyredis']]],
-  ['redisutil_21',['RedisUtil',['../structtinyredis_1_1RedisUtil.html',1,'tinyredis']]],
-  ['redisvalue_22',['RedisValue',['../classtinyredis_1_1RedisValue.html',1,'tinyredis']]],
-  ['rediszset_23',['RedisZSet',['../classtinyredis_1_1RedisZSet.html',1,'tinyredis']]],
-  ['rediszsetcommands_24',['RedisZSetCommands',['../classtinyredis_1_1RedisZSetCommands.html',1,'tinyredis']]],
-  ['resprequestparser_25',['RespRequestParser',['../classtinyredis_1_1RespRequestParser.html',1,'tinyredis']]],
-  ['respwriter_26',['RespWriter',['../classtinyredis_1_1RespWriter.html',1,'tinyredis']]]
+  ['previous_0',['Previous',['../structtinyredis_1_1RedisIterator_1_1Previous.html',1,'tinyredis::RedisIterator']]]
 ];

@@ -1,15 +1,20 @@
 var searchData=
 [
-  ['id_0',['id',['../structtinyredis_1_1RedisFileStorage_1_1Entry.html#a8efedab646d2c9f151c988e5b648dc5e',1,'tinyredis::RedisFileStorage::Entry::id'],['../structtinyredis_1_1RedisSession.html#a923cc93ee60ef0b9e4f345e26b6d1471',1,'tinyredis::RedisSession::id'],['../structtinyredis_1_1RedisRecord.html#aed679561e4a1e868fe88c0b4f03e7d62',1,'tinyredis::RedisRecord::id']]],
+  ['id_0',['id',['../structtinyredis_1_1RedisSession.html#a923cc93ee60ef0b9e4f345e26b6d1471',1,'tinyredis::RedisSession::id'],['../structtinyredis_1_1RedisRecord.html#aed679561e4a1e868fe88c0b4f03e7d62',1,'tinyredis::RedisRecord::id'],['../structtinyredis_1_1RedisFileStorage_1_1Entry.html#a8efedab646d2c9f151c988e5b648dc5e',1,'tinyredis::RedisFileStorage::Entry::id']]],
   ['idletimeout_1',['idleTimeout',['../classtinyredis_1_1RedisServer.html#a12d434f42e18d1ec3974c8de9c233b47',1,'tinyredis::RedisServer']]],
   ['incr_2',['incr',['../structtinyredis_1_1RedisZSetCommands_1_1ZAddOptions.html#af0bdf36b1c072bb41b59ad1f62f3180d',1,'tinyredis::RedisZSetCommands::ZAddOptions']]],
-  ['input_3',['input',['../classtinyredis_1_1RedisClient.html#a846ce4b05ae6c64068a1039bcdf3a9d0',1,'tinyredis::RedisClient']]],
-  ['inputlen_4',['inputLen',['../classtinyredis_1_1RedisClient.html#a2658779907321e2410077f8fa7e5bceb',1,'tinyredis::RedisClient']]],
-  ['inputpos_5',['inputPos',['../classtinyredis_1_1RedisClient.html#ac5d0fdb7f3fbbc6666a6f0e756b9cc61',1,'tinyredis::RedisClient']]],
-  ['invalid_6',['invalid',['../classtinyredis_1_1RedisFileStorage.html#a768f207bd8f861b9d3d60cd71f404ffc',1,'tinyredis::RedisFileStorage']]],
-  ['ip_7',['ip',['../classtinyredis_1_1RedisClient.html#a63f228449c07c238353121dd86bcb737',1,'tinyredis::RedisClient']]],
-  ['iscached_8',['isCached',['../classtinyredis_1_1RedisStore.html#a6dfe9ebc280163b760ee336f3dff4ffb',1,'tinyredis::RedisStore']]],
-  ['isflushed_9',['isFlushed',['../classtinyredis_1_1RedisClient.html#a3ca114b0418c95640c1243b08f4e78c6',1,'tinyredis::RedisClient']]],
-  ['isopen_10',['isOpen',['../classtinyredis_1_1RedisClient.html#a9ef310f1b2bfe49b636d326baf929e29',1,'tinyredis::RedisClient']]],
-  ['items_11',['items',['../classtinyredis_1_1RedisZSet.html#a3c41f2ceed14aea10e20a730aa30d0a1',1,'tinyredis::RedisZSet']]]
+  ['index_3',['index',['../classtinyredis_1_1RedisVector_1_1Reference.html#a6ec91fe16a4d86f19581516f0e56aaec',1,'tinyredis::RedisVector::Reference']]],
+  ['input_4',['input',['../classtinyredis_1_1RedisClient.html#a846ce4b05ae6c64068a1039bcdf3a9d0',1,'tinyredis::RedisClient']]],
+  ['inputlen_5',['inputLen',['../classtinyredis_1_1RedisClient.html#a2658779907321e2410077f8fa7e5bceb',1,'tinyredis::RedisClient']]],
+  ['inputpos_6',['inputPos',['../classtinyredis_1_1RedisClient.html#ac5d0fdb7f3fbbc6666a6f0e756b9cc61',1,'tinyredis::RedisClient']]],
+  ['invalid_7',['invalid',['../classtinyredis_1_1RedisFileStorage.html#a768f207bd8f861b9d3d60cd71f404ffc',1,'tinyredis::RedisFileStorage']]],
+  ['ip_8',['ip',['../classtinyredis_1_1RedisClient.html#a63f228449c07c238353121dd86bcb737',1,'tinyredis::RedisClient']]],
+  ['isactive_9',['isActive',['../classtinyredis_1_1RedisTransaction.html#a395c8df15bce67b4e306b6573c9a5346',1,'tinyredis::RedisTransaction']]],
+  ['iscached_10',['isCached',['../classtinyredis_1_1RedisStore.html#a6dfe9ebc280163b760ee336f3dff4ffb',1,'tinyredis::RedisStore']]],
+  ['isflushed_11',['isFlushed',['../classtinyredis_1_1RedisClient.html#a3ca114b0418c95640c1243b08f4e78c6',1,'tinyredis::RedisClient']]],
+  ['isopen_12',['isOpen',['../classtinyredis_1_1RedisClient.html#a9ef310f1b2bfe49b636d326baf929e29',1,'tinyredis::RedisClient']]],
+  ['isoverwrite_13',['isOverwrite',['../classtinyredis_1_1RedisRingBuffer.html#afb38496bf58fa936dc8e97b3acb42c0d',1,'tinyredis::RedisRingBuffer']]],
+  ['istransaction_14',['isTransaction',['../classtinyredis_1_1RedisClient.html#abfd771d5e876f54140e14c8d3517166a',1,'tinyredis::RedisClient']]],
+  ['iswatching_15',['isWatching',['../classtinyredis_1_1RedisTransaction.html#a941c24be8d6aeca951dcb29743edc7e5',1,'tinyredis::RedisTransaction']]],
+  ['items_16',['items',['../classtinyredis_1_1StoredZSet.html#a2beeeb4b3293be073fd7a44426e21099',1,'tinyredis::StoredZSet']]]
 ];

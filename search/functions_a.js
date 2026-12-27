@@ -1,15 +1,19 @@
 var searchData=
 [
-  ['lasterror_0',['lastError',['../classtinyredis_1_1RedisClient.html#ae395dc15952ed83132ee67b9595bb9b0',1,'tinyredis::RedisClient']]],
-  ['line_1',['line',['../classtinyredis_1_1RespWriter.html#a8fd2b0e6421659b11fae8db9e01f3ac5',1,'tinyredis::RespWriter']]],
-  ['list_2',['list',['../classtinyredis_1_1RedisValue.html#a8a0f8fc18b9284e3ad6db167db94616e',1,'tinyredis::RedisValue']]],
-  ['llen_3',['llen',['../classtinyredis_1_1RedisClient.html#a5a01a9100dfbb8c141a2339392438c38',1,'tinyredis::RedisClient']]],
-  ['load_4',['load',['../classtinyredis_1_1RedisFileStorage.html#a5390316e80922d99caa209110dfdf503',1,'tinyredis::RedisFileStorage::load()'],['../classtinyredis_1_1RedisStorage.html#afc3974def13163d761056701769a43b9',1,'tinyredis::RedisStorage::load()'],['../classtinyredis_1_1RedisStore.html#a94efc25f5f5c88e64d0933bab25fc4c4',1,'tinyredis::RedisStore::load()']]],
-  ['login_5',['login',['../classtinyredis_1_1RedisDatabase.html#a37bab71d0737ae11d7e01fc3501d57c1',1,'tinyredis::RedisDatabase']]],
-  ['lower_6',['lower',['../classtinyredis_1_1RedisStore.html#a88572e0815322c3b67a1eac4b7be8a1e',1,'tinyredis::RedisStore']]],
-  ['lowerbound_7',['lowerBound',['../classtinyredis_1_1RedisZSet.html#a39a404c65dce9a723f2b6b098386f8cc',1,'tinyredis::RedisZSet']]],
-  ['lpop_8',['lpop',['../classtinyredis_1_1RedisClient.html#a5b1287a76b1db1e83852404d38e27b90',1,'tinyredis::RedisClient']]],
-  ['lpush_9',['lpush',['../classtinyredis_1_1RedisClient.html#a5bc8c4d314fead62312bf42ecbe936b9',1,'tinyredis::RedisClient']]],
-  ['lrange_10',['lrange',['../classtinyredis_1_1RedisClient.html#afcb4de7af016595c75dab338326a1d76',1,'tinyredis::RedisClient']]],
-  ['ltrim_11',['ltrim',['../classtinyredis_1_1RedisClient.html#a0059348dbca39d73076edffbe463ae39',1,'tinyredis::RedisClient']]]
+  ['last_0',['last',['../classtinyredis_1_1RedisRingBuffer.html#a2e556cf0196df385f9982be831c6290f',1,'tinyredis::RedisRingBuffer']]],
+  ['lasterror_1',['lasterror',['../classtinyredis_1_1RedisKey.html#a207a5da0951f0c780038e8fc85785869',1,'tinyredis::RedisKey::lastError()'],['../classtinyredis_1_1RedisClient.html#ae395dc15952ed83132ee67b9595bb9b0',1,'tinyredis::RedisClient::lastError()']]],
+  ['length_2',['length',['../classtinyredis_1_1RedisString.html#a0e543f5981ecf5d62d85168a2402a118',1,'tinyredis::RedisString']]],
+  ['line_3',['line',['../classtinyredis_1_1RespWriter.html#a8fd2b0e6421659b11fae8db9e01f3ac5',1,'tinyredis::RespWriter']]],
+  ['list_4',['list',['../classtinyredis_1_1StoredValue.html#abefd45dde318a7b1ece31184eebd3f06',1,'tinyredis::StoredValue']]],
+  ['llen_5',['llen',['../classtinyredis_1_1RedisClient.html#a5a01a9100dfbb8c141a2339392438c38',1,'tinyredis::RedisClient']]],
+  ['load_6',['load',['../classtinyredis_1_1RedisStorage.html#aa564ab178491debed180574bc72fc0ba',1,'tinyredis::RedisStorage::load()'],['../classtinyredis_1_1RedisStore.html#a8c2152fc6317dc47c60727e618fb9153',1,'tinyredis::RedisStore::load()'],['../classtinyredis_1_1RedisFileStorage.html#a0e6c6d5a741974c805d40c1cf87533d6',1,'tinyredis::RedisFileStorage::load()'],['../classtinyredis_1_1RedisValue.html#a52d2ecc1a6204f4105154887186934f4',1,'tinyredis::RedisValue::load()'],['../classtinyredis_1_1RedisIterator.html#a98b071c2e727b5c01a3ef64d2350e01b',1,'tinyredis::RedisIterator::load()']]],
+  ['login_7',['login',['../classtinyredis_1_1RedisDatabase.html#a2c5d2883e338372c3e7b87b647acf209',1,'tinyredis::RedisDatabase']]],
+  ['lower_8',['lower',['../classtinyredis_1_1RedisStore.html#a08e8dd9c1104e722f45ff1f923ec97a3',1,'tinyredis::RedisStore']]],
+  ['lower_5fbound_9',['lower_bound',['../classtinyredis_1_1RedisSortedSet.html#af39db086030bea60d4fa99b88236e894',1,'tinyredis::RedisSortedSet']]],
+  ['lowerbound_10',['lowerBound',['../classtinyredis_1_1StoredZSet.html#a1ef652dd1aae303053873233b2ae2805',1,'tinyredis::StoredZSet']]],
+  ['lowest_11',['lowest',['../classtinyredis_1_1RedisSortedSet.html#ae4422434242a82c95dca8b65014a57ed',1,'tinyredis::RedisSortedSet']]],
+  ['lpop_12',['lpop',['../classtinyredis_1_1RedisClient.html#a5b1287a76b1db1e83852404d38e27b90',1,'tinyredis::RedisClient']]],
+  ['lpush_13',['lpush',['../classtinyredis_1_1RedisClient.html#a5bc8c4d314fead62312bf42ecbe936b9',1,'tinyredis::RedisClient']]],
+  ['lrange_14',['lrange',['../classtinyredis_1_1RedisClient.html#afcb4de7af016595c75dab338326a1d76',1,'tinyredis::RedisClient']]],
+  ['ltrim_15',['ltrim',['../classtinyredis_1_1RedisClient.html#a0059348dbca39d73076edffbe463ae39',1,'tinyredis::RedisClient']]]
 ];

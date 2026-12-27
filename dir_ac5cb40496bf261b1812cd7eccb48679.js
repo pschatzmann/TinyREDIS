@@ -1,5 +1,6 @@
 var dir_ac5cb40496bf261b1812cd7eccb48679 =
 [
+    [ "collections", "dir_1dc895b881593ad17c9d46559c7603f2.html", "dir_1dc895b881593ad17c9d46559c7603f2" ],
     [ "RedisAllocator.h", "RedisAllocator_8h.html", "RedisAllocator_8h" ],
     [ "RedisClient.h", "redis_2RedisClient_8h.html", "redis_2RedisClient_8h" ],
     [ "RedisConfig.h", "RedisConfig_8h.html", "RedisConfig_8h" ],

@@ -108,12 +108,48 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
 <p>Beyond storing simple values you get lists, hashes, sets, sorted sets, keys which expire automatically, transactions and messages with publish / subscribe.</p>
 <p>The network is defined by the Arduino objects that you pass to the constructor (e.g. a <code>WiFiServer</code>, <code>EthernetServer</code>, <code>WiFiClient</code> or <code>WiFiClientSecure</code>), so the library is not limited to a specific platform. The data is kept in memory (on the ESP32 and RP2350 in the PSRAM, if available) and can optionally be stored in files, e.g. on an SD card.</p>
 <h1><a class="anchor" id="autotoc_md1"></a>
+STL Inspired Collection Classes</h1>
+<p>You do not need to know any Redis commands: with <code><a class="el" href="RedisCollections_8h.html">RedisCollections.h</a></code> you can use the data on the server like the containers of the C++ standard library (STL). The classes have the same method names and support range based for loops. Several devices can share a collection by using the same name, and the data is still available after a restart of your device.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Class   </th><th class="markdownTableHeadNone">Inspired by   </th><th class="markdownTableHeadNone">Use    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisValue.html">RedisValue</a>   </td><td class="markdownTableBodyNone"><code>std::atomic</code>   </td><td class="markdownTableBodyNone">single value or counter    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisString.html">RedisString</a>   </td><td class="markdownTableBodyNone"><code>std::string</code>   </td><td class="markdownTableBodyNone">long or growing text    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisBitset.html">RedisBitset</a>   </td><td class="markdownTableBodyNone"><code>std::bitset</code>   </td><td class="markdownTableBodyNone">many flags    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisVector.html">RedisVector</a>   </td><td class="markdownTableBodyNone"><code>std::vector</code>   </td><td class="markdownTableBodyNone">list with access by index    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisDeque.html">RedisDeque</a>   </td><td class="markdownTableBodyNone"><code>std::deque</code>   </td><td class="markdownTableBodyNone">list which can be changed at both ends    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisMap.html">RedisMap</a>   </td><td class="markdownTableBodyNone"><code>std::unordered_map</code>   </td><td class="markdownTableBodyNone">named values    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisSet.html">RedisSet</a>   </td><td class="markdownTableBodyNone"><code>std::unordered_set</code>   </td><td class="markdownTableBodyNone">unique values    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisSortedSet.html">RedisSortedSet</a>   </td><td class="markdownTableBodyNone"><code>std::multimap</code>   </td><td class="markdownTableBodyNone">values which are sorted by a number or time    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisQueue.html">RedisQueue</a>   </td><td class="markdownTableBodyNone"><code>std::queue</code>   </td><td class="markdownTableBodyNone">passes entries to other devices    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisPriorityQueue.html">RedisPriorityQueue</a>   </td><td class="markdownTableBodyNone"><code>std::priority_queue</code>   </td><td class="markdownTableBodyNone">provides the most important entry first   </td></tr>
+</table>
+<p>There are some additional classes which have no counterpart in the STL:</p>
+<ul>
+<li><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisRingBuffer.html">RedisRingBuffer</a>: limited number of entries, which rejects new entries or replaces the oldest ones if it is full</li>
+<li><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisKeys.html">RedisKeys</a>: loops over the names of the stored keys</li>
+<li><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisTopic.html">RedisTopic</a>: sends values to all listening devices</li>
+<li><a href="https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisTransaction.html">RedisTransaction</a>: executes multiple changes in a single step</li>
+</ul>
+<p>Further details and samples can be found in the <a href="https://github.com/pschatzmann/TinyREDIS/wiki/Collections">Wiki</a>.</p>
+<h1><a class="anchor" id="autotoc_md2"></a>
 Documentation</h1>
 <p>The documentation is in the <a href="https://github.com/pschatzmann/TinyREDIS/wiki">Wiki</a>:</p>
 <ul>
 <li><a href="https://github.com/pschatzmann/TinyREDIS/wiki/Tutorial">Tutorial</a>: introduction to Redis for Arduino users</li>
 <li><a href="https://github.com/pschatzmann/TinyREDIS/wiki/Server">Server</a>: setup and access to the data from your own sketch</li>
 <li><a href="https://github.com/pschatzmann/TinyREDIS/wiki/Client">Client</a>: commands, publish / subscribe and pipelining</li>
+<li><a href="https://github.com/pschatzmann/TinyREDIS/wiki/Collections">Collections</a>: use the data like the containers of the STL</li>
 <li><a href="https://github.com/pschatzmann/TinyREDIS/wiki/Storage">Storage</a>: storing the data on an SD card</li>
 <li><a href="https://github.com/pschatzmann/TinyREDIS/wiki/Supported-Commands">Supported Commands</a></li>
 <li><a href="https://github.com/pschatzmann/TinyREDIS/wiki/Configuration">Configuration</a>: memory limits and other settings</li>
@@ -126,16 +162,17 @@ Documentation</h1>
 <li><a href="examples/server-local/server-local.ino">server-local</a>: the sketch provides its own sensor data</li>
 <li><a href="examples/server-sd/server-sd.ino">server-sd</a>: the data is stored on an SD card</li>
 <li><a href="examples/client/client.ino">client</a>: writes and reads values</li>
+<li><a href="examples/collections/collections.ino">collections</a>: map, ring buffer and queue which are shared by multiple devices</li>
 <li><a href="examples/client-subscribe/client-subscribe.ino">client-subscribe</a>: receives messages</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md2"></a>
+<h1><a class="anchor" id="autotoc_md3"></a>
 Installation</h1>
 <p>You can download the library as zip and call include Library -&gt; zip library. Or you can git clone this project into the Arduino libraries folder e.g. with</p>
 <div class="fragment"><div class="line">cd  ~/Documents/Arduino/libraries</div>
 <div class="line">git clone https://github.com/pschatzmann/TinyREDIS.git</div>
 </div><!-- fragment --><p>I recommend to use git because you can easily update to the latest version just by executing the <code>git pull</code> command in the project folder.</p>
 <p>The library needs the C++ standard library, so AVR boards (Uno, Mega) are not supported.</p>
-<h1><a class="anchor" id="autotoc_md3"></a>
+<h1><a class="anchor" id="autotoc_md4"></a>
 License</h1>
 <p>[MIT](LICENSE) </p>
 </div></div><!-- PageDoc -->

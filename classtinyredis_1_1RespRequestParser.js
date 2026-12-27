@@ -23,7 +23,7 @@ var classtinyredis_1_1RespRequestParser =
     [ "bulkLen", "classtinyredis_1_1RespRequestParser.html#ac6d38fe4bcf6f8688d57ef3712864fc5", null ],
     [ "errorText", "classtinyredis_1_1RespRequestParser.html#a082426e2b2e8ee0cef86c1c8d4b8fcd3", null ],
     [ "expected", "classtinyredis_1_1RespRequestParser.html#a7a5162fc3acc9b86b875fc8c7b393efa", null ],
-    [ "line", "classtinyredis_1_1RespRequestParser.html#a010aa5a7853545c3b3d98fcfae220829", null ],
+    [ "line", "classtinyredis_1_1RespRequestParser.html#a056d968c55c825596a36f88479c30b1f", null ],
     [ "state", "classtinyredis_1_1RespRequestParser.html#a5de1aae28d61f5a81e0b268bb014e043", null ],
     [ "total", "classtinyredis_1_1RespRequestParser.html#ab54f51fe2f0cb3b8b567cf79aa9698f0", null ]
 ];
