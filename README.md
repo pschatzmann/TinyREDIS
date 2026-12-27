@@ -32,10 +32,10 @@ The documentation is in the [Wiki](https://github.com/pschatzmann/TinyREDIS/wiki
 
 - [Tutorial](https://github.com/pschatzmann/TinyREDIS/wiki/Tutorial): introduction to Redis for Arduino users
 - [Server](https://github.com/pschatzmann/TinyREDIS/wiki/Server): setup and access to the data from your own sketch
-- [Client](https://github.com/pschatzmann/TinyREDIS/wiki/Client): commands, publish / subscribe and pipelining
-- [STL Inspired Collection Classes](https://github.com/pschatzmann/TinyREDIS/wiki/STL-Inspired-Collection-Classes): use the data like the containers of the C++ standard library
 - [Storage](https://github.com/pschatzmann/TinyREDIS/wiki/Storage): storing the data on an SD card
+- [Client](https://github.com/pschatzmann/TinyREDIS/wiki/Client): commands, publish / subscribe and pipelining
 - [Supported Commands](https://github.com/pschatzmann/TinyREDIS/wiki/Supported-Commands)
+- [STL Inspired Collection Classes](https://github.com/pschatzmann/TinyREDIS/wiki/STL-Inspired-Collection-Classes): use the data like the containers of the C++ standard library
 - [Configuration](https://github.com/pschatzmann/TinyREDIS/wiki/Configuration): memory limits and other settings
 - [Running on the Desktop](https://github.com/pschatzmann/TinyREDIS/wiki/Running-on-the-Desktop): build with cmake and automatic tests
 - [Class Documentation](https://pschatzmann.github.io/TinyREDIS/annotated.html): generated with Doxygen
@@ -46,8 +46,8 @@ Examples
 - [server-local](examples/server-local/server-local.ino): the sketch provides its own sensor data
 - [server-sd](examples/server-sd/server-sd.ino): the data is stored on an SD card
 - [client](examples/client/client.ino): writes and reads values
-- [collections](examples/collections/collections.ino): map, ring buffer and queue which are shared by multiple devices
 - [client-subscribe](examples/client-subscribe/client-subscribe.ino): receives messages
+- [collections](examples/collections/collections.ino): map, ring buffer and queue which are shared by multiple devices
 
 ## Installation
 
