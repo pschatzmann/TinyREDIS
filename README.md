@@ -30,6 +30,7 @@ the ESP32 and RP2350 in the PSRAM, if available) and can optionally be stored in
 
 The documentation is in the [Wiki](https://github.com/pschatzmann/TinyREDIS/wiki):
 
+- [Tutorial](https://github.com/pschatzmann/TinyREDIS/wiki/Tutorial): introduction to Redis for Arduino users
 - [Server](https://github.com/pschatzmann/TinyREDIS/wiki/Server): setup and access to the data from your own sketch
 - [Client](https://github.com/pschatzmann/TinyREDIS/wiki/Client): commands, publish / subscribe and pipelining
 - [Storage](https://github.com/pschatzmann/TinyREDIS/wiki/Storage): storing the data on an SD card
