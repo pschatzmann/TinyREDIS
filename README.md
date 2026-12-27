@@ -33,8 +33,7 @@ The documentation is in the [Wiki](https://github.com/pschatzmann/TinyREDIS/wiki
 - [Tutorial](https://github.com/pschatzmann/TinyREDIS/wiki/Tutorial): introduction to Redis for Arduino users
 - [Server](https://github.com/pschatzmann/TinyREDIS/wiki/Server): setup and access to the data from your own sketch
 - [Storage](https://github.com/pschatzmann/TinyREDIS/wiki/Storage): storing the data on an SD card
-- [Client](https://github.com/pschatzmann/TinyREDIS/wiki/Client): commands, publish / subscribe and pipelining
-- [Supported Commands](https://github.com/pschatzmann/TinyREDIS/wiki/Supported-Commands)
+- [Client](https://github.com/pschatzmann/TinyREDIS/wiki/Client): supported commands, publish / subscribe and pipelining
 - [STL Inspired Collection Classes](https://github.com/pschatzmann/TinyREDIS/wiki/STL-Inspired-Collection-Classes): use the data like the containers of the C++ standard library
 - [Configuration](https://github.com/pschatzmann/TinyREDIS/wiki/Configuration): memory limits and other settings
 - [Running on the Desktop](https://github.com/pschatzmann/TinyREDIS/wiki/Running-on-the-Desktop): build with cmake and automatic tests
