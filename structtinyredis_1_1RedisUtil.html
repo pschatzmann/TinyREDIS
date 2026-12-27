@@ -197,7 +197,7 @@ Static Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00153">153</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00155">155</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
 
 </div>
 </div>
@@ -261,7 +261,7 @@ Static Protected Member Functions</h2></td></tr>
 
 <p>Same rules as fpconv_dtoa which is used by the official server. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00188">188</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00190">190</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
 
 </div>
 </div>
@@ -303,7 +303,7 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 
 <p>Compares with a text ignoring the case. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00078">78</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00080">80</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
 
 </div>
 </div>
@@ -350,12 +350,14 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 <p>Shortest representation which provides the same number, in the same format as the official server. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramname">value</td><td>the number to convert </td></tr>
+    <tr><td class="paramname">out</td><td>buffer with at least kNumberSize or (if plain) kPlainSize bytes </td></tr>
     <tr><td class="paramname">plain</td><td>never use an exponent and hide rounding errors: this is the format of INCRBYFLOAT </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00067">67</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00069">69</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
 
 </div>
 </div>
@@ -402,7 +404,7 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 <p>Same result as printf("%.*e"): for microcontrollers which do not support floating point numbers in printf. </p>
 <p>Values with 16 or more digits might have a rounding error in the last digit. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00227">227</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00229">229</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
 
 </div>
 </div>
@@ -442,7 +444,7 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 
 <p>Shortest representation of a float: 0.1f is 0.1 and not 0.10000000149. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00072">72</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00074">74</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
 
 </div>
 </div>
@@ -538,7 +540,7 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00158">158</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00160">160</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
 
 </div>
 </div>
@@ -590,7 +592,7 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 
 <p>Glob-style pattern matching: supports * ? [a-z] [^a] and \ as escape. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00083">83</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00085">85</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
 
 </div>
 </div>
@@ -630,7 +632,7 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00107">107</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00109">109</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
 
 </div>
 </div>
@@ -682,7 +684,7 @@ template&lt;<a class="el" href="RedisConfig_8h.html#a5b21fd95bca406bcbb8a3553913
 
 <p>Matches one character and moves pos behind the pattern element. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00113">113</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisUtil_8h_source.html#l00115">115</a> of file <a class="el" href="RedisUtil_8h_source.html">RedisUtil.h</a>.</p>
 
 </div>
 </div>

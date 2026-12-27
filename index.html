@@ -106,7 +106,7 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
 <li>a <b>client</b> (<code>RedisClient</code>) to store and exchange data with any Redis server: the official one on a PC or Raspberry Pi, or another microcontroller, e.g. with PSRAM or an SD card.</li>
 </ul>
 <p>Beyond storing simple values you get lists, hashes, sets, sorted sets, keys which expire automatically, transactions and messages with publish / subscribe.</p>
-<p>The network is defined by the Arduino objects that you pass to the constructor (e.g. a <code>WiFiServer</code>, <code>EthernetServer</code>, <code>WiFiClient</code> or <code>WiFiClientSecure</code>), so the library is not limited to a specific platform. The data is kept in memory and can optionally be stored in files, e.g. on an SD card.</p>
+<p>The network is defined by the Arduino objects that you pass to the constructor (e.g. a <code>WiFiServer</code>, <code>EthernetServer</code>, <code>WiFiClient</code> or <code>WiFiClientSecure</code>), so the library is not limited to a specific platform. The data is kept in memory (on the ESP32 and RP2350 in the PSRAM, if available) and can optionally be stored in files, e.g. on an SD card.</p>
 <h1><a class="anchor" id="autotoc_md1"></a>
 Documentation</h1>
 <p>The documentation is in the <a href="https://github.com/pschatzmann/TinyREDIS/wiki">Wiki</a>:</p>
