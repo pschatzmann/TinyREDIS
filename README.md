@@ -38,7 +38,7 @@ The documentation is in the [Wiki](https://github.com/pschatzmann/TinyREDIS/wiki
 - [STL Inspired Collection Classes](https://github.com/pschatzmann/TinyREDIS/wiki/STL-Inspired-Collection-Classes): use the data like the containers of the C++ standard library
 - [Configuration](https://github.com/pschatzmann/TinyREDIS/wiki/Configuration): memory limits and other settings
 - [Running on the Desktop](https://github.com/pschatzmann/TinyREDIS/wiki/Running-on-the-Desktop): build with cmake and automatic tests
-- [Class Documentation](https://pschatzmann.github.io/TinyREDIS/annotated.html): generated with Doxygen
+- [Class Documentation](https://pschatzmann.github.io/TinyREDIS/topics.html): generated with Doxygen
 
 ## Installation
 
