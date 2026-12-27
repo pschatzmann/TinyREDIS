@@ -1,9 +1,6 @@
 var RedisTypes_8h =
 [
-    [ "tinyredis::StoredZSet", "classtinyredis_1_1StoredZSet.html", "classtinyredis_1_1StoredZSet" ],
     [ "tinyredis::StoredZSet::Item", "structtinyredis_1_1StoredZSet_1_1Item.html", "structtinyredis_1_1StoredZSet_1_1Item" ],
-    [ "tinyredis::StoredValue", "classtinyredis_1_1StoredValue.html", "classtinyredis_1_1StoredValue" ],
-    [ "tinyredis::StoredKey", "structtinyredis_1_1StoredKey.html", "structtinyredis_1_1StoredKey" ],
     [ "RedisArgs", "RedisTypes_8h.html#ad7858380fb1e7c9fc2b04fddda100d1b", null ],
     [ "RedisKeyspace", "RedisTypes_8h.html#ab850662bfbcf8d836a68a253d09164cc", null ],
     [ "StoredHash", "RedisTypes_8h.html#a8066138bdf14b3e4a6d7bc8abbc6f266", null ],

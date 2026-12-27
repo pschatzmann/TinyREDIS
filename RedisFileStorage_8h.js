@@ -1,6 +1,5 @@
 var RedisFileStorage_8h =
 [
-    [ "tinyredis::RedisFileStorage< TFileSystem >", "classtinyredis_1_1RedisFileStorage.html", "classtinyredis_1_1RedisFileStorage" ],
     [ "tinyredis::RedisFileStorage< TFileSystem >::Entry", "structtinyredis_1_1RedisFileStorage_1_1Entry.html", "structtinyredis_1_1RedisFileStorage_1_1Entry" ],
     [ "tinyredis::RedisFileStorage< TFileSystem >::Counter", "structtinyredis_1_1RedisFileStorage_1_1Counter.html", "structtinyredis_1_1RedisFileStorage_1_1Counter" ],
     [ "tinyredis::RedisFileStorage< TFileSystem >::FileSink", "structtinyredis_1_1RedisFileStorage_1_1FileSink.html", "structtinyredis_1_1RedisFileStorage_1_1FileSink" ],

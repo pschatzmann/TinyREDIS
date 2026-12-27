@@ -95,7 +95,7 @@ $(document).ready(function(){initNavTree('classtinyredis_1_1RedisTopic.html','')
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pro-attribs">Protected Attributes</a> &#124;
 <a href="classtinyredis_1_1RedisTopic-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">tinyredis::RedisTopic&lt; T &gt; Class Template Reference</div></div>
+  <div class="headertitle"><div class="title">tinyredis::RedisTopic&lt; T &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__redis__collections.html">STL Inspired Collection Classes</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -142,7 +142,7 @@ Protected Attributes</h2></td></tr>
 class tinyredis::RedisTopic&lt; T &gt;</div><p>Sends values to all devices which are listening at the moment (publish / subscribe): the values are not stored. </p>
 <p>A connection which is used to receive messages can not execute any other commands, so use a separate <a class="el" href="classtinyredis_1_1RedisClient.html" title="Client for any Redis server.">RedisClient</a> for this. It can be shared by multiple topics. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00015">15</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00016">16</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
 </div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="adc3da7521c6da827e34bf41612336239" name="adc3da7521c6da827e34bf41612336239"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adc3da7521c6da827e34bf41612336239">&#9670;&#160;</a></span>Callback</h2>
@@ -160,7 +160,7 @@ template&lt;typename T &gt; </div>
 
 <p>Function which is called for each received value. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00018">18</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00019">19</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
 
 </div>
 </div>
@@ -201,7 +201,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00020">20</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00021">21</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
 
 </div>
 </div>
@@ -233,7 +233,7 @@ template&lt;typename T &gt; </div>
 
 <p>Name of the channel. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00024">24</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00025">25</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
 
 </div>
 </div>
@@ -265,7 +265,7 @@ template&lt;typename T &gt; </div>
 <p>Receives the values of all topics which are using the same client: call it repeatedly in your loop(). </p>
 <p>It subscribes again if the connection was lost </p><dl class="section return"><dt>Returns</dt><dd>false if there is no connection </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00051">51</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00052">52</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
 
 </div>
 </div>
@@ -298,7 +298,7 @@ template&lt;typename T &gt; </div>
 <p>Sends a value. </p>
 <dl class="section return"><dt>Returns</dt><dd>number of receivers or -1 if there was an error </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00027">27</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00028">28</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
 
 </div>
 </div>
@@ -331,7 +331,7 @@ template&lt;typename T &gt; </div>
 <p>Defines the function which is called for the received values. </p>
 <p>Values which can not be converted are ignored </p><dl class="section return"><dt>Returns</dt><dd>false if there was an error: <a class="el" href="classtinyredis_1_1RedisTopic.html#ae528399f71042508bbe6dd6830f5c2ec" title="Receives the values of all topics which are using the same client: call it repeatedly in your loop().">doLoop()</a> is trying it again </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00034">34</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00035">35</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
 
 </div>
 </div>
@@ -362,7 +362,7 @@ template&lt;typename T &gt; </div>
 
 <p>Does not receive any further values. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00043">43</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00044">44</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
 
 </div>
 </div>
@@ -389,7 +389,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00054">54</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00055">55</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
 
 </div>
 </div>
@@ -415,7 +415,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00055">55</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisTopic_8h_source.html#l00056">56</a> of file <a class="el" href="RedisTopic_8h_source.html">RedisTopic.h</a>.</p>
 
 </div>
 </div>

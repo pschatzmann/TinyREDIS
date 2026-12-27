@@ -1,6 +1,5 @@
 var RedisStore_8h =
 [
-    [ "tinyredis::RedisStore", "classtinyredis_1_1RedisStore.html", "classtinyredis_1_1RedisStore" ],
     [ "tinyredis::RedisStore::Context", "structtinyredis_1_1RedisStore_1_1Context.html", "structtinyredis_1_1RedisStore_1_1Context" ],
     [ "REDIS_HAS_CLOCK", "RedisStore_8h.html#a7b99bcd95a3b3b02dfec48c220d9d0bf", null ],
     [ "kNaN", "RedisStore_8h.html#a429f06489ad9a48d06b6212623d13d5d", null ],

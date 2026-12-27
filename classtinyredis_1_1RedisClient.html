@@ -98,7 +98,7 @@ $(document).ready(function(){initNavTree('classtinyredis_1_1RedisClient.html',''
 <a href="#pro-attribs">Protected Attributes</a> &#124;
 <a href="#friends">Friends</a> &#124;
 <a href="classtinyredis_1_1RedisClient-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">tinyredis::RedisClient Class Reference</div></div>
+  <div class="headertitle"><div class="title">tinyredis::RedisClient Class Reference<div class="ingroups"><a class="el" href="group__redis__client.html">Client</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -116,10 +116,13 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a9fe1bd2fd714b0b64f2350063be31033" id="r_a9fe1bd2fd714b0b64f2350063be31033"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a9fe1bd2fd714b0b64f2350063be31033">RedisClient</a> (Client &amp;<a class="el" href="classtinyredis_1_1RedisClient.html#a000dfaff056abde397ec8056557144bf">client</a>)</td></tr>
+<tr class="memdesc:a9fe1bd2fd714b0b64f2350063be31033"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the network client which is used for the connection.  <br /></td></tr>
 <tr class="separator:a9fe1bd2fd714b0b64f2350063be31033"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6ad6b9245e7c69409d9cf4d11acff2fd" id="r_a6ad6b9245e7c69409d9cf4d11acff2fd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a6ad6b9245e7c69409d9cf4d11acff2fd">RedisClient</a> (const <a class="el" href="classtinyredis_1_1RedisClient.html">RedisClient</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a6ad6b9245e7c69409d9cf4d11acff2fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Can not be copied, because the connection can not be shared.  <br /></td></tr>
 <tr class="separator:a6ad6b9245e7c69409d9cf4d11acff2fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2207d5bfb48e87cffd3939694b58cfed" id="r_a2207d5bfb48e87cffd3939694b58cfed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisClient.html">RedisClient</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a2207d5bfb48e87cffd3939694b58cfed">operator=</a> (const <a class="el" href="classtinyredis_1_1RedisClient.html">RedisClient</a> &amp;)=delete</td></tr>
+<tr class="memdesc:a2207d5bfb48e87cffd3939694b58cfed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Can not be assigned.  <br /></td></tr>
 <tr class="separator:a2207d5bfb48e87cffd3939694b58cfed"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7de6c602e5e57ef776d3261a13423f4f" id="r_a7de6c602e5e57ef776d3261a13423f4f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a7de6c602e5e57ef776d3261a13423f4f">setPassword</a> (const char *pwd, const char *userName=&quot;&quot;)</td></tr>
 <tr class="memdesc:a7de6c602e5e57ef776d3261a13423f4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the login information: call it before <a class="el" href="classtinyredis_1_1RedisClient.html#aca1ceffbaee5077376c995cfb3cce0a4" title="Connects to the server.">begin()</a>  <br /></td></tr>
@@ -131,11 +134,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aca1ceffbaee5077376c995cfb3cce0a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connects to the server.  <br /></td></tr>
 <tr class="separator:aca1ceffbaee5077376c995cfb3cce0a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3d3ce159cec442c4ba0e2d3fa624e440" id="r_a3d3ce159cec442c4ba0e2d3fa624e440"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a3d3ce159cec442c4ba0e2d3fa624e440">begin</a> (IPAddress address, uint16_t portNo=<a class="el" href="RedisConfig_8h.html#a8aae1fedf76d616ce2ca0ce8de2ff175">REDIS_PORT</a>)</td></tr>
+<tr class="memdesc:a3d3ce159cec442c4ba0e2d3fa624e440"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connects to the server with the indicated IP address.  <br /></td></tr>
 <tr class="separator:a3d3ce159cec442c4ba0e2d3fa624e440"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a63d738f0c7d77377be0c3bcbbfd89f4e" id="r_a63d738f0c7d77377be0c3bcbbfd89f4e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a63d738f0c7d77377be0c3bcbbfd89f4e">end</a> ()</td></tr>
 <tr class="memdesc:a63d738f0c7d77377be0c3bcbbfd89f4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the connection.  <br /></td></tr>
 <tr class="separator:a63d738f0c7d77377be0c3bcbbfd89f4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2dd5424ab54b01c2e6117b123df7aa4a" id="r_a2dd5424ab54b01c2e6117b123df7aa4a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a2dd5424ab54b01c2e6117b123df7aa4a">connected</a> ()</td></tr>
+<tr class="memdesc:a2dd5424ab54b01c2e6117b123df7aa4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the connection is open.  <br /></td></tr>
 <tr class="separator:a2dd5424ab54b01c2e6117b123df7aa4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae395dc15952ed83132ee67b9595bb9b0" id="r_ae395dc15952ed83132ee67b9595bb9b0"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#ae395dc15952ed83132ee67b9595bb9b0">lastError</a> () const</td></tr>
 <tr class="memdesc:ae395dc15952ed83132ee67b9595bb9b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Message of the last error.  <br /></td></tr>
@@ -155,12 +160,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a8732022dba02d76a62c57208d767f383"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pipelining: provides the reply of the next command.  <br /></td></tr>
 <tr class="separator:a8732022dba02d76a62c57208d767f383"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a39a079852817c1fc906aafd89e1744b7" id="r_a39a079852817c1fc906aafd89e1744b7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a39a079852817c1fc906aafd89e1744b7">ping</a> ()</td></tr>
+<tr class="memdesc:a39a079852817c1fc906aafd89e1744b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the server is answering.  <br /></td></tr>
 <tr class="separator:a39a079852817c1fc906aafd89e1744b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a50053f58a23310e10a86d529c7ceb460" id="r_a50053f58a23310e10a86d529c7ceb460"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a50053f58a23310e10a86d529c7ceb460">info</a> (const char *section=&quot;default&quot;)</td></tr>
+<tr class="memdesc:a50053f58a23310e10a86d529c7ceb460"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides information about the server as text.  <br /></td></tr>
 <tr class="separator:a50053f58a23310e10a86d529c7ceb460"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a55f6fdbb0973a52998c4ebf080f10794" id="r_a55f6fdbb0973a52998c4ebf080f10794"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a55f6fdbb0973a52998c4ebf080f10794">dbSize</a> ()</td></tr>
+<tr class="memdesc:a55f6fdbb0973a52998c4ebf080f10794"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of keys.  <br /></td></tr>
 <tr class="separator:a55f6fdbb0973a52998c4ebf080f10794"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac1d3e8ba7466bf46739ea0b0ab34b410" id="r_ac1d3e8ba7466bf46739ea0b0ab34b410"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#ac1d3e8ba7466bf46739ea0b0ab34b410">flushDb</a> ()</td></tr>
+<tr class="memdesc:ac1d3e8ba7466bf46739ea0b0ab34b410"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes all keys.  <br /></td></tr>
 <tr class="separator:ac1d3e8ba7466bf46739ea0b0ab34b410"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a89a72334c930f73804f3fb452e7cfa82" id="r_a89a72334c930f73804f3fb452e7cfa82"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a89a72334c930f73804f3fb452e7cfa82">setName</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;name)</td></tr>
 <tr class="memdesc:a89a72334c930f73804f3fb452e7cfa82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of this connection: is shown by CLIENT LIST.  <br /></td></tr>
@@ -172,83 +181,118 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:abcba0372831e28c67bdeacadae46ee32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes all open changes to the storage of the server.  <br /></td></tr>
 <tr class="separator:abcba0372831e28c67bdeacadae46ee32"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a62fd3662fb6211634905094bf4c75559" id="r_a62fd3662fb6211634905094bf4c75559"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a62fd3662fb6211634905094bf4c75559">del</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:a62fd3662fb6211634905094bf4c75559"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes a key: the reply is the number of deleted keys.  <br /></td></tr>
 <tr class="separator:a62fd3662fb6211634905094bf4c75559"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a05ba612ca32ede8eeec61de55b503a9b" id="r_a05ba612ca32ede8eeec61de55b503a9b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a05ba612ca32ede8eeec61de55b503a9b">exists</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:a05ba612ca32ede8eeec61de55b503a9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the key exists.  <br /></td></tr>
 <tr class="separator:a05ba612ca32ede8eeec61de55b503a9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa9eaa1cd49694f2045332d90c5cd6497" id="r_aa9eaa1cd49694f2045332d90c5cd6497"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#aa9eaa1cd49694f2045332d90c5cd6497">expire</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, uint32_t seconds)</td></tr>
+<tr class="memdesc:aa9eaa1cd49694f2045332d90c5cd6497"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes the key after the indicated time: false if there is no such key.  <br /></td></tr>
 <tr class="separator:aa9eaa1cd49694f2045332d90c5cd6497"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4eb2231b9b25c865b78596e9b1b3fec0" id="r_a4eb2231b9b25c865b78596e9b1b3fec0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a4eb2231b9b25c865b78596e9b1b3fec0">persist</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:a4eb2231b9b25c865b78596e9b1b3fec0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the expiration: false if there was none.  <br /></td></tr>
 <tr class="separator:a4eb2231b9b25c865b78596e9b1b3fec0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2bb964df9304f04978db1e094f72a588" id="r_a2bb964df9304f04978db1e094f72a588"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a2bb964df9304f04978db1e094f72a588">ttl</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
 <tr class="memdesc:a2bb964df9304f04978db1e094f72a588"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remaining time in seconds: -1 = does not expire, -2 = no such key.  <br /></td></tr>
 <tr class="separator:a2bb964df9304f04978db1e094f72a588"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af4e197d334abd00fe2f6499192a1cd0c" id="r_af4e197d334abd00fe2f6499192a1cd0c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#af4e197d334abd00fe2f6499192a1cd0c">type</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:af4e197d334abd00fe2f6499192a1cd0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type of the value: e.g. string, list, hash, set, zset or none.  <br /></td></tr>
 <tr class="separator:af4e197d334abd00fe2f6499192a1cd0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac27f73a465f0824d722f9f3ed872101d" id="r_ac27f73a465f0824d722f9f3ed872101d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#ac27f73a465f0824d722f9f3ed872101d">keys</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;pattern)</td></tr>
+<tr class="memdesc:ac27f73a465f0824d722f9f3ed872101d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Array of all keys which match the pattern: e.g. sensor:*.  <br /></td></tr>
 <tr class="separator:ac27f73a465f0824d722f9f3ed872101d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a68db8e2bc7bf4402549d8788921ceeaa" id="r_a68db8e2bc7bf4402549d8788921ceeaa"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a68db8e2bc7bf4402549d8788921ceeaa">set</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;value)</td></tr>
+<tr class="memdesc:a68db8e2bc7bf4402549d8788921ceeaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a value: an existing expiration is removed.  <br /></td></tr>
 <tr class="separator:a68db8e2bc7bf4402549d8788921ceeaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a888984265b8e2464dd753ed0d10e43ef" id="r_a888984265b8e2464dd753ed0d10e43ef"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a888984265b8e2464dd753ed0d10e43ef">set</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;value, uint32_t seconds)</td></tr>
 <tr class="memdesc:a888984265b8e2464dd753ed0d10e43ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a value which expires.  <br /></td></tr>
 <tr class="separator:a888984265b8e2464dd753ed0d10e43ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac0ddbd4fe31f92087771f21a71021bc2" id="r_ac0ddbd4fe31f92087771f21a71021bc2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#ac0ddbd4fe31f92087771f21a71021bc2">get</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:ac0ddbd4fe31f92087771f21a71021bc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides the value: nil if there is no such key.  <br /></td></tr>
 <tr class="separator:ac0ddbd4fe31f92087771f21a71021bc2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a99b4c5fdd6fee004927d605a84bb79ce" id="r_a99b4c5fdd6fee004927d605a84bb79ce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a99b4c5fdd6fee004927d605a84bb79ce">append</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;value)</td></tr>
+<tr class="memdesc:a99b4c5fdd6fee004927d605a84bb79ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds text at the end of the value: the reply is the new length.  <br /></td></tr>
 <tr class="separator:a99b4c5fdd6fee004927d605a84bb79ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8024b1030d0e7242090388cbc846330e" id="r_a8024b1030d0e7242090388cbc846330e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a8024b1030d0e7242090388cbc846330e">incr</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:a8024b1030d0e7242090388cbc846330e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds 1 and provides the new value.  <br /></td></tr>
 <tr class="separator:a8024b1030d0e7242090388cbc846330e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8606e2e1a469ffae89b198145d82164b" id="r_a8606e2e1a469ffae89b198145d82164b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a8606e2e1a469ffae89b198145d82164b">incrBy</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, int64_t delta)</td></tr>
+<tr class="memdesc:a8606e2e1a469ffae89b198145d82164b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a number and provides the new value.  <br /></td></tr>
 <tr class="separator:a8606e2e1a469ffae89b198145d82164b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad6e9104900b70ff046724ed2ed85c4db" id="r_ad6e9104900b70ff046724ed2ed85c4db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#ad6e9104900b70ff046724ed2ed85c4db">decr</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:ad6e9104900b70ff046724ed2ed85c4db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtracts 1 and provides the new value.  <br /></td></tr>
 <tr class="separator:ad6e9104900b70ff046724ed2ed85c4db"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a76943771f53b2bd96d4a4287e21cf4b3" id="r_a76943771f53b2bd96d4a4287e21cf4b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a76943771f53b2bd96d4a4287e21cf4b3">hset</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;field, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;value)</td></tr>
+<tr class="memdesc:a76943771f53b2bd96d4a4287e21cf4b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a field of a hash: the reply is 1 if the field is new.  <br /></td></tr>
 <tr class="separator:a76943771f53b2bd96d4a4287e21cf4b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a957a73cb1a1a56792ed9af0161477fd2" id="r_a957a73cb1a1a56792ed9af0161477fd2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a957a73cb1a1a56792ed9af0161477fd2">hget</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;field)</td></tr>
+<tr class="memdesc:a957a73cb1a1a56792ed9af0161477fd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides the value of a field: nil if it does not exist.  <br /></td></tr>
 <tr class="separator:a957a73cb1a1a56792ed9af0161477fd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a434fa9b9018d2b17922d68207a61fe0b" id="r_a434fa9b9018d2b17922d68207a61fe0b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a434fa9b9018d2b17922d68207a61fe0b">hgetAll</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
 <tr class="memdesc:a434fa9b9018d2b17922d68207a61fe0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides an array of fields and values: field1, value1, field2, value2...  <br /></td></tr>
 <tr class="separator:a434fa9b9018d2b17922d68207a61fe0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7cfc170c0a78cbb33cf0da001c5d4145" id="r_a7cfc170c0a78cbb33cf0da001c5d4145"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a7cfc170c0a78cbb33cf0da001c5d4145">hdel</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;field)</td></tr>
+<tr class="memdesc:a7cfc170c0a78cbb33cf0da001c5d4145"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes a field: the reply is the number of deleted fields.  <br /></td></tr>
 <tr class="separator:a7cfc170c0a78cbb33cf0da001c5d4145"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5b0f5d086818cb31d73f5b38de1fe379" id="r_a5b0f5d086818cb31d73f5b38de1fe379"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a5b0f5d086818cb31d73f5b38de1fe379">hexists</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;field)</td></tr>
+<tr class="memdesc:a5b0f5d086818cb31d73f5b38de1fe379"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the field exists.  <br /></td></tr>
 <tr class="separator:a5b0f5d086818cb31d73f5b38de1fe379"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa7c99fba37eff29a2d2d8a02534eb6e1" id="r_aa7c99fba37eff29a2d2d8a02534eb6e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#aa7c99fba37eff29a2d2d8a02534eb6e1">hlen</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:aa7c99fba37eff29a2d2d8a02534eb6e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of fields.  <br /></td></tr>
 <tr class="separator:aa7c99fba37eff29a2d2d8a02534eb6e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a569e4bbe1977b777756e3587747ec284" id="r_a569e4bbe1977b777756e3587747ec284"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a569e4bbe1977b777756e3587747ec284">hincrBy</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;field, int64_t delta)</td></tr>
+<tr class="memdesc:a569e4bbe1977b777756e3587747ec284"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a number to a field and provides the new value.  <br /></td></tr>
 <tr class="separator:a569e4bbe1977b777756e3587747ec284"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5bc8c4d314fead62312bf42ecbe936b9" id="r_a5bc8c4d314fead62312bf42ecbe936b9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a5bc8c4d314fead62312bf42ecbe936b9">lpush</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;value)</td></tr>
+<tr class="memdesc:a5bc8c4d314fead62312bf42ecbe936b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds an entry at the beginning of a list: the reply is the new length.  <br /></td></tr>
 <tr class="separator:a5bc8c4d314fead62312bf42ecbe936b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af492261b83524e459e83e4afddfb37af" id="r_af492261b83524e459e83e4afddfb37af"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#af492261b83524e459e83e4afddfb37af">rpush</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;value)</td></tr>
+<tr class="memdesc:af492261b83524e459e83e4afddfb37af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds an entry at the end of a list: the reply is the new length.  <br /></td></tr>
 <tr class="separator:af492261b83524e459e83e4afddfb37af"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5b1287a76b1db1e83852404d38e27b90" id="r_a5b1287a76b1db1e83852404d38e27b90"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a5b1287a76b1db1e83852404d38e27b90">lpop</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:a5b1287a76b1db1e83852404d38e27b90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes and provides the first entry: nil if the list is empty.  <br /></td></tr>
 <tr class="separator:a5b1287a76b1db1e83852404d38e27b90"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af4df6b21ab82a50fb73e1d252400cfe8" id="r_af4df6b21ab82a50fb73e1d252400cfe8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#af4df6b21ab82a50fb73e1d252400cfe8">rpop</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:af4df6b21ab82a50fb73e1d252400cfe8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes and provides the last entry: nil if the list is empty.  <br /></td></tr>
 <tr class="separator:af4df6b21ab82a50fb73e1d252400cfe8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5a01a9100dfbb8c141a2339392438c38" id="r_a5a01a9100dfbb8c141a2339392438c38"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a5a01a9100dfbb8c141a2339392438c38">llen</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:a5a01a9100dfbb8c141a2339392438c38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of entries.  <br /></td></tr>
 <tr class="separator:a5a01a9100dfbb8c141a2339392438c38"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afcb4de7af016595c75dab338326a1d76" id="r_afcb4de7af016595c75dab338326a1d76"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#afcb4de7af016595c75dab338326a1d76">lrange</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, long start, long stop)</td></tr>
+<tr class="memdesc:afcb4de7af016595c75dab338326a1d76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Array of the entries from start to stop (inclusive): -1 is the last entry.  <br /></td></tr>
 <tr class="separator:afcb4de7af016595c75dab338326a1d76"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0059348dbca39d73076edffbe463ae39" id="r_a0059348dbca39d73076edffbe463ae39"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a0059348dbca39d73076edffbe463ae39">ltrim</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, long start, long stop)</td></tr>
+<tr class="memdesc:a0059348dbca39d73076edffbe463ae39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps only the entries from start to stop (inclusive)  <br /></td></tr>
 <tr class="separator:a0059348dbca39d73076edffbe463ae39"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae80fc2764fdb38502f054430cee119d0" id="r_ae80fc2764fdb38502f054430cee119d0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#ae80fc2764fdb38502f054430cee119d0">sadd</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;member)</td></tr>
+<tr class="memdesc:ae80fc2764fdb38502f054430cee119d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a member to a set: the reply is 1 if it is new.  <br /></td></tr>
 <tr class="separator:ae80fc2764fdb38502f054430cee119d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3d5e8028da2d0d0236831a86f1d1f6ea" id="r_a3d5e8028da2d0d0236831a86f1d1f6ea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a3d5e8028da2d0d0236831a86f1d1f6ea">srem</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;member)</td></tr>
+<tr class="memdesc:a3d5e8028da2d0d0236831a86f1d1f6ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes a member: the reply is the number of removed members.  <br /></td></tr>
 <tr class="separator:a3d5e8028da2d0d0236831a86f1d1f6ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae5f88d28ff8437dc5a91eed502db7ff2" id="r_ae5f88d28ff8437dc5a91eed502db7ff2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#ae5f88d28ff8437dc5a91eed502db7ff2">sismember</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;member)</td></tr>
+<tr class="memdesc:ae5f88d28ff8437dc5a91eed502db7ff2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the set contains the member.  <br /></td></tr>
 <tr class="separator:ae5f88d28ff8437dc5a91eed502db7ff2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab328cd50f695f35332ad5006f8781e90" id="r_ab328cd50f695f35332ad5006f8781e90"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#ab328cd50f695f35332ad5006f8781e90">smembers</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:ab328cd50f695f35332ad5006f8781e90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Array of all members.  <br /></td></tr>
 <tr class="separator:ab328cd50f695f35332ad5006f8781e90"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a99d0a599350e0ffb927aa29d07a33329" id="r_a99d0a599350e0ffb927aa29d07a33329"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a99d0a599350e0ffb927aa29d07a33329">scard</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:a99d0a599350e0ffb927aa29d07a33329"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of members.  <br /></td></tr>
 <tr class="separator:a99d0a599350e0ffb927aa29d07a33329"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9ba30289080acf19c0bd82cd463ca485" id="r_a9ba30289080acf19c0bd82cd463ca485"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a9ba30289080acf19c0bd82cd463ca485">zadd</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, double score, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;member)</td></tr>
+<tr class="memdesc:a9ba30289080acf19c0bd82cd463ca485"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a member to a sorted set or updates its score: the reply is 1 if it is new.  <br /></td></tr>
 <tr class="separator:a9ba30289080acf19c0bd82cd463ca485"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a05e2c28905eaeb179d90748964c75df7" id="r_a05e2c28905eaeb179d90748964c75df7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a05e2c28905eaeb179d90748964c75df7">zrem</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;member)</td></tr>
+<tr class="memdesc:a05e2c28905eaeb179d90748964c75df7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes a member: the reply is the number of removed members.  <br /></td></tr>
 <tr class="separator:a05e2c28905eaeb179d90748964c75df7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a09f66a396b9003bc86a34b25c61f0446" id="r_a09f66a396b9003bc86a34b25c61f0446"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a09f66a396b9003bc86a34b25c61f0446">zscore</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;member)</td></tr>
+<tr class="memdesc:a09f66a396b9003bc86a34b25c61f0446"><td class="mdescLeft">&#160;</td><td class="mdescRight">Score of the member: nil if it does not exist.  <br /></td></tr>
 <tr class="separator:a09f66a396b9003bc86a34b25c61f0446"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa93d8777950500d4cef3e0cec961576e" id="r_aa93d8777950500d4cef3e0cec961576e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#aa93d8777950500d4cef3e0cec961576e">zcard</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key)</td></tr>
+<tr class="memdesc:aa93d8777950500d4cef3e0cec961576e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of members.  <br /></td></tr>
 <tr class="separator:aa93d8777950500d4cef3e0cec961576e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6dfda47687b399e8073b6d6571b26c0d" id="r_a6dfda47687b399e8073b6d6571b26c0d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinyredis_1_1RedisReply.html">RedisReply</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a6dfda47687b399e8073b6d6571b26c0d">zrange</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;key, long start, long stop)</td></tr>
+<tr class="memdesc:a6dfda47687b399e8073b6d6571b26c0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Array of the members from start to stop (inclusive), sorted by score.  <br /></td></tr>
 <tr class="separator:a6dfda47687b399e8073b6d6571b26c0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad569ddfc2303268d00d7dd35b449938c" id="r_ad569ddfc2303268d00d7dd35b449938c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#ad569ddfc2303268d00d7dd35b449938c">onMessage</a> (<a class="el" href="classtinyredis_1_1RedisClient.html#ac3761add3003529d4a8664e5a8e3d15c">MessageCallback</a> cb)</td></tr>
 <tr class="memdesc:ad569ddfc2303268d00d7dd35b449938c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the function which is called for the received messages.  <br /></td></tr>
@@ -260,10 +304,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a43e8905171596a32eb0ad52aba01588a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subscribes to a channel.  <br /></td></tr>
 <tr class="separator:a43e8905171596a32eb0ad52aba01588a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aebc66058b6ed3cfe5f1daf244863c1c9" id="r_aebc66058b6ed3cfe5f1daf244863c1c9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#aebc66058b6ed3cfe5f1daf244863c1c9">psubscribe</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;pattern)</td></tr>
+<tr class="memdesc:aebc66058b6ed3cfe5f1daf244863c1c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subscribes to all channels which match the pattern: e.g. sensor:*.  <br /></td></tr>
 <tr class="separator:aebc66058b6ed3cfe5f1daf244863c1c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5ff831b8ee83b7335a8f86efa857313b" id="r_a5ff831b8ee83b7335a8f86efa857313b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a5ff831b8ee83b7335a8f86efa857313b">unsubscribe</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;channel)</td></tr>
+<tr class="memdesc:a5ff831b8ee83b7335a8f86efa857313b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ends the subscription of a channel.  <br /></td></tr>
 <tr class="separator:a5ff831b8ee83b7335a8f86efa857313b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4c250d75332e39365d4424082c42d5c5" id="r_a4c250d75332e39365d4424082c42d5c5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a4c250d75332e39365d4424082c42d5c5">punsubscribe</a> (const <a class="el" href="classtinyredis_1_1RedisArg.html">RedisArg</a> &amp;pattern)</td></tr>
+<tr class="memdesc:a4c250d75332e39365d4424082c42d5c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ends the subscription of a pattern.  <br /></td></tr>
 <tr class="separator:a4c250d75332e39365d4424082c42d5c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2f5e50f230dae77c98a1ce01ae931a53" id="r_a2f5e50f230dae77c98a1ce01ae931a53"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisClient.html#a2f5e50f230dae77c98a1ce01ae931a53">subscriptions</a> () const</td></tr>
 <tr class="memdesc:a2f5e50f230dae77c98a1ce01ae931a53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of active subscriptions.  <br /></td></tr>
@@ -376,7 +423,7 @@ Friends</h2></td></tr>
 <p>The network is defined by the Client object that you pass in the constructor: e.g. a WiFiClient, WiFiClientSecure, EthernetClient or <a class="el" href="classtinyredis_1_1RedisLocalConnection.html" title="Arduino Client which is directly connected to a RedisDatabase in the same sketch.">RedisLocalConnection</a>.</p>
 <p>The connection is automatically opened again when it was lost. Commands are never repeated: if the connection breaks while a command is executed, you get an error. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00047">47</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00062">62</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 </div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="ac3761add3003529d4a8664e5a8e3d15c" name="ac3761add3003529d4a8664e5a8e3d15c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac3761add3003529d4a8664e5a8e3d15c">&#9670;&#160;</a></span>MessageCallback</h2>
@@ -392,7 +439,7 @@ Friends</h2></td></tr>
 
 <p>Channel and message. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00050">50</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00065">65</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -421,7 +468,9 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00053">53</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Defines the network client which is used for the connection. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00069">69</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -448,6 +497,8 @@ Friends</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Can not be copied, because the connection can not be shared. </p>
 
 </div>
 </div>
@@ -486,7 +537,9 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00156">156</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Adds text at the end of the value: the reply is the new length. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00189">189</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -526,7 +579,7 @@ Friends</h2></td></tr>
 
 <p>Connects to the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00067">67</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00085">85</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -564,7 +617,9 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00073">73</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Connects to the server with the indicated IP address. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00092">92</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -596,7 +651,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Executes any command and provides the reply: e.g. command("SET", "a", 1) </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00093">93</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00113">113</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -636,7 +691,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Executes any command where the arguments are determined at runtime. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00099">99</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00119">119</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -663,7 +718,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00284">284</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00346">346</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -690,7 +745,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00086">86</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Checks if the connection is open. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00106">106</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -717,7 +774,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00132">132</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Number of keys. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00155">155</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -745,7 +804,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00159">159</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Subtracts 1 and provides the new value. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00195">195</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -773,7 +834,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00142">142</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Deletes a key: the reply is the number of deleted keys. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00167">167</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -800,7 +863,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00274">274</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00336">336</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -830,7 +893,7 @@ template&lt;typename... Args&gt; </div>
 <p>Processes the received messages: call it repeatedly in your loop() if you have subscribed to a channel. </p>
 <dl class="section return"><dt>Returns</dt><dd>false if there is no connection </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00216">216</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00278">278</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -859,7 +922,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Closes the connection. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00081">81</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00100">100</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -887,7 +950,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00143">143</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Checks if the key exists. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00169">169</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -925,7 +990,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00144">144</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Deletes the key after the indicated time: false if there is no such key. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00171">171</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -955,7 +1022,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>We don't know the state of the connection any more, so we close it. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00268">268</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00330">330</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -983,7 +1050,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00262">262</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00324">324</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1010,7 +1077,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00133">133</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Deletes all keys. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00157">157</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1037,7 +1106,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00320">320</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00382">382</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1065,7 +1134,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00155">155</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Provides the value: nil if there is no such key. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00187">187</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1103,7 +1174,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00166">166</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Deletes a field: the reply is the number of deleted fields. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00205">205</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1141,7 +1214,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00167">167</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Checks if the field exists. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00207">207</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1179,7 +1254,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00163">163</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Provides the value of a field: nil if it does not exist. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00201">201</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1209,7 +1286,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Provides an array of fields and values: field1, value1, field2, value2... </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00165">165</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00203">203</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1253,7 +1330,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00169">169</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Adds a number to a field and provides the new value. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00211">211</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1281,7 +1360,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00168">168</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Number of fields. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00209">209</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1325,7 +1406,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00162">162</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Sets a field of a hash: the reply is 1 if the field is new. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00199">199</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1353,7 +1436,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00157">157</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Adds 1 and provides the new value. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00191">191</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1391,7 +1476,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00158">158</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Adds a number and provides the new value. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00193">193</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1419,7 +1506,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00131">131</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Provides information about the server as text. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00153">153</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1446,7 +1535,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00327">327</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00389">389</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1476,7 +1565,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Forwards published messages to the callback. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00430">430</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00492">492</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1504,7 +1593,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00258">258</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00320">320</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1542,7 +1631,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00255">255</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00317">317</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1570,7 +1659,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00149">149</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Array of all keys which match the pattern: e.g. sensor:*. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00179">179</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1599,7 +1690,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Message of the last error. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00089">89</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00109">109</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1627,7 +1718,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00176">176</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Number of entries. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00223">223</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1655,7 +1748,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00174">174</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Removes and provides the first entry: nil if the list is empty. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00219">219</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1693,7 +1788,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00172">172</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Adds an entry at the beginning of a list: the reply is the new length. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00215">215</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1737,7 +1834,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00177">177</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Array of the entries from start to stop (inclusive): -1 is the last entry. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00225">225</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1781,7 +1880,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00178">178</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Keeps only the entries from start to stop (inclusive) </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00227">227</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1811,7 +1912,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Defines the function which is called for the received messages. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00197">197</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00256">256</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1839,6 +1940,8 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Can not be assigned. </p>
+
 </div>
 </div>
 <a id="a4eb2231b9b25c865b78596e9b1b3fec0" name="a4eb2231b9b25c865b78596e9b1b3fec0"></a>
@@ -1865,7 +1968,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00145">145</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Removes the expiration: false if there was none. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00173">173</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1892,7 +1997,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00130">130</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Checks if the server is answering. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00151">151</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1921,7 +2028,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Processes the messages of the topics: subscribes again (max once per second) if the connection was lost. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00444">444</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00506">506</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1949,7 +2056,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00206">206</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Subscribes to all channels which match the pattern: e.g. sensor:*. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00266">266</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -1989,7 +2098,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Sends a message: the reply contains the number of receivers. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00200">200</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00259">259</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2017,7 +2126,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00208">208</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Ends the subscription of a pattern. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00270">270</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2055,7 +2166,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00375">375</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00437">437</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2093,7 +2204,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00412">412</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00474">474</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2122,7 +2233,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Provides the next character or -1 if the connection was closed because of an error. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00333">333</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00395">395</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2150,7 +2261,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00362">362</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00424">424</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2179,7 +2290,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Pipelining: provides the reply of the next command. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00114">114</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00134">134</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2207,7 +2318,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00175">175</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Removes and provides the last entry: nil if the list is empty. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00221">221</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2245,7 +2358,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00173">173</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Adds an entry at the end of a list: the reply is the new length. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00217">217</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2283,7 +2398,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00181">181</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Adds a member to a set: the reply is 1 if it is new. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00231">231</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2312,7 +2429,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Writes all open changes to the storage of the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00139">139</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00163">163</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2340,7 +2457,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00185">185</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Number of members. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00239">239</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2373,7 +2492,7 @@ template&lt;typename... Args&gt; </div>
 <p>Pipelining: sends a command w/o waiting for the reply. </p>
 <p>You must call <a class="el" href="classtinyredis_1_1RedisClient.html#a8732022dba02d76a62c57208d767f383" title="Pipelining: provides the reply of the next command.">receive()</a> for each command </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00108">108</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00128">128</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2411,7 +2530,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00303">303</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00365">365</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2449,7 +2568,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00152">152</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Sets a value: an existing expiration is removed. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00183">183</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2495,7 +2616,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Sets a value which expires. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00154">154</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00185">185</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2525,7 +2646,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Name of this connection: is shown by CLIENT LIST. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00135">135</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00159">159</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2565,7 +2686,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Defines the login information: call it before <a class="el" href="classtinyredis_1_1RedisClient.html#aca1ceffbaee5077376c995cfb3cce0a4" title="Connects to the server.">begin()</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00058">58</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00076">76</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2595,7 +2716,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Defines how long we wait for a reply. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00064">64</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00082">82</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2633,7 +2754,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00183">183</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Checks if the set contains the member. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00235">235</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2661,7 +2784,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00184">184</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Array of all members. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00237">237</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2699,7 +2824,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00182">182</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Removes a member: the reply is the number of removed members. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00233">233</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2730,7 +2857,7 @@ template&lt;typename... Args&gt; </div>
 <p>Subscribes to a channel. </p>
 <p>After this the connection can only be used to receive messages until you have unsubscribed: use a separate <a class="el" href="classtinyredis_1_1RedisClient.html" title="Client for any Redis server.">RedisClient</a> for other commands. You need to subscribe again after a disconnect </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00205">205</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00264">264</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2759,7 +2886,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Number of active subscriptions. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00211">211</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00273">273</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2788,7 +2915,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Unix time of the server in seconds: 0 if it is not available. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00137">137</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00161">161</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2818,7 +2945,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Remaining time in seconds: -1 = does not expire, -2 = no such key. </p>
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00147">147</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00175">175</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2846,7 +2973,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00148">148</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Type of the value: e.g. string, list, hash, set, zset or none. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00177">177</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2874,7 +3003,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00207">207</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Ends the subscription of a channel. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00268">268</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2912,7 +3043,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00457">457</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00519">519</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2940,7 +3071,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00356">356</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00418">418</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -2984,7 +3115,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00188">188</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Adds a member to a sorted set or updates its score: the reply is 1 if it is new. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00243">243</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3012,7 +3145,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00191">191</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Number of members. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00249">249</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3056,7 +3191,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00192">192</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Array of the members from start to stop (inclusive), sorted by score. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00251">251</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3094,7 +3231,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00189">189</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Removes a member: the reply is the number of removed members. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00245">245</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3132,7 +3271,9 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00190">190</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p>Score of the member: nil if it does not exist. </p>
+
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00247">247</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3157,7 +3298,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00232">232</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00294">294</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3183,7 +3324,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00235">235</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00297">297</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3207,7 +3348,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00233">233</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00295">295</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3232,7 +3373,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00250">250</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00312">312</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3256,7 +3397,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00246">246</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00308">308</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3280,7 +3421,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00236">236</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00298">298</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3304,7 +3445,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00238">238</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00300">300</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3328,7 +3469,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00238">238</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00300">300</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3352,7 +3493,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00251">251</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00313">313</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3376,7 +3517,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00253">253</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00315">315</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3400,7 +3541,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00252">252</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00314">314</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3424,7 +3565,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00239">239</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00301">301</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3448,7 +3589,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00244">244</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00306">306</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3472,7 +3613,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00242">242</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00304">304</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3496,7 +3637,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00249">249</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00311">311</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3520,7 +3661,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00248">248</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00310">310</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3544,7 +3685,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00247">247</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00309">309</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3568,7 +3709,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00238">238</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00300">300</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3592,7 +3733,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00243">243</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00305">305</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3616,7 +3757,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00240">240</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00302">302</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3640,7 +3781,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00245">245</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00307">307</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3664,7 +3805,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00241">241</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00303">303</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3688,7 +3829,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00238">238</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00300">300</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
@@ -3712,7 +3853,7 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00237">237</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="redis_2RedisClient_8h_source.html#l00299">299</a> of file <a class="el" href="redis_2RedisClient_8h_source.html">RedisClient.h</a>.</p>
 
 </div>
 </div>
