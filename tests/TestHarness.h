@@ -54,9 +54,11 @@ struct TestRegistrar {
     }                                                                     \
   } while (0)
 
-/// Limits the size of big test values to the max size which is configured
+/// Limits the size of big test values to the max size which is configured: an
+/// inline command must fit into it completely
 inline size_t bigSize(size_t size) {
-  return size < REDIS_MAX_BULK ? size : REDIS_MAX_BULK;
+  const size_t limit = REDIS_MAX_BULK - 100;
+  return size < limit ? size : limit;
 }
 
 /// Runs all tests of the executable

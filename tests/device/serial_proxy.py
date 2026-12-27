@@ -61,7 +61,7 @@ class Device:
 def main():
     device = Device(sys.argv[1])
     device.wait(b"R", 10)
-    device.send(b"M", 0, sys.argv[3].encode())
+    device.send(b"M", 0, b"%c%d" % (sys.argv[3].encode(), time.time()))
     result = device.wait(b"M", 120)
     print(result, flush=True)
     if not result.startswith("ok"):

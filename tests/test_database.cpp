@@ -78,7 +78,7 @@ TEST_CASE(general) {
   CHECK(run("COMMAND").find("[\"set\" -3 [write denyoom] 1 1 1]") != std::string::npos);
   CHECK(run("COMMAND LIST").find("\"zadd\"") != std::string::npos);
   CHECK(atoi(run("COMMAND COUNT").c_str()) > 100);
-  CHECK_STR(run("CONFIG GET maxmemory"), "[\"maxmemory\" \"0\"]");
+  CHECK_STR(run("CONFIG GET maxmemory"), "[\"maxmemory\" \"" + std::to_string(REDIS_MAX_MEMORY) + "\"]");
   CHECK_STR(run("CONFIG GET save APPEND*"), "[\"appendonly\" \"no\" \"save\" \"\"]");
   CHECK_STR(run("CONFIG GET nix"), "[]");
   CHECK_STR(run("CONFIG SET nix 1"), "(ERR Unknown option or number of arguments for CONFIG SET - 'nix')");

@@ -7,6 +7,7 @@
  */
 #include <SD.h>
 #include <SPI.h>
+#include <sys/time.h>
 
 #include "TinyREDIS.h"
 
@@ -66,7 +67,12 @@ void selectMode(char mode) {
 }
 
 void processFrame(char type, uint8_t id, size_t len) {
-  if (type == 'M' && len == 1) return selectMode(buffer[0]);
+  if (type == 'M' && len > 1) {  // mode followed by the unix time
+    buffer[len < sizeof(buffer) ? len : sizeof(buffer) - 1] = 0;
+    timeval now = {(time_t)atoll((const char*)buffer + 1), 0};
+    settimeofday(&now, nullptr);
+    return selectMode(buffer[0]);
+  }
   if (type == 'S') {  // status
     char msg[100];
     int n = snprintf(msg, sizeof(msg), "free heap %lu, min free heap %lu, free stack %lu", (unsigned long)ESP.getFreeHeap(),

@@ -90,7 +90,8 @@ TEST_CASE(format_double_without_printf) {
   CHECK_STR(TestUtil::shortest(1.5e300), "1.5e300");
   CHECK_STR(TestUtil::shortest(1.5e-300), "1.5e-300");
   srand(1);
-  for (int j = 0; j < 20000; j++) {
+  // microcontrollers have no hardware support for double
+  for (int j = 0; j < (REDIS_DESKTOP ? 20000 : 2000); j++) {
     // typical sensor values
     double value = (rand() % 200000000 - 100000000) / 1000.0;
     if (value == 0) continue;

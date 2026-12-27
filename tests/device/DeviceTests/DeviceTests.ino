@@ -6,6 +6,7 @@
  */
 #include "device_tests.h"
 #include "esp_pthread.h"
+#include <sys/time.h>
 
 // SD pins of the AI Thinker AudioKit
 const int sdClk = 14, sdMiso = 2, sdMosi = 15, sdCs = 13;
@@ -28,6 +29,10 @@ void setup() {
   Serial.printf("\n%s rev %d, free heap %lu, PSRAM %lu\n", ESP.getChipModel(), ESP.getChipRevision(),
                 (unsigned long)ESP.getFreeHeap(), (unsigned long)ESP.getPsramSize());
 
+  // the clock is needed for EXPIREAT and for the expiration after a restart
+  timeval now = {1800000000, 0};
+  settimeofday(&now, nullptr);
+
   SPI.begin(sdClk, sdMiso, sdMosi, sdCs);
   bool hasSD = SD.begin(sdCs, SPI);
   Serial.printf("SD card: %s, type %d, %lu MB\n", hasSD ? "ok" : "NOT AVAILABLE", (int)SD.cardType(),
@@ -41,6 +46,7 @@ void setup() {
   esp_pthread_set_cfg(&cfg);
   // starts the network without connecting to anything
   WiFi.mode(WIFI_STA);
+  WiFi.setSleep(false);  // power save slows down the network
 
   run("util", runUtilTests);
   run("database", runDatabaseTests);

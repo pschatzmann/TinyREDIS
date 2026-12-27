@@ -63,7 +63,12 @@ TEST_CASE(tcp_subscribe) {
     count++;
   });
   CHECK(sub.subscribe("ch"));
-  for (int j = 0; j < 50; j++) CHECK(redis.publish("ch", j).toInt() == 1);
+  for (int j = 0; j < 50; j++) {
+    CHECK(redis.publish("ch", j).toInt() == 1);
+    // microcontrollers can buffer only a few messages: a subscriber which does
+    // not read them is disconnected
+    if (j % 4 == 3) sub.doLoop();
+  }
   uint32_t start = millis();
   while (count < 50 && millis() - start < 2000) sub.doLoop();
   CHECK(count == 50);
