@@ -12,6 +12,7 @@ var annotated_dup =
       [ "RedisKeyCommands", "classtinyredis_1_1RedisKeyCommands.html", "classtinyredis_1_1RedisKeyCommands" ],
       [ "RedisListCommands", "classtinyredis_1_1RedisListCommands.html", "classtinyredis_1_1RedisListCommands" ],
       [ "RedisLocalConnection", "classtinyredis_1_1RedisLocalConnection.html", "classtinyredis_1_1RedisLocalConnection" ],
+      [ "RedisPSRAMAllocator", "structtinyredis_1_1RedisPSRAMAllocator.html", "structtinyredis_1_1RedisPSRAMAllocator" ],
       [ "RedisRecord", "structtinyredis_1_1RedisRecord.html", "structtinyredis_1_1RedisRecord" ],
       [ "RedisReply", "classtinyredis_1_1RedisReply.html", "classtinyredis_1_1RedisReply" ],
       [ "RedisSerializer", "structtinyredis_1_1RedisSerializer.html", null ],

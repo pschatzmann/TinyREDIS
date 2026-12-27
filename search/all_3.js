@@ -5,7 +5,7 @@ var searchData=
   ['dataend_2',['DataEnd',['../classtinyredis_1_1RespRequestParser.html#ab7c4b574acb2ddb78630b4755d68bf49a6891531d1ec9133d55c9194bb09485f4',1,'tinyredis::RespRequestParser']]],
   ['db_3',['db',['../classtinyredis_1_1RedisConnection.html#a443c4f34418573b6a36fb2f59be7d3ee',1,'tinyredis::RedisConnection::db'],['../classtinyredis_1_1RedisServer.html#ae20ddf4247e2b444e1a61402df5187f4',1,'tinyredis::RedisServer::db']]],
   ['dbsize_4',['dbSize',['../classtinyredis_1_1RedisClient.html#a55f6fdbb0973a52998c4ebf080f10794',1,'tinyredis::RedisClient']]],
-  ['deallocate_5',['deallocate',['../structtinyredis_1_1RedisAllocator.html#a6b52d2116d5493199a78f8c4c07884ac',1,'tinyredis::RedisAllocator']]],
+  ['deallocate_5',['deallocate',['../structtinyredis_1_1RedisPSRAMAllocator.html#af9d1f3cbe9d07d1691f65a950b692ace',1,'tinyredis::RedisPSRAMAllocator::deallocate()'],['../structtinyredis_1_1RedisAllocator.html#a6b52d2116d5493199a78f8c4c07884ac',1,'tinyredis::RedisAllocator::deallocate()']]],
   ['decr_6',['decr',['../classtinyredis_1_1RedisClient.html#ad6e9104900b70ff046724ed2ed85c4db',1,'tinyredis::RedisClient']]],
   ['del_7',['del',['../classtinyredis_1_1RedisClient.html#a62fd3662fb6211634905094bf4c75559',1,'tinyredis::RedisClient']]],
   ['denyoom_8',['DenyOom',['../classtinyredis_1_1RedisDatabase.html#aefdbc04e79cdc6b2d9d0652995f91f79a0ee2f23245b03a6680163155ff8995f1',1,'tinyredis::RedisDatabase']]],

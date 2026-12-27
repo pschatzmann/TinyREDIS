@@ -64,17 +64,18 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"RedisClient_8h.html",
-"classtinyredis_1_1RedisClient.html#a99d0a599350e0ffb927aa29d07a33329",
-"classtinyredis_1_1RedisDatabase.html#a6dfe9ebc280163b760ee336f3dff4ffb",
-"classtinyredis_1_1RedisFileStorage.html#a1087ae60afffc86e911bf1b017a0f255",
-"classtinyredis_1_1RedisKeyCommands.html#a387b523cb0768e8dc509c9f7a02fb1a2",
-"classtinyredis_1_1RedisListCommands.html#ab21b31fe0f8adde2eab0a1b83a40052c",
-"classtinyredis_1_1RedisSetCommands.html#a44e9c448a439c1ebfe8cf74f371075c5",
-"classtinyredis_1_1RedisStore.html#ab2c65adda85257f4c364e4725ee40cb3",
-"classtinyredis_1_1RedisValue.html#aca225f988a29c72b07f79695cc77e83c",
-"classtinyredis_1_1RedisZSetCommands.html#ac95dbae0cd316fd80855903b2e393b74",
-"namespacetinyredis.html#ad309b76d1bce161a1b7ccba7feb9adfa"
+"RedisAllocator_8h.html",
+"classtinyredis_1_1RedisClient.html#a98351921613de5afd5162f4fdd4cb70e",
+"classtinyredis_1_1RedisDatabase.html#a6c251503eab130056c5f9af983427aed",
+"classtinyredis_1_1RedisFileStorage.html",
+"classtinyredis_1_1RedisKeyCommands.html#a2a996f09950acb8c036d185ddf583f58",
+"classtinyredis_1_1RedisListCommands.html#aa9ef0752bdd21eb9881672610ddec92d",
+"classtinyredis_1_1RedisSetCommands.html#a3f225821733a9055367a50e9ab4c2a53",
+"classtinyredis_1_1RedisStore.html#aa477291cb84108bbc8e1a681d672369a",
+"classtinyredis_1_1RedisValue.html#ac383eeb28c51853ecd0fedbc8b41c05c",
+"classtinyredis_1_1RedisZSetCommands.html#ac850170dca194562c8cb1ee3f2d2e25f",
+"namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0cae53b9d34dac3ff7577164bc010d91373",
+"structtinyredis_1_1RedisZSetCommands_1_1ZAddOptions.html#a7f6e0a046304dd9681092c89d6926f8b"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

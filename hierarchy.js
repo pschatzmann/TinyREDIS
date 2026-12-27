@@ -18,6 +18,7 @@ var hierarchy =
     [ "tinyredis::RedisClient", "classtinyredis_1_1RedisClient.html", null ],
     [ "tinyredis::RedisConnection", "classtinyredis_1_1RedisConnection.html", null ],
     [ "tinyredis::RedisKey", "structtinyredis_1_1RedisKey.html", null ],
+    [ "tinyredis::RedisPSRAMAllocator< T >", "structtinyredis_1_1RedisPSRAMAllocator.html", null ],
     [ "tinyredis::RedisRecord", "structtinyredis_1_1RedisRecord.html", null ],
     [ "tinyredis::RedisReply", "classtinyredis_1_1RedisReply.html", null ],
     [ "tinyredis::RedisSerializer", "structtinyredis_1_1RedisSerializer.html", null ],

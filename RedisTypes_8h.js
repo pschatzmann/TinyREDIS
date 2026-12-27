@@ -1,6 +1,5 @@
 var RedisTypes_8h =
 [
-    [ "tinyredis::RedisAllocator< T >", "structtinyredis_1_1RedisAllocator.html", "structtinyredis_1_1RedisAllocator" ],
     [ "tinyredis::RedisZSet", "classtinyredis_1_1RedisZSet.html", "classtinyredis_1_1RedisZSet" ],
     [ "tinyredis::RedisZSet::Item", "structtinyredis_1_1RedisZSet_1_1Item.html", "structtinyredis_1_1RedisZSet_1_1Item" ],
     [ "tinyredis::RedisValue", "classtinyredis_1_1RedisValue.html", "classtinyredis_1_1RedisValue" ],
@@ -18,8 +17,5 @@ var RedisTypes_8h =
       [ "Hash", "RedisTypes_8h.html#a6c63e2b2bbe119615ffba235eb55ec0cafae8a9257e154175da4193dbf6552ef6", null ],
       [ "Set", "RedisTypes_8h.html#a6c63e2b2bbe119615ffba235eb55ec0ca5d5b78699e57104f2fa03bbdf7b9197b", null ],
       [ "ZSet", "RedisTypes_8h.html#a6c63e2b2bbe119615ffba235eb55ec0cae53b9d34dac3ff7577164bc010d91373", null ]
-    ] ],
-    [ "operator!=", "RedisTypes_8h.html#aec35c3a3b2175b119928e9bb394dce11", null ],
-    [ "operator==", "RedisTypes_8h.html#a8aa7f5280328873780b0c77dbba72c7c", null ],
-    [ "redisUsedMemory", "RedisTypes_8h.html#a90f1e38b74cf492d58707121b0cea634", null ]
+    ] ]
 ];

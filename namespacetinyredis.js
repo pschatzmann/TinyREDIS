@@ -22,6 +22,7 @@ var namespacetinyredis =
     [ "RedisKeyCommands", "classtinyredis_1_1RedisKeyCommands.html", "classtinyredis_1_1RedisKeyCommands" ],
     [ "RedisListCommands", "classtinyredis_1_1RedisListCommands.html", "classtinyredis_1_1RedisListCommands" ],
     [ "RedisLocalConnection", "classtinyredis_1_1RedisLocalConnection.html", "classtinyredis_1_1RedisLocalConnection" ],
+    [ "RedisPSRAMAllocator", "structtinyredis_1_1RedisPSRAMAllocator.html", "structtinyredis_1_1RedisPSRAMAllocator" ],
     [ "RedisRecord", "structtinyredis_1_1RedisRecord.html", "structtinyredis_1_1RedisRecord" ],
     [ "RedisReply", "classtinyredis_1_1RedisReply.html", "classtinyredis_1_1RedisReply" ],
     [ "RedisSerializer", "structtinyredis_1_1RedisSerializer.html", null ],
@@ -52,6 +53,8 @@ var namespacetinyredis =
       [ "ZSet", "namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0cae53b9d34dac3ff7577164bc010d91373", null ]
     ] ],
     [ "operator!=", "namespacetinyredis.html#aec35c3a3b2175b119928e9bb394dce11", null ],
+    [ "operator!=", "namespacetinyredis.html#ac100c00a2d8735780c1b89b16934d9fd", null ],
     [ "operator==", "namespacetinyredis.html#a8aa7f5280328873780b0c77dbba72c7c", null ],
+    [ "operator==", "namespacetinyredis.html#a630df8abb6c3ba958b97e95ec5392752", null ],
     [ "redisUsedMemory", "namespacetinyredis.html#a90f1e38b74cf492d58707121b0cea634", null ]
 ];

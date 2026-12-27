@@ -11,7 +11,7 @@ var searchData=
   ['findcommand_8',['findCommand',['../classtinyredis_1_1RedisDatabase.html#ab702f4d5576a7ade67f65cd60e563fa1',1,'tinyredis::RedisDatabase']]],
   ['findfield_9',['findField',['../classtinyredis_1_1RedisHashCommands.html#abbc46a9813498ba5f85c17d52aae6dda',1,'tinyredis::RedisHashCommands']]],
   ['firstkey_10',['firstKey',['../structtinyredis_1_1RedisDatabase_1_1Command.html#a3d236a87dfe1ad267bc90b83b8d3556d',1,'tinyredis::RedisDatabase::Command']]],
-  ['flags_11',['flags',['../classtinyredis_1_1RedisDatabase.html#aefdbc04e79cdc6b2d9d0652995f91f79',1,'tinyredis::RedisDatabase::Flags'],['../structtinyredis_1_1RedisDatabase_1_1Command.html#a98260fbaa7d8a7c5c30bf22c5128da01',1,'tinyredis::RedisDatabase::Command::flags']]],
+  ['flags_11',['flags',['../structtinyredis_1_1RedisDatabase_1_1Command.html#a98260fbaa7d8a7c5c30bf22c5128da01',1,'tinyredis::RedisDatabase::Command::flags'],['../classtinyredis_1_1RedisDatabase.html#aefdbc04e79cdc6b2d9d0652995f91f79',1,'tinyredis::RedisDatabase::Flags']]],
   ['flush_12',['flush',['../structtinyredis_1_1RedisFileStorage_1_1FileSink.html#a16648da999dae536737dea20b8f9658e',1,'tinyredis::RedisFileStorage::FileSink::flush()'],['../classtinyredis_1_1RedisLocalConnection.html#a849280488c1eee89ed28855f68868a95',1,'tinyredis::RedisLocalConnection::flush()'],['../classtinyredis_1_1RespWriter.html#ac24df9c61db41aa86bfa2197c70fa94b',1,'tinyredis::RespWriter::flush()']]],
   ['flushdb_13',['flushDb',['../classtinyredis_1_1RedisClient.html#ac1d3e8ba7466bf46739ea0b0ab34b410',1,'tinyredis::RedisClient']]],
   ['flushes_14',['flushes',['../classtinyredis_1_1RespWriter.html#a17df184a86d92d601bfaba3223d9e7d5',1,'tinyredis::RespWriter']]],
