@@ -14,6 +14,8 @@ class RespRequestParser {
   enum class Result { Incomplete, Ready, Error };
 
   /// Processes the data until a command is complete.
+  /// @param data received data
+  /// @param len number of received bytes
   /// @param consumed number of processed bytes
   Result parse(const uint8_t* data, size_t len, size_t& consumed) {
     consumed = 0;

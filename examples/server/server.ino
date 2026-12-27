@@ -22,6 +22,9 @@ RedisServer<WiFiServer> server(wifi, db);
 void setup() {
   Serial.begin(115200);
   WiFi.begin(ssid, password);
+#if defined(ESP32)
+  WiFi.setSleep(false);  // power save slows down the replies
+#endif
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");

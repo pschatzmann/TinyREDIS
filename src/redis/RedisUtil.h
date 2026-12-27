@@ -62,6 +62,8 @@ struct RedisUtil {
 
   /// Shortest representation which provides the same number, in the same format
   /// as the official server.
+  /// @param value the number to convert
+  /// @param out buffer with at least kNumberSize or (if plain) kPlainSize bytes
   /// @param plain never use an exponent and hide rounding errors: this is the
   /// format of INCRBYFLOAT
   static size_t formatDouble(double value, char* out, bool plain = false) {

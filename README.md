@@ -23,8 +23,8 @@ Beyond storing simple values you get lists, hashes, sets, sorted sets, keys whic
 messages with publish / subscribe.
 
 The network is defined by the Arduino objects that you pass to the constructor (e.g. a `WiFiServer`, `EthernetServer`,
-`WiFiClient` or `WiFiClientSecure`), so the library is not limited to a specific platform. The data is kept in memory and
-can optionally be stored in files, e.g. on an SD card.
+`WiFiClient` or `WiFiClientSecure`), so the library is not limited to a specific platform. The data is kept in memory (on
+the ESP32 and RP2350 in the PSRAM, if available) and can optionally be stored in files, e.g. on an SD card.
 
 ## Documentation
 

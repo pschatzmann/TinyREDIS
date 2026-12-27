@@ -179,6 +179,8 @@ class RedisKeyCommands : public RedisStore {
   }
 
   /// Calculates the expiration in ms of our internal clock.
+  /// @param c the errors are reported to this client
+  /// @param value duration or timestamp
   /// @param unit 1000 for seconds, 1 for ms
   /// @param absolute value is a unix timestamp
   /// @param result might be in the past
