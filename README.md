@@ -40,15 +40,6 @@ The documentation is in the [Wiki](https://github.com/pschatzmann/TinyREDIS/wiki
 - [Running on the Desktop](https://github.com/pschatzmann/TinyREDIS/wiki/Running-on-the-Desktop): build with cmake and automatic tests
 - [Class Documentation](https://pschatzmann.github.io/TinyREDIS/annotated.html): generated with Doxygen
 
-Examples
-
-- [server](examples/server/server.ino): Redis server
-- [server-local](examples/server-local/server-local.ino): the sketch provides its own sensor data
-- [server-sd](examples/server-sd/server-sd.ino): the data is stored on an SD card
-- [client](examples/client/client.ino): writes and reads values
-- [client-subscribe](examples/client-subscribe/client-subscribe.ino): receives messages
-- [collections](examples/collections/collections.ino): map, ring buffer and queue which are shared by multiple devices
-
 ## Installation
 
 You can download the library as zip and call include Library -> zip library. Or you can git clone this project into the Arduino libraries folder e.g. with
