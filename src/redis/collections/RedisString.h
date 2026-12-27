@@ -6,6 +6,7 @@ namespace tinyredis {
 /**
  * @brief Text on the server, inspired by std::string: parts of it can be read or
  * changed without transferring the complete text. It might contain binary data.
+ * @ingroup redis_collections
  */
 class RedisString : public RedisKey {
  public:

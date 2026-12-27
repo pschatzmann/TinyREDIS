@@ -6,6 +6,7 @@ namespace tinyredis {
 /**
  * @brief List on the server, inspired by std::deque: like the RedisVector, but
  * entries can also be added or removed at the beginning.
+ * @ingroup redis_collections
  */
 template <typename T>
 class RedisDeque : public RedisVector<T> {

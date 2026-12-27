@@ -9,6 +9,7 @@ namespace tinyredis {
 
 /// Conversion and matching functions. We do not use printf for 64 bit integers
 /// because it is not supported by the newlib-nano of many microcontrollers.
+/// @ingroup redis_internal
 struct RedisUtil {
   /// Buffer size which is big enough for formatInt() and formatDouble()
   static constexpr size_t kNumberSize = 40;

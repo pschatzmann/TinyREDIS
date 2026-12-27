@@ -9,6 +9,7 @@ namespace tinyredis {
 /**
  * @brief Map on the server which is stored as Redis hash, inspired by
  * std::unordered_map: the order of the entries is not defined.
+ * @ingroup redis_collections
  */
 template <typename K, typename V>
 class RedisMap : public RedisKey {

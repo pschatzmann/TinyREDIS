@@ -13,6 +13,7 @@ namespace tinyredis {
  * used as cache for the values.
  *
  * The class is not thread save: call everything from the same task.
+ * @ingroup redis_server
  */
 class RedisDatabase : public RedisZSetCommands {
  public:

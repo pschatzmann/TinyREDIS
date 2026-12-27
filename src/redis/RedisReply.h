@@ -7,6 +7,7 @@
 namespace tinyredis {
 
 /// Reply of the server to a command
+/// @ingroup redis_client
 class RedisReply {
  public:
   enum class Type : uint8_t { Nil, Status, Error, Integer, Bulk, Array };

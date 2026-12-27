@@ -5,6 +5,7 @@
 namespace tinyredis {
 
 /// State of a connection to the RedisDatabase
+/// @ingroup redis_internal
 struct RedisSession {
   explicit RedisSession(RespWriter& writer) : out(writer) {}
   RedisSession(const RedisSession&) = delete;

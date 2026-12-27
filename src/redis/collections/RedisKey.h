@@ -19,6 +19,7 @@ using RedisIfIterator = typename std::iterator_traits<It>::iterator_category;
  * provides the functions which are available for all types.
  *
  * The object contains only the name: copies refer to the same data.
+ * @ingroup redis_collections
  */
 class RedisKey {
  public:
@@ -152,6 +153,7 @@ class RedisKey {
  * @brief Input iterator of the collections: the elements are loaded in pages, so
  * that we don't need to keep all data in RAM. The elements are copies: changing
  * them has no impact on the server.
+ * @ingroup redis_collections
  */
 template <typename T>
 class RedisIterator {
@@ -223,6 +225,7 @@ class RedisIterator {
 };
 
 /// Common functionality of the collections which are stored in a Redis list
+/// @ingroup redis_collections
 template <typename T>
 class RedisListBase : public RedisKey {
  public:

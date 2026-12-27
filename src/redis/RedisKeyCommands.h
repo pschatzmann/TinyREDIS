@@ -4,6 +4,7 @@
 namespace tinyredis {
 
 /// Commands which work with any type of key
+/// @ingroup redis_internal
 class RedisKeyCommands : public RedisStore {
  protected:
   /// Options of the SCAN commands

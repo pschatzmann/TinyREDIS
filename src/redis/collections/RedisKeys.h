@@ -7,6 +7,7 @@ namespace tinyredis {
  * @brief Provides the names of all keys which match a pattern in a loop: they
  * are loaded in pages. Keys which are added or removed by others at the same
  * time might be missing or provided twice.
+ * @ingroup redis_collections
  */
 class RedisKeys {
  public:

@@ -10,6 +10,7 @@ namespace tinyredis {
  * A connection which is used to receive messages can not execute any other
  * commands, so use a separate RedisClient for this. It can be shared by multiple
  * topics.
+ * @ingroup redis_collections
  */
 template <typename T>
 class RedisTopic {

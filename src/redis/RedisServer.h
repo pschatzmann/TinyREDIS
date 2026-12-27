@@ -13,6 +13,7 @@ namespace tinyredis {
  * and accept(), which must return a Client object.
  *
  * @tparam TServer type of the network server, e.g. WiFiServer
+ * @ingroup redis_server
  */
 template <typename TServer>
 class RedisServer {

@@ -13,6 +13,7 @@ namespace tinyredis {
  * read them: commit() fails if they were changed by others in the meantime.
  *
  * The changes are discarded if the object is deleted without a commit().
+ * @ingroup redis_collections
  */
 class RedisTransaction {
  public:

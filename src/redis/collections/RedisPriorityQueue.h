@@ -11,6 +11,7 @@ namespace tinyredis {
  * parameter to start with the lowest number, e.g. if it is the time of a task.
  *
  * Each value exists only once: adding it again changes the priority.
+ * @ingroup redis_collections
  */
 template <typename T, typename Compare = std::less<double>>
 class RedisPriorityQueue : public RedisKey {

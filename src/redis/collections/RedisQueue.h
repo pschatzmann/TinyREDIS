@@ -6,6 +6,7 @@ namespace tinyredis {
 /**
  * @brief Queue on the server, inspired by std::queue: entries can be added and
  * removed by different devices and each entry is only provided once.
+ * @ingroup redis_collections
  */
 template <typename T>
 class RedisQueue : public RedisListBase<T> {

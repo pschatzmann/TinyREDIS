@@ -30,6 +30,7 @@ namespace tinyredis {
  * distinguish keys with the same hash; A and B are used alternately.
  *
  * @tparam TFileSystem class of the file system, e.g. SDClass or fs::FS
+ * @ingroup redis_storage
  */
 template <typename TFileSystem>
 class RedisFileStorage : public RedisStorage {

@@ -8,6 +8,7 @@ namespace tinyredis {
  * @brief Incremental parser for the requests of the clients: RESP arrays of
  * bulk strings and inline commands (e.g. typed in telnet). It never blocks: the
  * data can be provided in pieces of any size.
+ * @ingroup redis_internal
  */
 class RespRequestParser {
  public:

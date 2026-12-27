@@ -10,6 +10,7 @@ namespace tinyredis {
  * @brief STL allocator which uses the PSRAM of an ESP32 or RP2350 first. If
  * there is no PSRAM or if it is full we use the regular memory. On all other
  * platforms this is just the regular memory.
+ * @ingroup redis_server
  */
 template <typename T>
 struct RedisPSRAMAllocator {
@@ -63,6 +64,7 @@ inline size_t& redisUsedMemory() {
  * @brief STL allocator of the database: it keeps track of the memory which is
  * allocated with the REDIS_ALLOCATOR. This gives us the used_memory of INFO and
  * allows to enforce maxmemory.
+ * @ingroup redis_internal
  */
 template <typename T>
 struct RedisAllocator {

@@ -4,6 +4,7 @@
 namespace tinyredis {
 
 /// Sorted set commands
+/// @ingroup redis_internal
 class RedisZSetCommands : public RedisSetCommands {
  protected:
   /// Options of the ZADD command

@@ -8,23 +8,37 @@
 namespace tinyredis {
 
 /// Argument of a command: refers to a text or contains a converted number
+/// @ingroup redis_client
 class RedisArg {
  public:
+  /// Text which ends with 0
   RedisArg(const char* text) : ptr(text), len(strlen(text)) {}
+  /// Arduino text
   RedisArg(const String& text) : ptr(text.c_str()), len(text.length()) {}
+  /// Text of the C++ standard library: might contain binary data
   RedisArg(const std::string& text) : ptr(text.data()), len(text.size()) {}
   /// Binary data
   RedisArg(const uint8_t* data, size_t size) : ptr((const char*)data), len(size) {}
+  /// Integer
   RedisArg(int v) { setInt(v); }
+  /// Integer
   RedisArg(long v) { setInt(v); }
+  /// Integer with 64 bits
   RedisArg(long long v) { setInt(v); }
+  /// Unsigned integer
   RedisArg(unsigned v) { setInt(v); }
+  /// Unsigned integer
   RedisArg(unsigned long v) { setInt((int64_t)v); }
+  /// Unsigned integer with 64 bits
   RedisArg(unsigned long long v) { setInt((int64_t)v); }
+  /// Floating point number
   RedisArg(float v) { len = RedisUtil::formatFloat(v, number); }
+  /// Floating point number with double precision
   RedisArg(double v) { len = RedisUtil::formatDouble(v, number); }
 
+  /// Content of the argument: it does not need to end with 0
   const char* data() const { return ptr == nullptr ? number : ptr; }
+  /// Number of bytes
   size_t size() const { return len; }
 
  protected:
@@ -43,6 +57,7 @@ class RedisArg {
  * The connection is automatically opened again when it was lost. Commands are
  * never repeated: if the connection breaks while a command is executed, you get
  * an error.
+ * @ingroup redis_client
  */
 class RedisClient {
  public:
@@ -50,8 +65,11 @@ class RedisClient {
   using MessageCallback =
       std::function<void(const std::string& channel, const std::string& msg)>;
 
+  /// Defines the network client which is used for the connection
   explicit RedisClient(Client& client) : client(client), writer(client) {}
+  /// Can not be copied, because the connection can not be shared
   RedisClient(const RedisClient&) = delete;
+  /// Can not be assigned
   RedisClient& operator=(const RedisClient&) = delete;
 
   /// Defines the login information: call it before begin()
@@ -70,6 +88,7 @@ class RedisClient {
     return connect();
   }
 
+  /// Connects to the server with the indicated IP address
   bool begin(IPAddress address, uint16_t portNo = REDIS_PORT) {
     host.clear();
     ip = address;
@@ -83,6 +102,7 @@ class RedisClient {
     port = 0;
   }
 
+  /// Checks if the connection is open
   bool connected() { return isOpen && client.connected(); }
 
   /// Message of the last error
@@ -127,9 +147,13 @@ class RedisClient {
   }
 
   // ------------------------------------------------- Connection, Server
+  /// Checks if the server is answering
   bool ping() { return isStatus(command("PING"), "PONG"); }
+  /// Provides information about the server as text
   RedisReply info(const char* section = "default") { return command("INFO", section); }
+  /// Number of keys
   RedisReply dbSize() { return command("DBSIZE"); }
+  /// Deletes all keys
   bool flushDb() { return isOk(command("FLUSHDB")); }
   /// Name of this connection: is shown by CLIENT LIST
   bool setName(const RedisArg& name) { return isOk(command("CLIENT", "SETNAME", name)); }
@@ -139,56 +163,91 @@ class RedisClient {
   bool save() { return isOk(command("SAVE")); }
 
   // --------------------------------------------------------------- Keys
+  /// Deletes a key: the reply is the number of deleted keys
   RedisReply del(const RedisArg& key) { return command("DEL", key); }
+  /// Checks if the key exists
   bool exists(const RedisArg& key) { return command("EXISTS", key).toInt() > 0; }
+  /// Deletes the key after the indicated time: false if there is no such key
   bool expire(const RedisArg& key, uint32_t seconds) { return command("EXPIRE", key, seconds).toInt() > 0; }
+  /// Removes the expiration: false if there was none
   bool persist(const RedisArg& key) { return command("PERSIST", key).toInt() > 0; }
   /// Remaining time in seconds: -1 = does not expire, -2 = no such key
   RedisReply ttl(const RedisArg& key) { return command("TTL", key); }
+  /// Type of the value: e.g. string, list, hash, set, zset or none
   RedisReply type(const RedisArg& key) { return command("TYPE", key); }
+  /// Array of all keys which match the pattern: e.g. sensor:*
   RedisReply keys(const RedisArg& pattern) { return command("KEYS", pattern); }
 
   // ------------------------------------------------------------ Strings
+  /// Sets a value: an existing expiration is removed
   bool set(const RedisArg& key, const RedisArg& value) { return isOk(command("SET", key, value)); }
   /// Sets a value which expires
   bool set(const RedisArg& key, const RedisArg& value, uint32_t seconds) { return isOk(command("SET", key, value, "EX", seconds)); }
+  /// Provides the value: nil if there is no such key
   RedisReply get(const RedisArg& key) { return command("GET", key); }
+  /// Adds text at the end of the value: the reply is the new length
   RedisReply append(const RedisArg& key, const RedisArg& value) { return command("APPEND", key, value); }
+  /// Adds 1 and provides the new value
   RedisReply incr(const RedisArg& key) { return command("INCR", key); }
+  /// Adds a number and provides the new value
   RedisReply incrBy(const RedisArg& key, int64_t delta) { return command("INCRBY", key, (long long)delta); }
+  /// Subtracts 1 and provides the new value
   RedisReply decr(const RedisArg& key) { return command("DECR", key); }
 
   // ------------------------------------------------------------- Hashes
+  /// Sets a field of a hash: the reply is 1 if the field is new
   RedisReply hset(const RedisArg& key, const RedisArg& field, const RedisArg& value) { return command("HSET", key, field, value); }
+  /// Provides the value of a field: nil if it does not exist
   RedisReply hget(const RedisArg& key, const RedisArg& field) { return command("HGET", key, field); }
   /// Provides an array of fields and values: field1, value1, field2, value2...
   RedisReply hgetAll(const RedisArg& key) { return command("HGETALL", key); }
+  /// Deletes a field: the reply is the number of deleted fields
   RedisReply hdel(const RedisArg& key, const RedisArg& field) { return command("HDEL", key, field); }
+  /// Checks if the field exists
   bool hexists(const RedisArg& key, const RedisArg& field) { return command("HEXISTS", key, field).toInt() > 0; }
+  /// Number of fields
   RedisReply hlen(const RedisArg& key) { return command("HLEN", key); }
+  /// Adds a number to a field and provides the new value
   RedisReply hincrBy(const RedisArg& key, const RedisArg& field, int64_t delta) { return command("HINCRBY", key, field, (long long)delta); }
 
   // -------------------------------------------------------------- Lists
+  /// Adds an entry at the beginning of a list: the reply is the new length
   RedisReply lpush(const RedisArg& key, const RedisArg& value) { return command("LPUSH", key, value); }
+  /// Adds an entry at the end of a list: the reply is the new length
   RedisReply rpush(const RedisArg& key, const RedisArg& value) { return command("RPUSH", key, value); }
+  /// Removes and provides the first entry: nil if the list is empty
   RedisReply lpop(const RedisArg& key) { return command("LPOP", key); }
+  /// Removes and provides the last entry: nil if the list is empty
   RedisReply rpop(const RedisArg& key) { return command("RPOP", key); }
+  /// Number of entries
   RedisReply llen(const RedisArg& key) { return command("LLEN", key); }
+  /// Array of the entries from start to stop (inclusive): -1 is the last entry
   RedisReply lrange(const RedisArg& key, long start, long stop) { return command("LRANGE", key, start, stop); }
+  /// Keeps only the entries from start to stop (inclusive)
   bool ltrim(const RedisArg& key, long start, long stop) { return isOk(command("LTRIM", key, start, stop)); }
 
   // --------------------------------------------------------------- Sets
+  /// Adds a member to a set: the reply is 1 if it is new
   RedisReply sadd(const RedisArg& key, const RedisArg& member) { return command("SADD", key, member); }
+  /// Removes a member: the reply is the number of removed members
   RedisReply srem(const RedisArg& key, const RedisArg& member) { return command("SREM", key, member); }
+  /// Checks if the set contains the member
   bool sismember(const RedisArg& key, const RedisArg& member) { return command("SISMEMBER", key, member).toInt() > 0; }
+  /// Array of all members
   RedisReply smembers(const RedisArg& key) { return command("SMEMBERS", key); }
+  /// Number of members
   RedisReply scard(const RedisArg& key) { return command("SCARD", key); }
 
   // -------------------------------------------------------- Sorted Sets
+  /// Adds a member to a sorted set or updates its score: the reply is 1 if it is new
   RedisReply zadd(const RedisArg& key, double score, const RedisArg& member) { return command("ZADD", key, score, member); }
+  /// Removes a member: the reply is the number of removed members
   RedisReply zrem(const RedisArg& key, const RedisArg& member) { return command("ZREM", key, member); }
+  /// Score of the member: nil if it does not exist
   RedisReply zscore(const RedisArg& key, const RedisArg& member) { return command("ZSCORE", key, member); }
+  /// Number of members
   RedisReply zcard(const RedisArg& key) { return command("ZCARD", key); }
+  /// Array of the members from start to stop (inclusive), sorted by score
   RedisReply zrange(const RedisArg& key, long start, long stop) { return command("ZRANGE", key, start, stop); }
 
   // ------------------------------------------------ Publish / Subscribe
@@ -203,8 +262,11 @@ class RedisClient {
   /// receive messages until you have unsubscribed: use a separate RedisClient
   /// for other commands. You need to subscribe again after a disconnect
   bool subscribe(const RedisArg& channel) { return updateSubscription("SUBSCRIBE", channel); }
+  /// Subscribes to all channels which match the pattern: e.g. sensor:*
   bool psubscribe(const RedisArg& pattern) { return updateSubscription("PSUBSCRIBE", pattern); }
+  /// Ends the subscription of a channel
   bool unsubscribe(const RedisArg& channel) { return updateSubscription("UNSUBSCRIBE", channel); }
+  /// Ends the subscription of a pattern
   bool punsubscribe(const RedisArg& pattern) { return updateSubscription("PUNSUBSCRIBE", pattern); }
 
   /// Number of active subscriptions

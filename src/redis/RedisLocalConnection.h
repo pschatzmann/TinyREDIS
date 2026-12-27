@@ -9,6 +9,7 @@ namespace tinyredis {
  * server: no network is involved.
  *
  * Use it from the same task as the RedisServer.
+ * @ingroup redis_server
  */
 class RedisLocalConnection : public Client {
  public:

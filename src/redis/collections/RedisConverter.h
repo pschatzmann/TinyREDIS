@@ -10,11 +10,13 @@ namespace tinyredis {
  * @brief Converts the elements of the collections to text and back. Numbers,
  * bool, String and std::string are supported: provide a specialization with the
  * same 2 methods for your own types. toRedis() can return a std::string.
+ * @ingroup redis_collections
  */
 template <typename T, typename Enable = void>
 struct RedisConverter;
 
 /// Integers and bool
+/// @ingroup redis_collections
 template <typename T>
 struct RedisConverter<
     T, typename std::enable_if<std::is_integral<T>::value>::type> {
@@ -31,6 +33,7 @@ struct RedisConverter<
 };
 
 /// float and double
+/// @ingroup redis_collections
 template <typename T>
 struct RedisConverter<
     T, typename std::enable_if<std::is_floating_point<T>::value>::type> {
@@ -44,6 +47,7 @@ struct RedisConverter<
 };
 
 /// std::string: might contain any binary data
+/// @ingroup redis_collections
 template <>
 struct RedisConverter<std::string> {
   static RedisArg toRedis(const std::string& value) { return RedisArg(value); }
@@ -54,6 +58,7 @@ struct RedisConverter<std::string> {
 };
 
 /// Arduino String
+/// @ingroup redis_collections
 template <>
 struct RedisConverter<String> {
   static RedisArg toRedis(const String& value) { return RedisArg(value); }

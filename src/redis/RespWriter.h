@@ -6,6 +6,7 @@ namespace tinyredis {
 /**
  * @brief Writes values in the Redis protocol (RESP2) to an Arduino Print
  * object (e.g. a WiFiClient). The data is buffered until flush() is called.
+ * @ingroup redis_internal
  */
 class RespWriter {
  public:

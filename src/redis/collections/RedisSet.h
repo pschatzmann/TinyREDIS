@@ -8,6 +8,7 @@ namespace tinyredis {
 /**
  * @brief Set on the server, inspired by std::unordered_set: each value is only
  * stored once and the order is not defined.
+ * @ingroup redis_collections
  */
 template <typename T>
 class RedisSet : public RedisKey {

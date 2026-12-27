@@ -7,6 +7,7 @@ namespace tinyredis {
  * @brief Single value on the server, inspired by std::atomic: the changes with
  * ++, --, += and -= are executed by the server, so that no update is lost if
  * multiple devices are changing the value at the same time.
+ * @ingroup redis_collections
  */
 template <typename T>
 class RedisValue : public RedisKey {

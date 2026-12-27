@@ -6,6 +6,7 @@ namespace tinyredis {
 /**
  * @brief List on the server, inspired by std::vector. Entries can only be added
  * or removed at the end.
+ * @ingroup redis_collections
  */
 template <typename T>
 class RedisVector : public RedisListBase<T> {

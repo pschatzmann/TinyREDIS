@@ -8,6 +8,7 @@ namespace tinyredis {
  * is at the index 0. If the buffer is full, new entries are rejected until some
  * have been removed with pop_front(). Alternatively the oldest entries can be
  * replaced, so that the buffer always contains the latest ones.
+ * @ingroup redis_collections
  */
 template <typename T>
 class RedisRingBuffer : public RedisListBase<T> {

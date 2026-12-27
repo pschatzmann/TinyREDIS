@@ -34,6 +34,7 @@ constexpr const char* kNotPositive =
 /**
  * @brief Keys and values with their expiration and the functions which are
  * shared by all commands.
+ * @ingroup redis_internal
  */
 class RedisStore {
  public:

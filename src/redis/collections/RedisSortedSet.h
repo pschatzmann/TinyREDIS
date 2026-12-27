@@ -11,6 +11,7 @@ namespace tinyredis {
  * std::multimap<double, T>: each value exists only once, but multiple values can
  * have the same score. If you use the time as score you can select the values of
  * a time range.
+ * @ingroup redis_collections
  */
 template <typename T>
 class RedisSortedSet : public RedisKey {

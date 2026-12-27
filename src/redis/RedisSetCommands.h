@@ -4,6 +4,7 @@
 namespace tinyredis {
 
 /// Set commands
+/// @ingroup redis_internal
 class RedisSetCommands : public RedisListCommands {
  protected:
   static bool contains(StoredValue* v, const StoredString& member) {

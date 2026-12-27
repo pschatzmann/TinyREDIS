@@ -6,6 +6,7 @@ namespace tinyredis {
 /**
  * @brief Flags on the server, inspired by std::bitset: 8 flags need 1 byte. The
  * number of flags is defined in the constructor.
+ * @ingroup redis_collections
  */
 class RedisBitset : public RedisKey {
  public:

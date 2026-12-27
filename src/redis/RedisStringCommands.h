@@ -4,6 +4,7 @@
 namespace tinyredis {
 
 /// String commands
+/// @ingroup redis_internal
 class RedisStringCommands : public RedisKeyCommands {
  protected:
   void setString(const StoredString& key, StoredString& value,

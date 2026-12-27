@@ -4,6 +4,7 @@
 namespace tinyredis {
 
 /// Description of a stored value
+/// @ingroup redis_storage
 struct RedisRecord {
   StoredString key;
   RedisType type = RedisType::None;
@@ -22,6 +23,7 @@ struct RedisRecord {
 /**
  * @brief Interface for the permanent storage of a RedisDatabase. The database
  * keeps the keys in RAM and loads the values on request.
+ * @ingroup redis_storage
  */
 class RedisStorage {
  public:
@@ -41,6 +43,7 @@ class RedisStorage {
 };
 
 /// Converts values to a sequence of bytes and back
+/// @ingroup redis_storage
 struct RedisSerializer {
   static uint32_t crc32(uint32_t crc, const uint8_t* data, size_t len) {
     crc = ~crc;

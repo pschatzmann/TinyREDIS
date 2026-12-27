@@ -4,6 +4,7 @@
 namespace tinyredis {
 
 /// List commands
+/// @ingroup redis_internal
 class RedisListCommands : public RedisHashCommands {
  protected:
   static bool isLeft(const StoredString& cmd) {

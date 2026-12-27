@@ -4,6 +4,7 @@
 namespace tinyredis {
 
 /// Hash commands
+/// @ingroup redis_internal
 class RedisHashCommands : public RedisStringCommands {
  protected:
   /// Provides the field or nullptr

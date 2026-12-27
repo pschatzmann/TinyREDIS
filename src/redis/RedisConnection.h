@@ -7,6 +7,7 @@ namespace tinyredis {
 /**
  * @brief Processes the requests of a single client: the received data can be
  * provided in pieces of any size and the replies are written to a Print object.
+ * @ingroup redis_internal
  */
 class RedisConnection {
  public:

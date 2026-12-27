@@ -30,6 +30,7 @@ using StoredSet = std::set<StoredString, std::less<StoredString>,
  * @brief Sorted set: a vector which is sorted by score and member. This needs
  * much less memory than the skiplist + hashtable of the official server; the
  * lookup of a member is linear.
+ * @ingroup redis_internal
  */
 class StoredZSet {
  public:
@@ -92,6 +93,7 @@ class StoredZSet {
 enum class RedisType : uint8_t { None, String, List, Hash, Set, ZSet };
 
 /// Value of a key with its (optional) expiration time
+/// @ingroup redis_internal
 class StoredValue {
  public:
   StoredValue() = default;
@@ -211,6 +213,7 @@ class StoredValue {
 
 /// Key with its hash. The keys are sorted by hash, so that the hash can be used
 /// as cursor by SCAN: it stays valid when keys are added or deleted
+/// @ingroup redis_internal
 struct StoredKey {
   explicit StoredKey(const StoredString& key) : hash(hashOf(key)), name(key) {}
   /// Smallest possible key for the indicated hash
