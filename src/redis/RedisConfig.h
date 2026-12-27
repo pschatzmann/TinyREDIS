@@ -90,6 +90,17 @@
 #define REDIS_IDLE_TIMEOUT (REDIS_DESKTOP ? 0 : 300000)
 #endif
 
+/// Time in ms which RedisServer::doLoop() waits when there was nothing to do.
+/// On the ESP32 a loop that never waits can block all other tasks which use the
+/// network on the same core
+#ifndef REDIS_IDLE_DELAY
+#if defined(ESP32)
+#define REDIS_IDLE_DELAY 1
+#else
+#define REDIS_IDLE_DELAY 0
+#endif
+#endif
+
 /// Memory allocation of the database: e.g. define REDIS_MALLOC as ps_malloc to
 /// store the data in the PSRAM of an ESP32
 #ifndef REDIS_MALLOC

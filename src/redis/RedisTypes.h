@@ -10,6 +10,7 @@
 
 #include "RedisConfig.h"
 
+/// All classes of the TinyREDIS library
 namespace tinyredis {
 
 /// Number of bytes which are allocated by the databases (all instances)
@@ -74,6 +75,7 @@ using RedisSet = std::set<RedisString, std::less<RedisString>,
  */
 class RedisZSet {
  public:
+  /// Member with its score
   struct Item {
     double score;
     RedisString member;

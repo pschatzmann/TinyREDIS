@@ -6,6 +6,7 @@ namespace tinyredis {
 /// Sorted set commands
 class RedisZSetCommands : public RedisSetCommands {
  protected:
+  /// Options of the ZADD command
   struct ZAddOptions {
     bool nx = false, xx = false, gt = false, lt = false;
     bool ch = false, incr = false;
@@ -13,7 +14,7 @@ class RedisZSetCommands : public RedisSetCommands {
 
   enum class ZAddResult { Skipped, Unchanged, Updated, Added, NotANumber };
 
-  /// @param score is updated with the new score
+  /// Adds or updates a member: the score is updated with the new score
   static ZAddResult addMember(RedisZSet& zset, const ZAddOptions& opt,
                               double& score, const RedisString& member) {
     int pos = zset.find(member);
@@ -128,6 +129,7 @@ class RedisZSetCommands : public RedisSetCommands {
     c.out.integer(reverse ? (int64_t)v->zset().size() - 1 - pos : pos);
   }
 
+  /// Range of scores with inclusive or exclusive limits
   struct ScoreRange {
     double min = 0, max = 0;
     bool minExclusive = false, maxExclusive = false;

@@ -28,12 +28,15 @@ can optionally be stored in files, e.g. on an SD card.
 
 ## Documentation
 
-- [Server](docs/server.md): setup and access to the data from your own sketch
-- [Client](docs/client.md): commands, publish / subscribe and pipelining
-- [Storage](docs/storage.md): storing the data on an SD card
-- [Supported Commands](docs/commands.md)
-- [Configuration](docs/configuration.md): memory limits and other settings
-- [Running on the Desktop](docs/desktop.md): build with cmake and automatic tests
+The documentation is in the [Wiki](https://github.com/pschatzmann/TinyREDIS/wiki):
+
+- [Server](https://github.com/pschatzmann/TinyREDIS/wiki/Server): setup and access to the data from your own sketch
+- [Client](https://github.com/pschatzmann/TinyREDIS/wiki/Client): commands, publish / subscribe and pipelining
+- [Storage](https://github.com/pschatzmann/TinyREDIS/wiki/Storage): storing the data on an SD card
+- [Supported Commands](https://github.com/pschatzmann/TinyREDIS/wiki/Supported-Commands)
+- [Configuration](https://github.com/pschatzmann/TinyREDIS/wiki/Configuration): memory limits and other settings
+- [Running on the Desktop](https://github.com/pschatzmann/TinyREDIS/wiki/Running-on-the-Desktop): build with cmake and automatic tests
+- [Class Documentation](https://pschatzmann.github.io/TinyREDIS/annotated.html): generated with Doxygen
 
 Examples
 

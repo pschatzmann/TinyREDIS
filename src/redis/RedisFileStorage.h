@@ -141,6 +141,7 @@ class RedisFileStorage : public RedisStorage {
   static constexpr size_t kHeaderSize = 40;
   static constexpr int kMaxSlots = 100;
 
+  /// Entry of the file index: hash of the key, version and number of the file
   struct Entry {
     uint32_t hash = 0;
     uint32_t sequence = 0;
@@ -221,6 +222,7 @@ class RedisFileStorage : public RedisStorage {
     }
   };
 
+  /// Reads the content of a file and calculates the checksum
   struct FileSource {
     FileSource(FileType& file, size_t size) : open(size), file(file) {}
     size_t open;

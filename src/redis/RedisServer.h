@@ -35,11 +35,16 @@ class RedisServer {
   }
 
   /// Accepts new clients and processes the available requests: call it
-  /// repeatedly in your loop(). It does not wait for any data.
+  /// repeatedly in your loop(). It does not wait for any data: only on the
+  /// ESP32 the other tasks get 1 ms if there was nothing to do.
   void doLoop() {
     acceptClient(server, 0);
-    for (auto& slot : slots) process(slot);
+    bool isIdle = true;
+    for (auto& slot : slots) {
+      if (process(slot)) isIdle = false;
+    }
     db.doLoop();
+    if (isIdle && REDIS_IDLE_DELAY > 0) delay(REDIS_IDLE_DELAY);
   }
 
   /// Number of connected clients
@@ -111,21 +116,25 @@ class RedisServer {
 #endif
   }
 
-  void process(Slot& slot) {
-    if (slot.connection == nullptr) return;
+  /// @return true if some data was received
+  bool process(Slot& slot) {
+    if (slot.connection == nullptr) return false;
     uint32_t now = millis();
     if (slot.client.available() > 0) {
       uint8_t buffer[REDIS_IO_BUFFER];
       int len = slot.client.read(buffer, sizeof(buffer));
-      if (len <= 0) return;
+      if (len <= 0) return false;
       slot.lastActivity = now;
       if (!slot.connection->receive(buffer, (size_t)len)) disconnect(slot);
-    } else if (!slot.client.connected() || slot.connection->hasFailed()) {
+      return true;
+    }
+    if (!slot.client.connected() || slot.connection->hasFailed()) {
       disconnect(slot);
     } else if (idleTimeout > 0 && now - slot.lastActivity >= idleTimeout &&
                !slot.connection->isSubscriber()) {
       disconnect(slot);
     }
+    return false;
   }
 
   void disconnect(Slot& slot) {

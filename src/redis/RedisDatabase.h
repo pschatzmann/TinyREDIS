@@ -211,6 +211,8 @@ class RedisDatabase : public RedisZSetCommands {
     KeyOnly = 128    // does not need the current value
   };
 
+  /// Entry of the command table: function, number of arguments, properties and
+  /// the position of the keys in the arguments
   struct Command {
     const char* name;
     Handler handler;
