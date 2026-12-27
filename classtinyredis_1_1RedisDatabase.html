@@ -126,6 +126,7 @@ Inheritance diagram for tinyredis::RedisDatabase:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinyredis_1_1RedisDatabase_1_1Command.html">Command</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entry of the command table: function, number of arguments, properties and the position of the keys in the arguments.  <a href="structtinyredis_1_1RedisDatabase_1_1Command.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -536,6 +537,7 @@ Static Protected Member Functions</h2></td></tr>
 <tr class="memitem:ac93050face7f50c6b700d82c84f6227b" id="r_ac93050face7f50c6b700d82c84f6227b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisDatabase.html#ac93050face7f50c6b700d82c84f6227b">infoLine</a> (<a class="el" href="namespacetinyredis.html#a1de265feb9517602d6dc9bba5e2f71c7">RedisString</a> &amp;text, const char *name, const <a class="el" href="namespacetinyredis.html#a1de265feb9517602d6dc9bba5e2f71c7">RedisString</a> &amp;value)</td></tr>
 <tr class="separator:ac93050face7f50c6b700d82c84f6227b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a220977bf3dc3b9c05993cb63e8c65982" id="r_a220977bf3dc3b9c05993cb63e8c65982"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classtinyredis_1_1RedisZSetCommands.html#ac372662a9bc77cf65cea6b7ce62d788b">ZAddResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisZSetCommands.html#a220977bf3dc3b9c05993cb63e8c65982">addMember</a> (<a class="el" href="classtinyredis_1_1RedisZSet.html">RedisZSet</a> &amp;zset, const <a class="el" href="structtinyredis_1_1RedisZSetCommands_1_1ZAddOptions.html">ZAddOptions</a> &amp;opt, double &amp;score, const <a class="el" href="namespacetinyredis.html#a1de265feb9517602d6dc9bba5e2f71c7">RedisString</a> &amp;member)</td></tr>
+<tr class="memdesc:a220977bf3dc3b9c05993cb63e8c65982"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds or updates a member: the score is updated with the new score.  <br /></td></tr>
 <tr class="separator:a220977bf3dc3b9c05993cb63e8c65982"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9f175d6e8715030008e56905b4f713c3" id="r_a9f175d6e8715030008e56905b4f713c3"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinyredis_1_1RedisSetCommands.html#a9f175d6e8715030008e56905b4f713c3">contains</a> (<a class="el" href="classtinyredis_1_1RedisValue.html">RedisValue</a> *v, const <a class="el" href="namespacetinyredis.html#a1de265feb9517602d6dc9bba5e2f71c7">RedisString</a> &amp;member)</td></tr>
 <tr class="separator:a9f175d6e8715030008e56905b4f713c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -736,7 +738,7 @@ Static Protected Attributes</h2></td></tr>
 <tr><td class="fieldname"><a id="ac372662a9bc77cf65cea6b7ce62d788ba8d636510a5950d1099dfee8940db51d8" name="ac372662a9bc77cf65cea6b7ce62d788ba8d636510a5950d1099dfee8940db51d8"></a>NotANumber&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00014">14</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00015">15</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -840,14 +842,10 @@ Static Protected Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">score</td><td>is updated with the new score </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00017">17</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p>Adds or updates a member: the score is updated with the new score. </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00018">18</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -1171,7 +1169,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p>Executes the command: the needed values are loaded from the storage first. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00240">240</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00242">242</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -1209,7 +1207,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00550">550</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00552">552</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -1324,7 +1322,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00468">468</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00470">470</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -1382,7 +1380,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00564">564</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00566">566</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -1410,7 +1408,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00623">623</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00625">625</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -1438,7 +1436,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00652">652</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00654">654</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -1494,7 +1492,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00712">712</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00714">714</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -1550,7 +1548,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00834">834</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00836">836</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -1578,7 +1576,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00450">450</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00452">452</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -1606,7 +1604,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00840">840</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00842">842</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -1692,7 +1690,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00714">714</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00716">716</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -1916,7 +1914,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00481">481</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00483">483</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -2316,7 +2314,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00754">754</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00756">756</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -2656,7 +2654,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00826">826</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00828">828</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -2712,7 +2710,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00436">436</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00438">438</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -2770,7 +2768,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00882">882</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00884">884</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -2798,7 +2796,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00924">924</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00926">926</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -2856,7 +2854,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00540">540</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00542">542</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -2942,7 +2940,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00545">545</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00547">547</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -2998,7 +2996,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00740">740</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00742">742</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -3082,7 +3080,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00533">533</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00535">535</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -3538,7 +3536,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00895">895</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00897">897</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -3566,7 +3564,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00816">816</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00818">818</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -3652,7 +3650,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00904">904</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00906">906</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -3680,7 +3678,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00874">874</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00876">876</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -3708,7 +3706,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00863">863</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00865">865</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -3736,7 +3734,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00038">38</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00039">39</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -3764,7 +3762,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00115">115</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00116">116</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -3792,7 +3790,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00163">163</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00165">165</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -3820,7 +3818,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00072">72</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00073">73</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -3848,7 +3846,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00108">108</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00109">109</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -3878,7 +3876,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p>ZPOPMIN, ZPOPMAX. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00268">268</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00270">270</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -3908,7 +3906,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p>ZRANGE, ZREVRANGE, ZRANGEBYSCORE, ZREVRANGEBYSCORE. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00174">174</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00176">176</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -3938,7 +3936,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p>ZRANK, ZREVRANK. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00122">122</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00123">123</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -3966,7 +3964,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00079">79</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00080">80</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -3996,7 +3994,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p>ZREMRANGEBYRANK, ZREMRANGEBYSCORE. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00241">241</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00243">243</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -4026,7 +4024,7 @@ Static Protected Attributes</h2></td></tr>
 
 <p>Provides all members at once, like the official server for small sets. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00292">292</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00294">294</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -4054,7 +4052,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00103">103</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00104">104</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -4092,7 +4090,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00603">603</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00605">605</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -4120,7 +4118,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00266">266</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00268">268</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -4377,7 +4375,7 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00425">425</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00427">427</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -4465,7 +4463,7 @@ template&lt;typename Function &gt; </div>
 
 <p>Executes the function for each key of the command. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00229">229</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00231">231</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -4621,7 +4619,7 @@ template&lt;typename Function &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00746">746</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00748">748</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -4725,7 +4723,7 @@ template&lt;typename Function &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00420">420</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00422">422</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -4998,7 +4996,7 @@ template&lt;typename Function &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00452">452</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00454">454</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -5196,7 +5194,7 @@ template&lt;typename Function &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00143">143</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00145">145</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -5246,7 +5244,7 @@ template&lt;typename Function &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00153">153</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00155">155</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -5863,7 +5861,7 @@ template&lt;typename Function &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00884">884</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00886">886</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>
@@ -6453,7 +6451,7 @@ template&lt;typename Collection &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00094">94</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisZSetCommands_8h_source.html#l00095">95</a> of file <a class="el" href="RedisZSetCommands_8h_source.html">RedisZSetCommands.h</a>.</p>
 
 </div>
 </div>
@@ -6668,7 +6666,7 @@ template&lt;typename Collection &gt; </div>
 
 <p>Time in ms after which we try to write to the storage again. </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00225">225</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisDatabase_8h_source.html#l00227">227</a> of file <a class="el" href="RedisDatabase_8h_source.html">RedisDatabase.h</a>.</p>
 
 </div>
 </div>

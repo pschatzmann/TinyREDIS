@@ -17,6 +17,5 @@ var searchData=
   ['usecounter_14',['useCounter',['../classtinyredis_1_1RedisStore.html#afd51a5755c0e052d527a3c2dd0899070',1,'tinyredis::RedisStore']]],
   ['used_15',['used',['../structtinyredis_1_1RedisFileStorage_1_1FileSink.html#a3a105c34fecf781281c1977449738c6b',1,'tinyredis::RedisFileStorage::FileSink::used'],['../classtinyredis_1_1RespWriter.html#a6f8e7ecc5218812ce3c0c398762c2578',1,'tinyredis::RespWriter::used']]],
   ['usedmemory_16',['usedMemory',['../classtinyredis_1_1RedisDatabase.html#aca87fe739ed5086c25029bb76bb76f1e',1,'tinyredis::RedisDatabase']]],
-  ['user_17',['user',['../classtinyredis_1_1RedisClient.html#aac946e86b2df06d58cd59a61e3d87262',1,'tinyredis::RedisClient']]],
-  ['using_20the_20database_20in_20your_20own_20sketch_18',['Using the Database in your own Sketch',['../md_docs_2server.html#autotoc_md7',1,'']]]
+  ['user_17',['user',['../classtinyredis_1_1RedisClient.html#aac946e86b2df06d58cd59a61e3d87262',1,'tinyredis::RedisClient']]]
 ];

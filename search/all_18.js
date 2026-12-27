@@ -1,11 +1,7 @@
 var searchData=
 [
-  ['zadd_0',['zadd',['../classtinyredis_1_1RedisClient.html#a9ba30289080acf19c0bd82cd463ca485',1,'tinyredis::RedisClient']]],
-  ['zaddoptions_1',['ZAddOptions',['../structtinyredis_1_1RedisZSetCommands_1_1ZAddOptions.html',1,'tinyredis::RedisZSetCommands']]],
-  ['zaddresult_2',['ZAddResult',['../classtinyredis_1_1RedisZSetCommands.html#ac372662a9bc77cf65cea6b7ce62d788b',1,'tinyredis::RedisZSetCommands']]],
-  ['zcard_3',['zcard',['../classtinyredis_1_1RedisClient.html#aa93d8777950500d4cef3e0cec961576e',1,'tinyredis::RedisClient']]],
-  ['zrange_4',['zrange',['../classtinyredis_1_1RedisClient.html#a6dfda47687b399e8073b6d6571b26c0d',1,'tinyredis::RedisClient']]],
-  ['zrem_5',['zrem',['../classtinyredis_1_1RedisClient.html#a05e2c28905eaeb179d90748964c75df7',1,'tinyredis::RedisClient']]],
-  ['zscore_6',['zscore',['../classtinyredis_1_1RedisClient.html#a09f66a396b9003bc86a34b25c61f0446',1,'tinyredis::RedisClient']]],
-  ['zset_7',['zset',['../classtinyredis_1_1RedisValue.html#a9bfc1cceb7338345efd41e8ca2a88f46',1,'tinyredis::RedisValue::zset()'],['../namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0cae53b9d34dac3ff7577164bc010d91373',1,'tinyredis::ZSet']]]
+  ['_7eredisconnection_0',['~RedisConnection',['../classtinyredis_1_1RedisConnection.html#ae10552f7aa5462686f6737234c00fe0d',1,'tinyredis::RedisConnection']]],
+  ['_7eredisserver_1',['~RedisServer',['../classtinyredis_1_1RedisServer.html#a4c24d1675a4afc56019eff1e214ea09f',1,'tinyredis::RedisServer']]],
+  ['_7eredisstorage_2',['~RedisStorage',['../classtinyredis_1_1RedisStorage.html#a28f548d06e935a7be1f10fd110d1178a',1,'tinyredis::RedisStorage']]],
+  ['_7eredisvalue_3',['~RedisValue',['../classtinyredis_1_1RedisValue.html#a1810bc082e4a18a5af7e1ec5156e0ac3',1,'tinyredis::RedisValue']]]
 ];

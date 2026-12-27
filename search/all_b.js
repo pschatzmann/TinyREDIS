@@ -10,11 +10,10 @@ var searchData=
   ['maxline_7',['maxLine',['../classtinyredis_1_1RespRequestParser.html#aecb74da5de639713cf7b3dc42ba2cb00',1,'tinyredis::RespRequestParser']]],
   ['maxmemory_8',['maxMemory',['../classtinyredis_1_1RedisStore.html#a6b703801533eac3ea3421cf263a2c466',1,'tinyredis::RedisStore']]],
   ['member_9',['member',['../structtinyredis_1_1RedisZSet_1_1Item.html#afd2f80dc929b482686578c82a1ae3e92',1,'tinyredis::RedisZSet::Item']]],
-  ['memory_10',['Memory',['../md_docs_2configuration.html#autotoc_md19',1,'']]],
-  ['messagecallback_11',['MessageCallback',['../classtinyredis_1_1RedisClient.html#ac3761add3003529d4a8664e5a8e3d15c',1,'tinyredis::RedisClient']]],
-  ['millisoverflows_12',['millisOverflows',['../classtinyredis_1_1RedisStore.html#a735d3b3ec198ef75f394a7662fb89d13',1,'tinyredis::RedisStore']]],
-  ['min_13',['min',['../structtinyredis_1_1RedisZSetCommands_1_1ScoreRange.html#ade133e7b20f396c2b590f4bf1b55a9c1',1,'tinyredis::RedisZSetCommands::ScoreRange']]],
-  ['minexclusive_14',['minExclusive',['../structtinyredis_1_1RedisZSetCommands_1_1ScoreRange.html#a3e49819bbba008953687f2c8561923dc',1,'tinyredis::RedisZSetCommands::ScoreRange']]],
-  ['multi_15',['multi',['../structtinyredis_1_1RedisSession.html#a4784404b59a2072cbe9022af9399d732',1,'tinyredis::RedisSession']]],
-  ['multifailed_16',['multiFailed',['../structtinyredis_1_1RedisSession.html#a27a614a62b049a7a899a28526c9f4b18',1,'tinyredis::RedisSession']]]
+  ['messagecallback_10',['MessageCallback',['../classtinyredis_1_1RedisClient.html#ac3761add3003529d4a8664e5a8e3d15c',1,'tinyredis::RedisClient']]],
+  ['millisoverflows_11',['millisOverflows',['../classtinyredis_1_1RedisStore.html#a735d3b3ec198ef75f394a7662fb89d13',1,'tinyredis::RedisStore']]],
+  ['min_12',['min',['../structtinyredis_1_1RedisZSetCommands_1_1ScoreRange.html#ade133e7b20f396c2b590f4bf1b55a9c1',1,'tinyredis::RedisZSetCommands::ScoreRange']]],
+  ['minexclusive_13',['minExclusive',['../structtinyredis_1_1RedisZSetCommands_1_1ScoreRange.html#a3e49819bbba008953687f2c8561923dc',1,'tinyredis::RedisZSetCommands::ScoreRange']]],
+  ['multi_14',['multi',['../structtinyredis_1_1RedisSession.html#a4784404b59a2072cbe9022af9399d732',1,'tinyredis::RedisSession']]],
+  ['multifailed_15',['multiFailed',['../structtinyredis_1_1RedisSession.html#a27a614a62b049a7a899a28526c9f4b18',1,'tinyredis::RedisSession']]]
 ];

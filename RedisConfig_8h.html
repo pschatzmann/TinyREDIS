@@ -151,6 +151,9 @@ Macros</h2></td></tr>
 <tr class="memitem:a2722121565990d706ec384623250dc85" id="r_a2722121565990d706ec384623250dc85"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RedisConfig_8h.html#a2722121565990d706ec384623250dc85">REDIS_IDLE_TIMEOUT</a>&#160;&#160;&#160;(<a class="el" href="RedisConfig_8h.html#af77b3a33a710a9b5ebff5e879e031eb1">REDIS_DESKTOP</a> ? 0 : 300000)</td></tr>
 <tr class="memdesc:a2722121565990d706ec384623250dc85"><td class="mdescLeft">&#160;</td><td class="mdescRight">The server closes connections which are idle for this time in ms (0 = never)  <br /></td></tr>
 <tr class="separator:a2722121565990d706ec384623250dc85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf8b7535ece4d0cdf704b5ab9c8a5f32" id="r_acf8b7535ece4d0cdf704b5ab9c8a5f32"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RedisConfig_8h.html#acf8b7535ece4d0cdf704b5ab9c8a5f32">REDIS_IDLE_DELAY</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:acf8b7535ece4d0cdf704b5ab9c8a5f32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time in ms which RedisServer::doLoop() waits when there was nothing to do.  <br /></td></tr>
+<tr class="separator:acf8b7535ece4d0cdf704b5ab9c8a5f32"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3670867545590aa5b244623cf7b23b3e" id="r_a3670867545590aa5b244623cf7b23b3e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RedisConfig_8h.html#a3670867545590aa5b244623cf7b23b3e">REDIS_MALLOC</a>&#160;&#160;&#160;malloc</td></tr>
 <tr class="memdesc:a3670867545590aa5b244623cf7b23b3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Memory allocation of the database: e.g.  <br /></td></tr>
 <tr class="separator:a3670867545590aa5b244623cf7b23b3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -209,7 +212,26 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RedisConfig_8h_source.html#l00099">99</a> of file <a class="el" href="RedisConfig_8h_source.html">RedisConfig.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisConfig_8h_source.html#l00110">110</a> of file <a class="el" href="RedisConfig_8h_source.html">RedisConfig.h</a>.</p>
+
+</div>
+</div>
+<a id="acf8b7535ece4d0cdf704b5ab9c8a5f32" name="acf8b7535ece4d0cdf704b5ab9c8a5f32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf8b7535ece4d0cdf704b5ab9c8a5f32">&#9670;&#160;</a></span>REDIS_IDLE_DELAY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REDIS_IDLE_DELAY&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Time in ms which RedisServer::doLoop() waits when there was nothing to do. </p>
+<p>On the ESP32 a loop that never waits can block all other tasks which use the network on the same core </p>
+
+<p class="definition">Definition at line <a class="el" href="RedisConfig_8h_source.html#l00100">100</a> of file <a class="el" href="RedisConfig_8h_source.html">RedisConfig.h</a>.</p>
 
 </div>
 </div>
@@ -264,7 +286,7 @@ Macros</h2></td></tr>
 <p>Memory allocation of the database: e.g. </p>
 <p>define REDIS_MALLOC as ps_malloc to store the data in the PSRAM of an ESP32 </p>
 
-<p class="definition">Definition at line <a class="el" href="RedisConfig_8h_source.html#l00096">96</a> of file <a class="el" href="RedisConfig_8h_source.html">RedisConfig.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RedisConfig_8h_source.html#l00107">107</a> of file <a class="el" href="RedisConfig_8h_source.html">RedisConfig.h</a>.</p>
 
 </div>
 </div>

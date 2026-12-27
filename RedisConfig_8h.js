@@ -3,6 +3,7 @@ var RedisConfig_8h =
     [ "REDIS_COMPATIBLE_VERSION", "RedisConfig_8h.html#ae3ea67e5f98a203039fe8b30af53c716", null ],
     [ "REDIS_DESKTOP", "RedisConfig_8h.html#af77b3a33a710a9b5ebff5e879e031eb1", null ],
     [ "REDIS_FREE", "RedisConfig_8h.html#ac658705293a020c918b525fbd6c37b4e", null ],
+    [ "REDIS_IDLE_DELAY", "RedisConfig_8h.html#acf8b7535ece4d0cdf704b5ab9c8a5f32", null ],
     [ "REDIS_IDLE_TIMEOUT", "RedisConfig_8h.html#a2722121565990d706ec384623250dc85", null ],
     [ "REDIS_IO_BUFFER", "RedisConfig_8h.html#a65501413f41ea7ffe3eb432f5563f996", null ],
     [ "REDIS_MALLOC", "RedisConfig_8h.html#a3670867545590aa5b244623cf7b23b3e", null ],

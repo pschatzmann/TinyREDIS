@@ -11,6 +11,5 @@ var searchData=
   ['writescore_8',['writeScore',['../classtinyredis_1_1RedisZSetCommands.html#a66e61cb5250e21f6d52b50957de88838',1,'tinyredis::RedisZSetCommands']]],
   ['writestring_9',['writeString',['../classtinyredis_1_1RedisStringCommands.html#ab376d29799f48eb1f6796aff672600b3',1,'tinyredis::RedisStringCommands']]],
   ['writetext_10',['writeText',['../structtinyredis_1_1RedisSerializer.html#a4dc334f6e47fc37d7ab825cf6e0aa05d',1,'tinyredis::RedisSerializer']]],
-  ['writing_11',['Writing',['../md_docs_2storage.html#autotoc_md15',1,'']]],
-  ['wrongargs_12',['wrongArgs',['../classtinyredis_1_1RedisStore.html#aed5910b7bcb549701ce189e1a4d281d7',1,'tinyredis::RedisStore']]]
+  ['wrongargs_11',['wrongArgs',['../classtinyredis_1_1RedisStore.html#aed5910b7bcb549701ce189e1a4d281d7',1,'tinyredis::RedisStore']]]
 ];

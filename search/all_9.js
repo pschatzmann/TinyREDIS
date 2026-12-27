@@ -12,13 +12,12 @@ var searchData=
   ['knotint_9',['kNotInt',['../namespacetinyredis_1_1errors.html#a50132cb22b532e60ff6cd895183695e6',1,'tinyredis::errors']]],
   ['knotpositive_10',['kNotPositive',['../namespacetinyredis_1_1errors.html#a9d4a8f0c663cf2c1f5612026292c0ed0',1,'tinyredis::errors']]],
   ['knotsaved_11',['kNotSaved',['../namespacetinyredis_1_1errors.html#a1628941efd5032dd4beada14f0c42b56',1,'tinyredis::errors']]],
-  ['know_12',['Good to know',['../md_docs_2storage.html#autotoc_md16',1,'']]],
-  ['knumbersize_13',['kNumberSize',['../structtinyredis_1_1RedisUtil.html#add51fdf7aaf2d0d4ad0e5daa9785b029',1,'tinyredis::RedisUtil']]],
-  ['koverhead_14',['kOverhead',['../structtinyredis_1_1RedisAllocator.html#ad68e2cb071b003e3039dc41cfb1ef1d7',1,'tinyredis::RedisAllocator']]],
-  ['kplainsize_15',['kPlainSize',['../structtinyredis_1_1RedisUtil.html#a541ebca54723e0c9cd1b6c6abc9d1095',1,'tinyredis::RedisUtil']]],
-  ['kretrytime_16',['kRetryTime',['../classtinyredis_1_1RedisDatabase.html#a437434a9133254c7e6dd5fd77ce6e2e4',1,'tinyredis::RedisDatabase']]],
-  ['ksyntax_17',['kSyntax',['../namespacetinyredis_1_1errors.html#af9723e10cffa6d12a1b629e47cf8da9c',1,'tinyredis::errors']]],
-  ['ktoobig_18',['kTooBig',['../namespacetinyredis_1_1errors.html#a2f6679f84c4407e45a851244c15c9d72',1,'tinyredis::errors']]],
-  ['kversion_19',['kVersion',['../classtinyredis_1_1RedisFileStorage.html#a3d4e3b468ced32feba3fefe1fe835da7',1,'tinyredis::RedisFileStorage']]],
-  ['kwrongtype_20',['kWrongType',['../namespacetinyredis_1_1errors.html#a97042618c47cfaa3ca2b7fed4e8a62ab',1,'tinyredis::errors']]]
+  ['knumbersize_12',['kNumberSize',['../structtinyredis_1_1RedisUtil.html#add51fdf7aaf2d0d4ad0e5daa9785b029',1,'tinyredis::RedisUtil']]],
+  ['koverhead_13',['kOverhead',['../structtinyredis_1_1RedisAllocator.html#ad68e2cb071b003e3039dc41cfb1ef1d7',1,'tinyredis::RedisAllocator']]],
+  ['kplainsize_14',['kPlainSize',['../structtinyredis_1_1RedisUtil.html#a541ebca54723e0c9cd1b6c6abc9d1095',1,'tinyredis::RedisUtil']]],
+  ['kretrytime_15',['kRetryTime',['../classtinyredis_1_1RedisDatabase.html#a437434a9133254c7e6dd5fd77ce6e2e4',1,'tinyredis::RedisDatabase']]],
+  ['ksyntax_16',['kSyntax',['../namespacetinyredis_1_1errors.html#af9723e10cffa6d12a1b629e47cf8da9c',1,'tinyredis::errors']]],
+  ['ktoobig_17',['kTooBig',['../namespacetinyredis_1_1errors.html#a2f6679f84c4407e45a851244c15c9d72',1,'tinyredis::errors']]],
+  ['kversion_18',['kVersion',['../classtinyredis_1_1RedisFileStorage.html#a3d4e3b468ced32feba3fefe1fe835da7',1,'tinyredis::RedisFileStorage']]],
+  ['kwrongtype_19',['kWrongType',['../namespacetinyredis_1_1errors.html#a97042618c47cfaa3ca2b7fed4e8a62ab',1,'tinyredis::errors']]]
 ];
