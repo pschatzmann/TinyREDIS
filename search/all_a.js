@@ -12,7 +12,7 @@ var searchData=
   ['lastused_9',['lastUsed',['../classtinyredis_1_1StoredValue.html#a82400f59eb45b75fb782e1092dd63c0e',1,'tinyredis::StoredValue']]],
   ['len_10',['len',['../classtinyredis_1_1RedisArg.html#abeeedc0c46539a58b2a3c01416168f5c',1,'tinyredis::RedisArg']]],
   ['length_11',['length',['../classtinyredis_1_1RedisString.html#a0e543f5981ecf5d62d85168a2402a118',1,'tinyredis::RedisString']]],
-  ['license_12',['License',['../index.html#autotoc_md4',1,'']]],
+  ['license_12',['License',['../index.html#autotoc_md3',1,'']]],
   ['line_13',['line',['../classtinyredis_1_1RespWriter.html#a8fd2b0e6421659b11fae8db9e01f3ac5',1,'tinyredis::RespWriter::line()'],['../classtinyredis_1_1RespRequestParser.html#a056d968c55c825596a36f88479c30b1f',1,'tinyredis::RespRequestParser::line']]],
   ['list_14',['list',['../classtinyredis_1_1StoredValue.html#abefd45dde318a7b1ece31184eebd3f06',1,'tinyredis::StoredValue::list()'],['../namespacetinyredis.html#a6c63e2b2bbe119615ffba235eb55ec0ca4ee29ca12c7d126654bd0e5275de6135',1,'tinyredis::List']]],
   ['listeners_15',['listeners',['../classtinyredis_1_1RedisClient.html#a6321521be0a61f85d8877aa49a722e1f',1,'tinyredis::RedisClient']]],

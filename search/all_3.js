@@ -17,6 +17,6 @@ var searchData=
   ['directory_14',['directory',['../classtinyredis_1_1RedisFileStorage.html#a3c3bcb9598cc6aa3c3f6e3c66ee54fd2',1,'tinyredis::RedisFileStorage']]],
   ['discard_15',['discard',['../classtinyredis_1_1RedisTransaction.html#a0f0c5420d2f41cf5c24409f1f5ba6996',1,'tinyredis::RedisTransaction']]],
   ['disconnect_16',['disconnect',['../classtinyredis_1_1RedisClient.html#ae588fba29304135dcad254e6b82419d8',1,'tinyredis::RedisClient::disconnect()'],['../classtinyredis_1_1RedisServer.html#a43c7a9b6908f78d031912ace0c060772',1,'tinyredis::RedisServer::disconnect()']]],
-  ['documentation_17',['Documentation',['../index.html#autotoc_md2',1,'']]],
+  ['documentation_17',['Documentation',['../index.html#autotoc_md1',1,'']]],
   ['doloop_18',['doloop',['../classtinyredis_1_1RedisTopic.html#ae528399f71042508bbe6dd6830f5c2ec',1,'tinyredis::RedisTopic::doLoop()'],['../classtinyredis_1_1RedisClient.html#a8f75c38eb15865a16983f9c815e54d79',1,'tinyredis::RedisClient::doLoop()'],['../classtinyredis_1_1RedisDatabase.html#a05fc37287119b9ea2378e1da0e03c0a2',1,'tinyredis::RedisDatabase::doLoop()'],['../classtinyredis_1_1RedisServer.html#a773d494ac1dc154746a8bba6da80d57b',1,'tinyredis::RedisServer::doLoop()']]]
 ];

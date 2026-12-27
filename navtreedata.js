@@ -25,10 +25,9 @@
 var NAVTREE =
 [
   [ "TinyREDIS", "index.html", [
-    [ "STL Inspired Collection Classes", "index.html#autotoc_md1", null ],
-    [ "Documentation", "index.html#autotoc_md2", null ],
-    [ "Installation", "index.html#autotoc_md3", null ],
-    [ "License", "index.html#autotoc_md4", null ],
+    [ "Documentation", "index.html#autotoc_md1", null ],
+    [ "Installation", "index.html#autotoc_md2", null ],
+    [ "License", "index.html#autotoc_md3", null ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
       [ "Namespace Members", "namespacemembers.html", [
@@ -81,8 +80,8 @@ var NAVTREEINDEX =
 "classtinyredis_1_1RedisValue.html#a7c7447a034b978157a1a3dd2545bb66b",
 "classtinyredis_1_1RedisZSetCommands.html#a3e4901cf358a34732ad9e6cb15a4de15",
 "classtinyredis_1_1RespRequestParser.html#ae763e8dd3b9c455493bf4f987d2ae17da902b0d55fddef6f8d651fe1035b7d4bd",
-"redis_2RedisServer_8h_source.html",
-"structtinyredis_1_1StoredKey.html"
+"structtinyredis_1_1RedisAllocator.html",
+"structtinyredis_1_1StoredKey.html#a19bde90e6eca873697f38e09fcffeceb"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
