@@ -1,0 +1,18 @@
+# Class documentation: run doxygen in this directory
+PROJECT_NAME           = "TinyREDIS"
+PROJECT_NUMBER         = "0.1.0"
+PROJECT_BRIEF          = "Redis Server and Client for Arduino"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = src README.md docs/server.md docs/client.md docs/storage.md docs/commands.md docs/configuration.md docs/desktop.md
+FILE_PATTERNS          = *.h *.md
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE = README.md
+JAVADOC_AUTOBRIEF      = YES
+BUILTIN_STL_SUPPORT    = YES
+EXTRACT_ALL            = YES
+INLINE_INHERITED_MEMB  = YES
+SOURCE_BROWSER         = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+WARN_IF_UNDOCUMENTED   = NO

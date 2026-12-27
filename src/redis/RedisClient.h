@@ -1,0 +1,431 @@
+#pragma once
+#include <functional>
+
+#include "RedisReply.h"
+#include "RespWriter.h"
+
+namespace tinyredis {
+
+/// Argument of a command: refers to a text or contains a converted number
+class RedisArg {
+ public:
+  RedisArg(const char* text) : ptr(text), len(strlen(text)) {}
+  RedisArg(const String& text) : ptr(text.c_str()), len(text.length()) {}
+  RedisArg(const std::string& text) : ptr(text.data()), len(text.size()) {}
+  /// Binary data
+  RedisArg(const uint8_t* data, size_t size) : ptr((const char*)data), len(size) {}
+  RedisArg(int v) { setInt(v); }
+  RedisArg(long v) { setInt(v); }
+  RedisArg(long long v) { setInt(v); }
+  RedisArg(unsigned v) { setInt(v); }
+  RedisArg(unsigned long v) { setInt((int64_t)v); }
+  RedisArg(unsigned long long v) { setInt((int64_t)v); }
+  RedisArg(float v) { len = RedisUtil::formatFloat(v, number); }
+  RedisArg(double v) { len = RedisUtil::formatDouble(v, number); }
+
+  const char* data() const { return ptr == nullptr ? number : ptr; }
+  size_t size() const { return len; }
+
+ protected:
+  const char* ptr = nullptr;
+  size_t len = 0;
+  char number[RedisUtil::kNumberSize];
+
+  void setInt(int64_t v) { len = RedisUtil::formatInt(v, number); }
+};
+
+/**
+ * @brief Client for any Redis server. The network is defined by the Client
+ * object that you pass in the constructor: e.g. a WiFiClient, WiFiClientSecure,
+ * EthernetClient or RedisLocalConnection.
+ *
+ * The connection is automatically opened again when it was lost. Commands are
+ * never repeated: if the connection breaks while a command is executed, you get
+ * an error.
+ */
+class RedisClient {
+ public:
+  /// Channel and message
+  using MessageCallback =
+      std::function<void(const std::string& channel, const std::string& msg)>;
+
+  explicit RedisClient(Client& client) : client(client), writer(client) {}
+  RedisClient(const RedisClient&) = delete;
+  RedisClient& operator=(const RedisClient&) = delete;
+
+  /// Defines the login information: call it before begin()
+  void setPassword(const char* pwd, const char* userName = "") {
+    password = pwd;
+    user = userName;
+  }
+
+  /// Defines how long we wait for a reply
+  void setTimeout(uint32_t ms) { timeout = ms; }
+
+  /// Connects to the server
+  bool begin(const char* hostName, uint16_t portNo = REDIS_PORT) {
+    host = hostName;
+    port = portNo;
+    return connect();
+  }
+
+  bool begin(IPAddress address, uint16_t portNo = REDIS_PORT) {
+    host.clear();
+    ip = address;
+    port = portNo;
+    return connect();
+  }
+
+  /// Closes the connection
+  void end() {
+    disconnect();
+    port = 0;
+  }
+
+  bool connected() { return isOpen && client.connected(); }
+
+  /// Message of the last error
+  const char* lastError() const { return errorText.c_str(); }
+
+  /// Executes any command and provides the reply: e.g. command("SET", "a", 1)
+  template <typename... Args>
+  RedisReply command(const Args&... args) {
+    const RedisArg list[] = {RedisArg(args)...};
+    return commandArgs(list, sizeof...(Args));
+  }
+
+  /// Executes any command where the arguments are determined at runtime
+  RedisReply commandArgs(const RedisArg* args, size_t count) {
+    if (pending > 0) return failure("ERR there are open replies: call receive()");
+    if (!sendArgs(args, count)) return RedisReply(RedisReply::Type::Error, errorText);
+    return receive();
+  }
+
+  /// Pipelining: sends a command w/o waiting for the reply. You must call
+  /// receive() for each command
+  template <typename... Args>
+  bool send(const Args&... args) {
+    const RedisArg list[] = {RedisArg(args)...};
+    return sendArgs(list, sizeof...(Args));
+  }
+
+  /// Pipelining: provides the reply of the next command
+  RedisReply receive() {
+    if (pending == 0) return failure("ERR there is no open reply");
+    RedisReply result;
+    do {
+      flushOutput();
+      budget = REDIS_MAX_REPLY;
+      if (!isOpen || !read(result, 0)) {
+        return RedisReply(RedisReply::Type::Error, errorText);
+      }
+    } while (isMessage(result));  // e.g. a message instead of a confirmation
+    pending--;
+    if (result.isError()) errorText = result.str();
+    return result;
+  }
+
+  // ------------------------------------------------- Connection, Server
+  bool ping() { return isStatus(command("PING"), "PONG"); }
+  RedisReply info(const char* section = "default") { return command("INFO", section); }
+  RedisReply dbSize() { return command("DBSIZE"); }
+  bool flushDb() { return isOk(command("FLUSHDB")); }
+
+  // --------------------------------------------------------------- Keys
+  RedisReply del(const RedisArg& key) { return command("DEL", key); }
+  bool exists(const RedisArg& key) { return command("EXISTS", key).toInt() > 0; }
+  bool expire(const RedisArg& key, uint32_t seconds) { return command("EXPIRE", key, seconds).toInt() > 0; }
+  bool persist(const RedisArg& key) { return command("PERSIST", key).toInt() > 0; }
+  /// Remaining time in seconds: -1 = does not expire, -2 = no such key
+  RedisReply ttl(const RedisArg& key) { return command("TTL", key); }
+  RedisReply type(const RedisArg& key) { return command("TYPE", key); }
+  RedisReply keys(const RedisArg& pattern) { return command("KEYS", pattern); }
+
+  // ------------------------------------------------------------ Strings
+  bool set(const RedisArg& key, const RedisArg& value) { return isOk(command("SET", key, value)); }
+  /// Sets a value which expires
+  bool set(const RedisArg& key, const RedisArg& value, uint32_t seconds) { return isOk(command("SET", key, value, "EX", seconds)); }
+  RedisReply get(const RedisArg& key) { return command("GET", key); }
+  RedisReply append(const RedisArg& key, const RedisArg& value) { return command("APPEND", key, value); }
+  RedisReply incr(const RedisArg& key) { return command("INCR", key); }
+  RedisReply incrBy(const RedisArg& key, int64_t delta) { return command("INCRBY", key, (long long)delta); }
+  RedisReply decr(const RedisArg& key) { return command("DECR", key); }
+
+  // ------------------------------------------------------------- Hashes
+  RedisReply hset(const RedisArg& key, const RedisArg& field, const RedisArg& value) { return command("HSET", key, field, value); }
+  RedisReply hget(const RedisArg& key, const RedisArg& field) { return command("HGET", key, field); }
+  /// Provides an array of fields and values: field1, value1, field2, value2...
+  RedisReply hgetAll(const RedisArg& key) { return command("HGETALL", key); }
+  RedisReply hdel(const RedisArg& key, const RedisArg& field) { return command("HDEL", key, field); }
+  bool hexists(const RedisArg& key, const RedisArg& field) { return command("HEXISTS", key, field).toInt() > 0; }
+  RedisReply hlen(const RedisArg& key) { return command("HLEN", key); }
+  RedisReply hincrBy(const RedisArg& key, const RedisArg& field, int64_t delta) { return command("HINCRBY", key, field, (long long)delta); }
+
+  // -------------------------------------------------------------- Lists
+  RedisReply lpush(const RedisArg& key, const RedisArg& value) { return command("LPUSH", key, value); }
+  RedisReply rpush(const RedisArg& key, const RedisArg& value) { return command("RPUSH", key, value); }
+  RedisReply lpop(const RedisArg& key) { return command("LPOP", key); }
+  RedisReply rpop(const RedisArg& key) { return command("RPOP", key); }
+  RedisReply llen(const RedisArg& key) { return command("LLEN", key); }
+  RedisReply lrange(const RedisArg& key, long start, long stop) { return command("LRANGE", key, start, stop); }
+  bool ltrim(const RedisArg& key, long start, long stop) { return isOk(command("LTRIM", key, start, stop)); }
+
+  // --------------------------------------------------------------- Sets
+  RedisReply sadd(const RedisArg& key, const RedisArg& member) { return command("SADD", key, member); }
+  RedisReply srem(const RedisArg& key, const RedisArg& member) { return command("SREM", key, member); }
+  bool sismember(const RedisArg& key, const RedisArg& member) { return command("SISMEMBER", key, member).toInt() > 0; }
+  RedisReply smembers(const RedisArg& key) { return command("SMEMBERS", key); }
+  RedisReply scard(const RedisArg& key) { return command("SCARD", key); }
+
+  // -------------------------------------------------------- Sorted Sets
+  RedisReply zadd(const RedisArg& key, double score, const RedisArg& member) { return command("ZADD", key, score, member); }
+  RedisReply zrem(const RedisArg& key, const RedisArg& member) { return command("ZREM", key, member); }
+  RedisReply zscore(const RedisArg& key, const RedisArg& member) { return command("ZSCORE", key, member); }
+  RedisReply zcard(const RedisArg& key) { return command("ZCARD", key); }
+  RedisReply zrange(const RedisArg& key, long start, long stop) { return command("ZRANGE", key, start, stop); }
+
+  // ------------------------------------------------ Publish / Subscribe
+
+  /// Defines the function which is called for the received messages
+  void onMessage(MessageCallback cb) { callback = cb; }
+
+  /// Sends a message: the reply contains the number of receivers
+  RedisReply publish(const RedisArg& channel, const RedisArg& msg) { return command("PUBLISH", channel, msg); }
+
+  /// Subscribes to a channel. After this the connection can only be used to
+  /// receive messages until you have unsubscribed: use a separate RedisClient
+  /// for other commands. You need to subscribe again after a disconnect
+  bool subscribe(const RedisArg& channel) { return updateSubscription("SUBSCRIBE", channel); }
+  bool psubscribe(const RedisArg& pattern) { return updateSubscription("PSUBSCRIBE", pattern); }
+  bool unsubscribe(const RedisArg& channel) { return updateSubscription("UNSUBSCRIBE", channel); }
+  bool punsubscribe(const RedisArg& pattern) { return updateSubscription("PUNSUBSCRIBE", pattern); }
+
+  /// Number of active subscriptions
+  int subscriptions() const { return subscriptionCount; }
+
+  /// Processes the received messages: call it repeatedly in your loop() if you
+  /// have subscribed to a channel.
+  /// @return false if there is no connection
+  bool doLoop() {
+    if (!isOpen) return false;
+    while (subscriptionCount > 0 && pending == 0 && isDataAvailable()) {
+      RedisReply reply;
+      budget = REDIS_MAX_REPLY;
+      if (!read(reply, 0)) return false;
+      isMessage(reply);
+    }
+    if (inputPos == inputLen && !client.connected()) {
+      fail("ERR connection closed");
+      return false;
+    }
+    return true;
+  }
+
+ protected:
+  Client& client;
+  RespWriter writer;
+  std::string host, user, password, errorText;
+  IPAddress ip;
+  uint16_t port = 0;
+  uint32_t timeout = REDIS_TIMEOUT;
+  bool isOpen = false;
+  size_t pending = 0;  // number of commands w/o reply
+  bool isFlushed = true;
+  int subscriptionCount = 0;
+  MessageCallback callback;
+  size_t budget = 0;  // max number of bytes for the current reply
+  uint8_t input[REDIS_IO_BUFFER];
+  size_t inputPos = 0;
+  size_t inputLen = 0;
+
+  static bool isStatus(const RedisReply& reply, const char* text) {
+    return reply.type() == RedisReply::Type::Status && reply.str() == text;
+  }
+  static bool isOk(const RedisReply& reply) { return isStatus(reply, "OK"); }
+
+  RedisReply failure(const char* text) {
+    errorText = text;
+    return RedisReply(RedisReply::Type::Error, errorText);
+  }
+
+  /// We don't know the state of the connection any more, so we close it
+  bool fail(const char* text) {
+    disconnect();
+    errorText = text;
+    return false;
+  }
+
+  void disconnect() {
+    if (isOpen) client.stop();
+    isOpen = false;
+    pending = 0;
+    subscriptionCount = 0;
+    inputPos = inputLen = 0;
+    isFlushed = true;
+    writer.reset();
+  }
+
+  bool connect() {
+    disconnect();
+    int rc = host.empty() ? client.connect(ip, port)
+                          : client.connect(host.c_str(), port);
+    // some implementations return negative values for errors
+    if (rc <= 0) return fail("ERR could not connect");
+    isOpen = true;
+#if REDIS_DESKTOP
+    // the emulator waits for data in available() and read()
+    client.setTimeout(0);
+#endif
+    if (password.empty()) return true;
+    RedisReply reply = user.empty() ? command("AUTH", password)
+                                    : command("AUTH", user, password);
+    if (isOk(reply)) return true;
+    std::string error = reply.str();
+    return fail(error.c_str());
+  }
+
+  bool sendArgs(const RedisArg* args, size_t count) {
+    if (port == 0) return fail("ERR not connected: call begin()");
+    if (!isOpen || (pending == 0 && !client.connected())) {
+      // the replies of the prior commands of the pipeline are lost
+      if (pending > 0) return fail("ERR connection closed");
+      if (!connect()) return false;
+    }
+    writer.array(count);
+    for (size_t j = 0; j < count; j++) {
+      writer.bulk(args[j].data(), args[j].size());
+    }
+    if (writer.hasFailed()) return fail("ERR write failed");
+    isFlushed = false;
+    pending++;
+    return true;
+  }
+
+  bool flushOutput() {
+    if (isFlushed) return true;
+    isFlushed = true;
+    if (writer.flush()) return true;
+    return fail("ERR write failed");
+  }
+
+  bool isDataAvailable() {
+    return inputPos < inputLen || client.available() > 0;
+  }
+
+  /// Provides the next character or -1 if the connection was closed because of
+  /// an error
+  int readChar() {
+    if (inputPos < inputLen) return input[inputPos++];
+    uint32_t start = millis();
+    while (true) {
+      if (client.available() > 0) {
+        int n = client.read(input, sizeof(input));
+        if (n > 0) {
+          inputLen = (size_t)n;
+          inputPos = 1;
+          return input[0];
+        }
+      } else if (!client.connected()) {
+        fail("ERR connection closed");
+        return -1;
+      }
+      if ((uint32_t)millis() - start >= timeout) {
+        fail("ERR timeout");
+        return -1;
+      }
+      delay(1);
+    }
+  }
+
+  bool useBudget(size_t len) {
+    if (len > budget) return fail("ERR reply is too big");
+    budget -= len;
+    return true;
+  }
+
+  bool readLine(std::string& line) {
+    line.clear();
+    while (true) {
+      int c = readChar();
+      if (c < 0) return false;
+      if (c == '\n') break;
+      if (!useBudget(1)) return false;
+      line.push_back((char)c);
+    }
+    if (!line.empty() && line.back() == '\r') line.pop_back();
+    return true;
+  }
+
+  bool read(RedisReply& reply, int depth) {
+    reply = RedisReply();
+    std::string line;
+    if (!readLine(line)) return false;
+    char kind = line.empty() ? 0 : line[0];
+    if (!line.empty()) line.erase(0, 1);
+    if (kind == '+' || kind == '-' || kind == ':') {
+      reply.type_ = kind == '+'   ? RedisReply::Type::Status
+                    : kind == '-' ? RedisReply::Type::Error
+                                  : RedisReply::Type::Integer;
+      reply.text.swap(line);
+      return true;
+    }
+    int64_t len;
+    if ((kind != '$' && kind != '*') || depth > 7 ||
+        !RedisUtil::parseInt(line.data(), line.size(), len) || len < -1) {
+      return fail("ERR invalid reply");
+    }
+    if (len == -1) return true;  // nil
+    if (kind == '$') {
+      if (len > (int64_t)budget) return fail("ERR reply is too big");
+      budget -= (size_t)len;
+      reply.type_ = RedisReply::Type::Bulk;
+      return readBulk(reply.text, (size_t)len);
+    }
+    reply.type_ = RedisReply::Type::Array;
+    if (len > (int64_t)(budget / sizeof(RedisReply))) {
+      return fail("ERR reply is too big");
+    }
+    budget -= (size_t)len * sizeof(RedisReply);
+    reply.elements.resize((size_t)len);
+    for (auto& element : reply.elements) {
+      if (!read(element, depth + 1)) return false;
+    }
+    return true;
+  }
+
+  bool readBulk(std::string& text, size_t len) {
+    text.reserve(len);
+    while (text.size() < len) {
+      int c = readChar();
+      if (c < 0) return false;
+      text.push_back((char)c);
+      size_t n = inputLen - inputPos;
+      if (n > len - text.size()) n = len - text.size();
+      text.append((const char*)input + inputPos, n);
+      inputPos += n;
+    }
+    if (readChar() != '\r' || readChar() != '\n') {
+      return isOpen ? fail("ERR invalid reply") : false;
+    }
+    return true;
+  }
+
+  /// Forwards published messages to the callback
+  bool isMessage(const RedisReply& reply) {
+    if (subscriptionCount == 0 || !reply.isArray()) return false;
+    size_t size = reply.size();
+    bool isPattern = size == 4 && reply[0].str() == "pmessage";
+    if (!isPattern && !(size == 3 && reply[0].str() == "message")) return false;
+    if (callback) callback(reply[size - 2].str(), reply[size - 1].str());
+    return true;
+  }
+
+  bool updateSubscription(const char* cmd, const RedisArg& name) {
+    RedisReply reply = command(cmd, name);
+    if (!reply.isArray()) return false;
+    subscriptionCount = (int)reply[2].toInt();
+    return true;
+  }
+};
+
+}  // namespace tinyredis
