@@ -8,7 +8,7 @@
 #include <SD.h>
 #include <SPI.h>
 
-#include "RedisServer.h"
+#include "TinyREDIS.h"
 
 // SD pins of the AI Thinker AudioKit
 const int sdClk = 14, sdMiso = 2, sdMosi = 15, sdCs = 13;
