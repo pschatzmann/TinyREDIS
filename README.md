@@ -26,35 +26,6 @@ The network is defined by the Arduino objects that you pass to the constructor (
 `WiFiClient` or `WiFiClientSecure`), so the library is not limited to a specific platform. The data is kept in memory (on
 the ESP32 and RP2350 in the PSRAM, if available) and can optionally be stored in files, e.g. on an SD card.
 
-## STL Inspired Collection Classes
-
-You do not need to know any Redis commands: with `RedisCollections.h` you can use the data on the server like the
-containers of the C++ standard library (STL). The classes have the same method names and support range based for loops.
-Several devices can share a collection by using the same name, and the data is still available after a restart of your
-device.
-
-| Class | Inspired by | Use |
-|---|---|---|
-| [RedisValue](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisValue.html) | `std::atomic` | single value or counter |
-| [RedisString](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisString.html) | `std::string` | long or growing text |
-| [RedisBitset](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisBitset.html) | `std::bitset` | many flags |
-| [RedisVector](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisVector.html) | `std::vector` | list with access by index |
-| [RedisDeque](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisDeque.html) | `std::deque` | list which can be changed at both ends |
-| [RedisMap](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisMap.html) | `std::unordered_map` | named values |
-| [RedisSet](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisSet.html) | `std::unordered_set` | unique values |
-| [RedisSortedSet](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisSortedSet.html) | `std::multimap` | values which are sorted by a number or time |
-| [RedisQueue](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisQueue.html) | `std::queue` | passes entries to other devices |
-| [RedisPriorityQueue](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisPriorityQueue.html) | `std::priority_queue` | provides the most important entry first |
-
-There are some additional classes which have no counterpart in the STL:
-
-- [RedisRingBuffer](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisRingBuffer.html): limited number of entries, which rejects new entries or replaces the oldest ones if it is full
-- [RedisKeys](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisKeys.html): loops over the names of the stored keys
-- [RedisTopic](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisTopic.html): sends values to all listening devices
-- [RedisTransaction](https://pschatzmann.github.io/TinyREDIS/classtinyredis_1_1RedisTransaction.html): executes multiple changes in a single step
-
-Further details and samples can be found in the [Wiki](https://github.com/pschatzmann/TinyREDIS/wiki/Collections).
-
 ## Documentation
 
 The documentation is in the [Wiki](https://github.com/pschatzmann/TinyREDIS/wiki):
@@ -62,7 +33,7 @@ The documentation is in the [Wiki](https://github.com/pschatzmann/TinyREDIS/wiki
 - [Tutorial](https://github.com/pschatzmann/TinyREDIS/wiki/Tutorial): introduction to Redis for Arduino users
 - [Server](https://github.com/pschatzmann/TinyREDIS/wiki/Server): setup and access to the data from your own sketch
 - [Client](https://github.com/pschatzmann/TinyREDIS/wiki/Client): commands, publish / subscribe and pipelining
-- [Collections](https://github.com/pschatzmann/TinyREDIS/wiki/Collections): use the data like the containers of the STL
+- [STL Inspired Collection Classes](https://github.com/pschatzmann/TinyREDIS/wiki/STL-Inspired-Collection-Classes): use the data like the containers of the C++ standard library
 - [Storage](https://github.com/pschatzmann/TinyREDIS/wiki/Storage): storing the data on an SD card
 - [Supported Commands](https://github.com/pschatzmann/TinyREDIS/wiki/Supported-Commands)
 - [Configuration](https://github.com/pschatzmann/TinyREDIS/wiki/Configuration): memory limits and other settings
