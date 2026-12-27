@@ -101,11 +101,8 @@
 #endif
 #endif
 
-/// Memory allocation of the database: e.g. define REDIS_MALLOC as ps_malloc to
-/// store the data in the PSRAM of an ESP32
-#ifndef REDIS_MALLOC
-#define REDIS_MALLOC malloc
-#endif
-#ifndef REDIS_FREE
-#define REDIS_FREE free
+/// C++ allocator (without any state) which is used to store the data: the
+/// default uses the PSRAM first, if available. See RedisAllocator.h
+#ifndef REDIS_ALLOCATOR
+#define REDIS_ALLOCATOR RedisPSRAMAllocator
 #endif

@@ -8,53 +8,11 @@
 #include <utility>
 #include <vector>
 
+#include "RedisAllocator.h"
 #include "RedisConfig.h"
 
 /// All classes of the TinyREDIS library
 namespace tinyredis {
-
-/// Number of bytes which are allocated by the databases (all instances)
-inline size_t& redisUsedMemory() {
-  static size_t used = 0;
-  return used;
-}
-
-/**
- * @brief STL allocator which keeps track of the used memory: this gives us the
- * used_memory of INFO and allows to enforce maxmemory.
- */
-template <typename T>
-struct RedisAllocator {
-  using value_type = T;
-  /// estimated heap management overhead per allocation
-  static constexpr size_t kOverhead = 8;
-
-  RedisAllocator() = default;
-  template <typename U>
-  RedisAllocator(const RedisAllocator<U>&) {}
-
-  T* allocate(size_t n) {
-    void* result = REDIS_MALLOC(n * sizeof(T));
-    // we can't throw: exceptions are usually disabled on microcontrollers
-    if (result == nullptr) abort();
-    redisUsedMemory() += n * sizeof(T) + kOverhead;
-    return static_cast<T*>(result);
-  }
-
-  void deallocate(T* ptr, size_t n) {
-    redisUsedMemory() -= n * sizeof(T) + kOverhead;
-    REDIS_FREE(ptr);
-  }
-};
-
-template <typename T, typename U>
-bool operator==(const RedisAllocator<T>&, const RedisAllocator<U>&) {
-  return true;
-}
-template <typename T, typename U>
-bool operator!=(const RedisAllocator<T>&, const RedisAllocator<U>&) {
-  return false;
-}
 
 /// Binary save string
 using RedisString =
