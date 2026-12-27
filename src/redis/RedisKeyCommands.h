@@ -10,11 +10,11 @@ class RedisKeyCommands : public RedisStore {
   struct ScanOptions {
     int64_t cursor = 0;
     int64_t count = 10;
-    const RedisString* match = nullptr;
-    const RedisString* type = nullptr;
+    const StoredString* match = nullptr;
+    const StoredString* type = nullptr;
     bool noValues = false;
 
-    bool isMatch(const RedisString& text) const {
+    bool isMatch(const StoredString& text) const {
       return match == nullptr || RedisUtil::match(*match, text);
     }
   };
@@ -74,7 +74,7 @@ class RedisKeyCommands : public RedisStore {
   }
 
   void cmdType(Context& c) {
-    RedisValue* v = find(c.a[1]);
+    StoredValue* v = find(c.a[1]);
     c.out.status(typeName(v == nullptr ? RedisType::None : v->type()));
   }
 
@@ -100,7 +100,7 @@ class RedisKeyCommands : public RedisStore {
     };
     auto begin = opt.cursor > (int64_t)UINT32_MAX
                      ? keys.end()
-                     : keys.lower_bound(RedisKey((uint32_t)opt.cursor));
+                     : keys.lower_bound(StoredKey((uint32_t)opt.cursor));
     auto end = begin;
     size_t found = 0;
     uint32_t lastHash = 0;
@@ -134,16 +134,16 @@ class RedisKeyCommands : public RedisStore {
   /// RENAME, RENAMENX
   void cmdRename(Context& c) {
     bool nx = is(c.a[0], "renamenx");
-    RedisValue* source = find(c.a[1]);
+    StoredValue* source = find(c.a[1]);
     if (source == nullptr) return c.out.error(errors::kNoKey);
     if (nx && find(c.a[2]) != nullptr) return c.out.integer(0);
     if (c.a[1] != c.a[2]) {
-      RedisValue value(std::move(*source));
+      StoredValue value(std::move(*source));
       remove(c.a[2]);
       keyChanged(c.a[1]);
       keyChanged(c.a[2]);
-      keys.erase(RedisKey(c.a[1]));
-      keys[RedisKey(c.a[2])] = std::move(value);
+      keys.erase(StoredKey(c.a[1]));
+      keys[StoredKey(c.a[2])] = std::move(value);
     }
     if (nx) {
       c.out.integer(1);
@@ -168,12 +168,12 @@ class RedisKeyCommands : public RedisStore {
     if (c.a[1] == c.a[2]) {
       return c.out.error("ERR source and destination objects are the same");
     }
-    RedisValue* source = find(c.a[1]);
+    StoredValue* source = find(c.a[1]);
     if (source == nullptr || (!replace && find(c.a[2]) != nullptr)) {
       return c.out.integer(0);
     }
-    RedisValue copy = source->clone();
-    keys[RedisKey(c.a[2])] = std::move(copy);
+    StoredValue copy = source->clone();
+    keys[StoredKey(c.a[2])] = std::move(copy);
     keyChanged(c.a[2]);
     c.out.integer(1);
   }
@@ -214,7 +214,7 @@ class RedisKeyCommands : public RedisStore {
   }
 
   void invalidExpire(Context& c) {
-    RedisString error("ERR invalid expire time in '");
+    StoredString error("ERR invalid expire time in '");
     error += lower(c.a[0].c_str());
     error += "' command";
     c.out.error(error);
@@ -236,7 +236,7 @@ class RedisKeyCommands : public RedisStore {
       } else if (is(c.a[j], "lt")) {
         lt = true;
       } else {
-        RedisString error("ERR Unsupported option ");
+        StoredString error("ERR Unsupported option ");
         error += c.a[j];
         return c.out.error(error);
       }
@@ -252,7 +252,7 @@ class RedisKeyCommands : public RedisStore {
     }
     if (!argInt(c, c.a[2], value)) return;
     if (!toExpires(c, value, isMs ? 1 : 1000, absolute, expires)) return;
-    RedisValue* v = find(c.a[1]);
+    StoredValue* v = find(c.a[1]);
     if (v == nullptr) return c.out.integer(0);
     int64_t current = (int64_t)v->expires;  // 0 = never
     if ((nx && current != 0) || (xx && current == 0) ||
@@ -273,7 +273,7 @@ class RedisKeyCommands : public RedisStore {
   void cmdTtl(Context& c) {
     bool isMs = c.a[0][0] == 'p' || c.a[0][0] == 'P';
     bool absolute = c.a[0].size() > 4;
-    RedisValue* v = find(c.a[1]);
+    StoredValue* v = find(c.a[1]);
     if (v == nullptr) return c.out.integer(-2);
     if (v->expires == 0) return c.out.integer(-1);
     uint64_t result = v->expires - now;
@@ -282,7 +282,7 @@ class RedisKeyCommands : public RedisStore {
   }
 
   void cmdPersist(Context& c) {
-    RedisValue* v = find(c.a[1]);
+    StoredValue* v = find(c.a[1]);
     if (v == nullptr || v->expires == 0) return c.out.integer(0);
     v->expires = 0;
     keyChanged(c.a[1]);

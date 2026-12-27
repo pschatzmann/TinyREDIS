@@ -51,7 +51,7 @@ class RedisStore {
 
   RedisKeyspace keys;
   RedisSession* sessions = nullptr;
-  RedisString password;
+  StoredString password;
   size_t maxMemory = REDIS_MAX_MEMORY;
   uint64_t now = 1;  // time in ms when the command was started
   uint32_t lastMillis = 0;
@@ -71,8 +71,8 @@ class RedisStore {
   uint32_t writeDelay = 0;
   uint32_t useCounter = 0;
   /// changed or deleted keys which must be saved, with their storageId
-  std::map<RedisString, uint16_t, std::less<RedisString>,
-           RedisAllocator<std::pair<const RedisString, uint16_t>>>
+  std::map<StoredString, uint16_t, std::less<StoredString>,
+           RedisAllocator<std::pair<const StoredString, uint16_t>>>
       unsaved;
   uint64_t unsavedSince = 0;
   uint64_t lastSaveAttempt = 0;
@@ -106,7 +106,7 @@ class RedisStore {
 
   // ---------------------------------------------------------------- Keys
 
-  bool isExpired(const RedisValue& v) const {
+  bool isExpired(const StoredValue& v) const {
     return v.expires != 0 && v.expires <= now;
   }
 
@@ -116,11 +116,11 @@ class RedisStore {
 
   /// Must be called for all changes, so that WATCH and the storage are working.
   /// If a key is deleted it must be called before.
-  void keyChanged(const RedisString& key) {
+  void keyChanged(const StoredString& key) {
     if (storage != nullptr) {
       if (unsaved.empty()) unsavedSince = now;
       uint16_t& id = unsaved[key];
-      auto it = keys.find(RedisKey(key));
+      auto it = keys.find(StoredKey(key));
       if (it != keys.end() && it->second.storageId != 0) {
         id = it->second.storageId;
       }
@@ -133,8 +133,8 @@ class RedisStore {
   }
 
   /// Provides the value or nullptr
-  RedisValue* find(const RedisString& key) {
-    auto it = keys.find(RedisKey(key));
+  StoredValue* find(const StoredString& key) {
+    auto it = keys.find(StoredKey(key));
     if (it == keys.end()) return nullptr;
     if (isExpired(it->second)) {
       keyChanged(key);
@@ -147,8 +147,8 @@ class RedisStore {
 
   /// Provides the value (or nullptr) if it has the correct type: otherwise we
   /// report an error and return false
-  bool find(Context& c, const RedisString& key, RedisType type,
-            RedisValue*& value) {
+  bool find(Context& c, const StoredString& key, RedisType type,
+            StoredValue*& value) {
     value = find(key);
     if (value != nullptr && value->type() != type) {
       c.out.error(errors::kWrongType);
@@ -158,30 +158,30 @@ class RedisStore {
   }
 
   /// Creates or replaces the value
-  RedisValue& create(const RedisString& key, RedisType type) {
-    RedisValue& result = keys[RedisKey(key)];
-    result = RedisValue(type);
+  StoredValue& create(const StoredString& key, RedisType type) {
+    StoredValue& result = keys[StoredKey(key)];
+    result = StoredValue(type);
     return result;
   }
 
-  bool remove(const RedisString& key) {
+  bool remove(const StoredString& key) {
     if (find(key) == nullptr) return false;
     // key might be a reference to the name of the entry
     keyChanged(key);
-    keys.erase(RedisKey(key));
+    keys.erase(StoredKey(key));
     return true;
   }
 
   /// Must be called after a value has been updated
-  void updated(const RedisString& key, RedisValue& value) {
+  void updated(const StoredString& key, StoredValue& value) {
     keyChanged(key);
-    if (value.isEmptyCollection()) keys.erase(RedisKey(key));
+    if (value.isEmptyCollection()) keys.erase(StoredKey(key));
   }
 
   // ------------------------------------------------------------- Storage
 
   /// Makes sure that the value is in RAM
-  bool load(const RedisKey& key, RedisValue& value) {
+  bool load(const StoredKey& key, StoredValue& value) {
     return value.isLoaded() || storage->load(key, value);
   }
 
@@ -201,12 +201,12 @@ class RedisStore {
     return !saveFailed;
   }
 
-  bool saveChange(const RedisString& name, uint16_t id) {
-    auto it = keys.find(RedisKey(name));
+  bool saveChange(const StoredString& name, uint16_t id) {
+    auto it = keys.find(StoredKey(name));
     if (it == keys.end()) {
-      return id == 0 || storage->remove(RedisKey(name), id);
+      return id == 0 || storage->remove(StoredKey(name), id);
     }
-    RedisValue& value = it->second;
+    StoredValue& value = it->second;
     // the key was deleted and created again
     if (value.storageId == 0) value.storageId = id;
     // e.g. only the expiration has been changed
@@ -224,8 +224,8 @@ class RedisStore {
 
   /// Adds a key which was found in the storage
   void addStored(const RedisRecord& record) {
-    RedisValue& value = keys[RedisKey(record.key)];
-    value = RedisValue::unloaded(record.type);
+    StoredValue& value = keys[StoredKey(record.key)];
+    value = StoredValue::unloaded(record.type);
     value.storageId = record.id;
     if (record.remaining == 0) return;
     value.expires = now + record.remaining;
@@ -269,26 +269,26 @@ class RedisStore {
 
   // ----------------------------------------------------------- Arguments
 
-  static bool is(const RedisString& a, const char* text) {
+  static bool is(const StoredString& a, const char* text) {
     return RedisUtil::equals(a, text);
   }
 
-  static bool toInt(const RedisString& a, int64_t& value) {
+  static bool toInt(const StoredString& a, int64_t& value) {
     return RedisUtil::parseInt(a.data(), a.size(), value);
   }
 
-  static bool toDouble(const RedisString& a, double& value) {
+  static bool toDouble(const StoredString& a, double& value) {
     return RedisUtil::parseDouble(a.c_str(), a.size(), value);
   }
 
-  bool argInt(Context& c, const RedisString& a, int64_t& value,
+  bool argInt(Context& c, const StoredString& a, int64_t& value,
               const char* error = errors::kNotInt) {
     if (toInt(a, value)) return true;
     c.out.error(error);
     return false;
   }
 
-  bool argDouble(Context& c, const RedisString& a, double& value,
+  bool argDouble(Context& c, const StoredString& a, double& value,
                  const char* error = errors::kNotFloat) {
     if (toDouble(a, value)) return true;
     c.out.error(error);
@@ -296,37 +296,37 @@ class RedisStore {
   }
 
   /// Positive count
-  bool argCount(Context& c, const RedisString& a, int64_t& value) {
+  bool argCount(Context& c, const StoredString& a, int64_t& value) {
     if (toInt(a, value) && value >= 0) return true;
     c.out.error(errors::kNotPositive);
     return false;
   }
 
-  static RedisString fromInt(int64_t value) {
+  static StoredString fromInt(int64_t value) {
     char tmp[RedisUtil::kNumberSize];
     size_t len = RedisUtil::formatInt(value, tmp);
-    return RedisString(tmp, len);
+    return StoredString(tmp, len);
   }
 
   static bool addOverflows(int64_t a, int64_t b) {
     return (b > 0 && a > INT64_MAX - b) || (b < 0 && a < INT64_MIN - b);
   }
 
-  static RedisString lower(const char* text) {
-    RedisString result(text);
+  static StoredString lower(const char* text) {
+    StoredString result(text);
     for (char& ch : result) ch = (char)tolower((unsigned char)ch);
     return result;
   }
 
-  static RedisString wrongArgs(const char* name) {
-    RedisString error("ERR wrong number of arguments for '");
+  static StoredString wrongArgs(const char* name) {
+    StoredString error("ERR wrong number of arguments for '");
     error += name;
     error += "' command";
     return error;
   }
 
-  static RedisString unknownCommand(const RedisArgs& a) {
-    RedisString error("ERR unknown command '");
+  static StoredString unknownCommand(const RedisArgs& a) {
+    StoredString error("ERR unknown command '");
     error.append(a[0], 0, 128);
     error += "'";
     if (a.size() == 1) return error;
@@ -341,7 +341,7 @@ class RedisStore {
   }
 
   void unknownSubcommand(Context& c, const char* command) {
-    RedisString error("ERR unknown subcommand '");
+    StoredString error("ERR unknown subcommand '");
     error.append(c.a[1], 0, 128);
     error += "'. Try ";
     error += command;
@@ -356,7 +356,7 @@ class RedisStore {
   template <typename Collection>
   void writeAll(Context& c, const Collection& values) {
     c.out.array(values.size());
-    for (const RedisString& value : values) c.out.bulk(value);
+    for (const StoredString& value : values) c.out.bulk(value);
   }
 };
 

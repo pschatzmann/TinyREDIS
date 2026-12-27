@@ -55,7 +55,7 @@ class RedisLocalConnection : public Client {
  protected:
   /// Collects the replies
   struct Output : public Print {
-    RedisString data;
+    StoredString data;
     size_t pos = 0;
 
     size_t write(uint8_t c) override { return write(&c, 1); }
@@ -64,7 +64,7 @@ class RedisLocalConnection : public Client {
       return len;
     }
     void clear() {
-      RedisString().swap(data);
+      StoredString().swap(data);
       pos = 0;
     }
   };

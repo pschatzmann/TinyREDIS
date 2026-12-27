@@ -54,7 +54,7 @@ class RedisFileStorage : public RedisStorage {
       RedisRecord record;
       if (!file.isDirectory() && parseName(file.name(), entry)) {
         if (readHeader(file, record) &&
-            RedisKey::hashOf(record.key) == entry.hash) {
+            StoredKey::hashOf(record.key) == entry.hash) {
           record.id = entry.id;
           entry.sequence = record.sequence;
           if (record.sequence > sequence) sequence = record.sequence;
@@ -72,9 +72,9 @@ class RedisFileStorage : public RedisStorage {
     return true;
   }
 
-  bool load(const RedisKey& key, RedisValue& value) override {
+  bool load(const StoredKey& key, StoredValue& value) override {
     RedisRecord record;
-    RedisValue result;
+    StoredValue result;
     if (!readFile(key.hash, value.storageId, record, result) ||
         record.key != key.name || record.type != value.type()) {
       return false;
@@ -83,7 +83,7 @@ class RedisFileStorage : public RedisStorage {
     return true;
   }
 
-  bool save(const RedisKey& key, RedisValue& value, uint64_t unixExpires,
+  bool save(const StoredKey& key, StoredValue& value, uint64_t unixExpires,
             uint64_t remaining) override {
     uint16_t oldId = value.storageId;
     uint16_t newId = oldId == 0 ? newRecord(key.hash) : otherId(oldId);
@@ -126,7 +126,7 @@ class RedisFileStorage : public RedisStorage {
     return true;
   }
 
-  bool remove(const RedisKey& key, uint16_t id) override {
+  bool remove(const StoredKey& key, uint16_t id) override {
     // an outdated version must be deleted first: otherwise it would be valid
     // again
     return removeFile(pathOf(key.hash, otherId(id))) &&
@@ -279,13 +279,13 @@ class RedisFileStorage : public RedisStorage {
   }
 
   bool readFile(uint32_t hash, uint16_t id, RedisRecord& record,
-                RedisValue& value) {
+                StoredValue& value) {
     FileType file = openFile(pathOf(hash, id).c_str(), false);
     if (!file) return false;
     bool ok = readHeader(file, record);
     if (ok) {
       record.id = id;
-      value = RedisValue(record.type);
+      value = StoredValue(record.type);
       FileSource source(file, record.size);
       ok = RedisSerializer::read(source, value) && source.crc == record.crc;
     }
@@ -301,7 +301,7 @@ class RedisFileStorage : public RedisStorage {
       Entry &older = entries[j - 1], &newer = entries[j];
       if (older.hash != newer.hash || older.slot() != newer.slot()) continue;
       RedisRecord record;
-      RedisValue value;
+      StoredValue value;
       if (readFile(newer.hash, newer.id, record, value)) {
         callback(record);
         fs.remove(pathOf(older.hash, older.id).c_str());

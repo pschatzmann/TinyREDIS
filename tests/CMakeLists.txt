@@ -4,7 +4,7 @@ find_package(Threads REQUIRED)
 
 option(TINYREDIS_SANITIZE "Run the tests with the address and undefined behavior sanitizer" ON)
 
-foreach(name util database storage server network)
+foreach(name util database storage server network collections)
   add_executable(redis-test-${name} test_${name}.cpp)
   target_link_libraries(redis-test-${name} PRIVATE arduino_emulator tinyredis Threads::Threads)
   target_compile_definitions(redis-test-${name} PRIVATE USE_FILESYSTEM)
@@ -24,6 +24,11 @@ target_link_libraries(redis-interop-server PRIVATE arduino_emulator tinyredis)
 target_compile_definitions(redis-interop-server PRIVATE USE_FILESYSTEM)
 add_executable(redis-interop-client interop/interop_client.cpp)
 target_link_libraries(redis-interop-client PRIVATE arduino_emulator tinyredis Threads::Threads)
+
+# the tests of the collections with a server in the network
+add_executable(redis-interop-collections test_collections.cpp)
+target_compile_definitions(redis-interop-collections PRIVATE REDIS_TEST_NETWORK)
+target_link_libraries(redis-interop-collections PRIVATE arduino_emulator tinyredis)
 
 option(TINYREDIS_INTEROP "Compare with the official Redis server (needs docker and python3)" OFF)
 if(TINYREDIS_INTEROP)

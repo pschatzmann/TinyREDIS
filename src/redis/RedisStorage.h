@@ -5,7 +5,7 @@ namespace tinyredis {
 
 /// Description of a stored value
 struct RedisRecord {
-  RedisString key;
+  StoredString key;
   RedisType type = RedisType::None;
   /// Identifies the stored value in the storage: 0 = not stored
   uint16_t id = 0;
@@ -32,12 +32,12 @@ class RedisStorage {
   /// one is valid
   virtual bool begin(Callback callback) = 0;
   /// Reads the value: value.storageId defines the record
-  virtual bool load(const RedisKey& key, RedisValue& value) = 0;
+  virtual bool load(const StoredKey& key, StoredValue& value) = 0;
   /// Writes the value and updates value.storageId
-  virtual bool save(const RedisKey& key, RedisValue& value,
+  virtual bool save(const StoredKey& key, StoredValue& value,
                     uint64_t unixExpires, uint64_t remaining) = 0;
   /// Deletes the value: it is no error if it does not exist
-  virtual bool remove(const RedisKey& key, uint16_t id) = 0;
+  virtual bool remove(const StoredKey& key, uint16_t id) = 0;
 };
 
 /// Converts values to a sequence of bytes and back
@@ -65,7 +65,7 @@ struct RedisSerializer {
 
   /// @tparam Sink provides write(const uint8_t*, size_t)
   template <typename Sink>
-  static void write(Sink& out, RedisValue& value) {
+  static void write(Sink& out, StoredValue& value) {
     switch (value.type()) {
       case RedisType::String:
         out.write((const uint8_t*)value.str().data(), value.str().size());
@@ -84,7 +84,7 @@ struct RedisSerializer {
         break;
       case RedisType::ZSet:
         for (size_t j = 0; j < value.zset().size(); j++) {
-          const RedisZSet::Item& item = value.zset()[j];
+          const StoredZSet::Item& item = value.zset()[j];
           uint64_t bits;
           static_assert(sizeof(bits) == sizeof(item.score), "64 bit double");
           memcpy(&bits, &item.score, sizeof(bits));
@@ -102,8 +102,8 @@ struct RedisSerializer {
   /// @tparam Source provides bool read(uint8_t*, size_t) and size_t open with
   /// the number of open bytes
   template <typename Source>
-  static bool read(Source& in, RedisValue& value) {
-    RedisString text, second;
+  static bool read(Source& in, StoredValue& value) {
+    StoredString text, second;
     if (value.type() == RedisType::String) {
       return readText(in, value.str(), in.open);
     }
@@ -132,7 +132,7 @@ struct RedisSerializer {
 
  protected:
   template <typename Sink>
-  static void writeText(Sink& out, const RedisString& text) {
+  static void writeText(Sink& out, const StoredString& text) {
     uint8_t tmp[4];
     put(tmp, text.size(), 4);
     out.write(tmp, 4);
@@ -140,13 +140,13 @@ struct RedisSerializer {
   }
 
   template <typename Source>
-  static bool readText(Source& in, RedisString& text) {
+  static bool readText(Source& in, StoredString& text) {
     uint8_t tmp[4];
     return in.read(tmp, 4) && readText(in, text, (size_t)get(tmp, 4));
   }
 
   template <typename Source>
-  static bool readText(Source& in, RedisString& text, size_t len) {
+  static bool readText(Source& in, StoredString& text, size_t len) {
     // protects us from allocating the size of damaged data
     if (len > in.open) return false;
     text.assign(len, 0);

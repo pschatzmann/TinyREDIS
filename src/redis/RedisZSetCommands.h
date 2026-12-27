@@ -15,8 +15,8 @@ class RedisZSetCommands : public RedisSetCommands {
   enum class ZAddResult { Skipped, Unchanged, Updated, Added, NotANumber };
 
   /// Adds or updates a member: the score is updated with the new score
-  static ZAddResult addMember(RedisZSet& zset, const ZAddOptions& opt,
-                              double& score, const RedisString& member) {
+  static ZAddResult addMember(StoredZSet& zset, const ZAddOptions& opt,
+                              double& score, const StoredString& member) {
     int pos = zset.find(member);
     if (pos < 0) {
       if (opt.xx) return ZAddResult::Skipped;
@@ -78,7 +78,7 @@ class RedisZSetCommands : public RedisSetCommands {
   }
 
   void cmdZRem(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::ZSet, v)) return;
     if (v == nullptr) return c.out.integer(0);
     int64_t count = 0;
@@ -92,7 +92,7 @@ class RedisZSetCommands : public RedisSetCommands {
     c.out.integer(count);
   }
 
-  void writeScore(Context& c, RedisValue* v, const RedisString& member) {
+  void writeScore(Context& c, StoredValue* v, const StoredString& member) {
     int pos = v == nullptr ? -1 : v->zset().find(member);
     if (pos < 0) {
       c.out.nil();
@@ -102,26 +102,26 @@ class RedisZSetCommands : public RedisSetCommands {
   }
 
   void cmdZScore(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (find(c, c.a[1], RedisType::ZSet, v)) writeScore(c, v, c.a[2]);
   }
 
   void cmdZMScore(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::ZSet, v)) return;
     c.out.array(c.a.size() - 2);
     for (size_t j = 2; j < c.a.size(); j++) writeScore(c, v, c.a[j]);
   }
 
   void cmdZCard(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::ZSet, v)) return;
     c.out.integer(v == nullptr ? 0 : (int64_t)v->zset().size());
   }
 
   /// ZRANK, ZREVRANK
   void cmdZRank(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::ZSet, v)) return;
     int pos = v == nullptr ? -1 : v->zset().find(c.a[2]);
     if (pos < 0) return c.out.nil();
@@ -135,14 +135,14 @@ class RedisZSetCommands : public RedisSetCommands {
     bool minExclusive = false, maxExclusive = false;
 
     /// Provides the selected items: from (inclusive) - to (exclusive)
-    void select(const RedisZSet& zset, size_t& from, size_t& to) const {
+    void select(const StoredZSet& zset, size_t& from, size_t& to) const {
       from = zset.lowerBound(min, minExclusive);
       to = zset.lowerBound(max, !maxExclusive);
       if (to < from) to = from;
     }
   };
 
-  bool parseLimit(const RedisString& arg, double& value, bool& exclusive) {
+  bool parseLimit(const StoredString& arg, double& value, bool& exclusive) {
     exclusive = !arg.empty() && arg[0] == '(';
     if (exclusive && arg.size() == 1) {  // same as (0
       value = 0;
@@ -152,7 +152,7 @@ class RedisZSetCommands : public RedisSetCommands {
                                   arg.size() - (exclusive ? 1 : 0), value);
   }
 
-  bool parseRange(Context& c, const RedisString& min, const RedisString& max,
+  bool parseRange(Context& c, const StoredString& min, const StoredString& max,
                   ScoreRange& range) {
     if (parseLimit(min, range.min, range.minExclusive) &&
         parseLimit(max, range.max, range.maxExclusive)) {
@@ -165,7 +165,7 @@ class RedisZSetCommands : public RedisSetCommands {
   void cmdZCount(Context& c) {
     ScoreRange range;
     if (!parseRange(c, c.a[2], c.a[3], range)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::ZSet, v)) return;
     size_t from = 0, to = 0;
     if (v != nullptr) range.select(v->zset(), from, to);
@@ -211,10 +211,10 @@ class RedisZSetCommands : public RedisSetCommands {
     } else if (!argInt(c, c.a[2], start) || !argInt(c, c.a[3], stop)) {
       return;
     }
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::ZSet, v)) return;
     if (v == nullptr) return c.out.array(0);
-    const RedisZSet& zset = v->zset();
+    const StoredZSet& zset = v->zset();
     size_t from = 0, to = 0;
     if (byScore) {
       range.select(zset, from, to);
@@ -249,7 +249,7 @@ class RedisZSetCommands : public RedisSetCommands {
     } else if (!argInt(c, c.a[2], start) || !argInt(c, c.a[3], stop)) {
       return;
     }
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::ZSet, v)) return;
     size_t from = 0, to = 0;
     if (v != nullptr) {
@@ -272,10 +272,10 @@ class RedisZSetCommands : public RedisSetCommands {
     int64_t count = 1;
     if (c.a.size() > 3) return c.out.error(errors::kSyntax);
     if (c.a.size() == 3 && !argCount(c, c.a[2], count)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::ZSet, v)) return;
     if (v == nullptr || count == 0) return c.out.array(0);
-    RedisZSet& zset = v->zset();
+    StoredZSet& zset = v->zset();
     size_t size = zset.size();
     size_t n = count > (int64_t)size ? size : (size_t)count;
     c.out.array(n * 2);
@@ -294,7 +294,7 @@ class RedisZSetCommands : public RedisSetCommands {
   void cmdZScan(Context& c) {
     ScanOptions opt;
     if (!parseScan(c, 2, opt)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::ZSet, v)) return;
     size_t size = v == nullptr ? 0 : v->zset().size();
     size_t count = 0;
@@ -305,13 +305,13 @@ class RedisZSetCommands : public RedisSetCommands {
     c.out.bulk("0");
     c.out.array(count * 2);
     for (size_t j = 0; j < size; j++) {
-      const RedisZSet::Item& item = v->zset()[j];
+      const StoredZSet::Item& item = v->zset()[j];
       if (opt.isMatch(item.member)) writeItem(c, item, true);
     }
   }
 
  private:
-  static void writeItem(Context& c, const RedisZSet::Item& item,
+  static void writeItem(Context& c, const StoredZSet::Item& item,
                         bool withScore) {
     c.out.bulk(item.member);
     if (withScore) c.out.bulkDouble(item.score);
@@ -319,7 +319,7 @@ class RedisZSetCommands : public RedisSetCommands {
 
   /// Adds the score/member pairs starting from pos
   void zadd(Context& c, const ZAddOptions& opt, size_t pos) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::ZSet, v)) return;
     if (v == nullptr) {
       if (opt.xx) {

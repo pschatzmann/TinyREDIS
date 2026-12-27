@@ -1,5 +1,6 @@
 #pragma once
 #include <functional>
+#include <map>
 
 #include "RedisReply.h"
 #include "RespWriter.h"
@@ -130,6 +131,12 @@ class RedisClient {
   RedisReply info(const char* section = "default") { return command("INFO", section); }
   RedisReply dbSize() { return command("DBSIZE"); }
   bool flushDb() { return isOk(command("FLUSHDB")); }
+  /// Name of this connection: is shown by CLIENT LIST
+  bool setName(const RedisArg& name) { return isOk(command("CLIENT", "SETNAME", name)); }
+  /// Unix time of the server in seconds: 0 if it is not available
+  int64_t time() { return command("TIME")[0].toInt(); }
+  /// Writes all open changes to the storage of the server
+  bool save() { return isOk(command("SAVE")); }
 
   // --------------------------------------------------------------- Keys
   RedisReply del(const RedisArg& key) { return command("DEL", key); }
@@ -222,6 +229,10 @@ class RedisClient {
   }
 
  protected:
+  friend class RedisKey;
+  friend class RedisTransaction;
+  template <typename T>
+  friend class RedisTopic;
   Client& client;
   RespWriter writer;
   std::string host, user, password, errorText;
@@ -233,6 +244,9 @@ class RedisClient {
   bool isFlushed = true;
   int subscriptionCount = 0;
   MessageCallback callback;
+  std::map<std::string, MessageCallback> listeners;  // of RedisTopic
+  uint32_t lastSubscribe = 0;
+  bool isTransaction = false;  // a new connection would lose its state
   size_t budget = 0;  // max number of bytes for the current reply
   uint8_t input[REDIS_IO_BUFFER];
   size_t inputPos = 0;
@@ -241,7 +255,9 @@ class RedisClient {
   static bool isStatus(const RedisReply& reply, const char* text) {
     return reply.type() == RedisReply::Type::Status && reply.str() == text;
   }
-  static bool isOk(const RedisReply& reply) { return isStatus(reply, "OK"); }
+  static bool isOk(const RedisReply& reply) {
+    return isStatus(reply, "OK") || isStatus(reply, "QUEUED");
+  }
 
   RedisReply failure(const char* text) {
     errorText = text;
@@ -288,7 +304,7 @@ class RedisClient {
     if (port == 0) return fail("ERR not connected: call begin()");
     if (!isOpen || (pending == 0 && !client.connected())) {
       // the replies of the prior commands of the pipeline are lost
-      if (pending > 0) return fail("ERR connection closed");
+      if (pending > 0 || isTransaction) return fail("ERR connection closed");
       if (!connect()) return false;
     }
     writer.array(count);
@@ -416,7 +432,25 @@ class RedisClient {
     size_t size = reply.size();
     bool isPattern = size == 4 && reply[0].str() == "pmessage";
     if (!isPattern && !(size == 3 && reply[0].str() == "message")) return false;
-    if (callback) callback(reply[size - 2].str(), reply[size - 1].str());
+    auto it = isPattern ? listeners.end() : listeners.find(reply[1].str());
+    // a copy, because the function might change the subscriptions
+    MessageCallback receiver = it != listeners.end() ? it->second : callback;
+    if (receiver) receiver(reply[size - 2].str(), reply[size - 1].str());
+    return true;
+  }
+
+  /// Processes the messages of the topics: subscribes again (max once per
+  /// second) if the connection was lost
+  bool processListeners() {
+    if (doLoop() && subscriptionCount > 0) return true;
+    if (listeners.empty()) return isOpen;
+    if (lastSubscribe != 0 && (uint32_t)millis() - lastSubscribe < 1000) return false;
+    lastSubscribe = millis() | 1;
+    std::vector<std::string> channels;
+    for (auto& entry : listeners) channels.push_back(entry.first);
+    for (auto& channel : channels) {
+      if (!subscribe(channel)) return false;
+    }
     return true;
   }
 

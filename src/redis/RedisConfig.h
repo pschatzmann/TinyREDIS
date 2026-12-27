@@ -70,6 +70,11 @@
 #endif
 #endif
 
+/// Number of elements which the collections are reading or writing at once
+#ifndef REDIS_COLLECTION_PAGE
+#define REDIS_COLLECTION_PAGE 16
+#endif
+
 /// Size of the read and write buffers of each connection
 #ifndef REDIS_IO_BUFFER
 #define REDIS_IO_BUFFER (REDIS_DESKTOP ? 4096 : 256)

@@ -75,7 +75,7 @@ class RedisDatabase : public RedisZSetCommands {
     updateTime();
     if (now - lastSweep < 100) return;
     lastSweep = now;
-    auto it = keys.lower_bound(RedisKey(sweepPosition));
+    auto it = keys.lower_bound(StoredKey(sweepPosition));
     for (int j = 0; j < 20 && it != keys.end(); j++) {
       if (isExpired(it->second)) {
         keyChanged(it->first.name);
@@ -122,7 +122,7 @@ class RedisDatabase : public RedisZSetCommands {
     totalCommands++;
     RespWriter& out = session.out;
     const Command* cmd = findCommand(args[0]);
-    RedisString error;
+    StoredString error;
     if (isMemoryFull()) freeMemory();
     if (saveFailed && now - lastSaveAttempt >= kRetryTime) saveChanges();
     if (cmd == nullptr) {
@@ -173,7 +173,7 @@ class RedisDatabase : public RedisZSetCommands {
   }
 
   /// Sends the message to all subscribers and provides the number of receivers
-  int publish(const RedisString& channel, const RedisString& message) {
+  int publish(const StoredString& channel, const StoredString& message) {
     int result = 0;
     for (RedisSession* s = sessions; s != nullptr; s = s->next) {
       if (s->channels.count(channel) > 0) {
@@ -183,7 +183,7 @@ class RedisDatabase : public RedisZSetCommands {
         s->out.bulk(message);
         result++;
       }
-      for (const RedisString& pattern : s->patterns) {
+      for (const StoredString& pattern : s->patterns) {
         if (!RedisUtil::match(pattern, channel)) continue;
         s->out.array(4);
         s->out.bulk("pmessage");
@@ -233,7 +233,7 @@ class RedisDatabase : public RedisZSetCommands {
     int last = cmd.lastKey < 0 ? (int)args.size() + cmd.lastKey : cmd.lastKey;
     for (int j = cmd.firstKey; j <= last && j < (int)args.size();
          j += cmd.step) {
-      auto it = keys.find(RedisKey(args[(size_t)j]));
+      auto it = keys.find(StoredKey(args[(size_t)j]));
       if (it != keys.end()) func(it->first, it->second);
     }
   }
@@ -245,7 +245,7 @@ class RedisDatabase : public RedisZSetCommands {
     // SET only needs the current value with the GET option
     if (!(cmd.flags & KeyOnly) ||
         (cmd.handler == &RedisDatabase::cmdSet && c.a.size() > 3)) {
-      forEachKey(cmd, c.a, [&](const RedisKey& key, RedisValue& value) {
+      forEachKey(cmd, c.a, [&](const StoredKey& key, StoredValue& value) {
         if (ok && !isExpired(value) && !load(key, value)) ok = false;
       });
     }
@@ -255,7 +255,7 @@ class RedisDatabase : public RedisZSetCommands {
     // the arguments might be moved into the values, but not the keys
     (this->*(cmd.handler))(c);
     useCounter++;
-    forEachKey(cmd, c.a, [&](const RedisKey& key, RedisValue& value) {
+    forEachKey(cmd, c.a, [&](const StoredKey& key, StoredValue& value) {
       value.lastUsed = useCounter;
       if (!isCached && value.isLoaded() && unsaved.count(key.name) == 0) {
         value.unload();
@@ -424,7 +424,7 @@ class RedisDatabase : public RedisZSetCommands {
                           : count >= (size_t)-cmd.arity;
   }
 
-  static const Command* findCommand(const RedisString& name) {
+  static const Command* findCommand(const StoredString& name) {
     size_t count;
     const Command* table = commandTable(count);
     for (size_t j = 0; j < count; j++) {
@@ -441,7 +441,7 @@ class RedisDatabase : public RedisZSetCommands {
     } else if (c.session.subscriptions() > 0) {
       c.out.array(2);
       c.out.bulk("pong");
-      c.out.bulk(c.a.size() == 2 ? c.a[1] : RedisString());
+      c.out.bulk(c.a.size() == 2 ? c.a[1] : StoredString());
     } else if (c.a.size() == 2) {
       c.out.bulk(c.a[1]);
     } else {
@@ -451,7 +451,7 @@ class RedisDatabase : public RedisZSetCommands {
 
   void cmdEcho(Context& c) { c.out.bulk(c.a[1]); }
 
-  bool login(Context& c, const RedisString& user, const RedisString& pwd) {
+  bool login(Context& c, const StoredString& user, const StoredString& pwd) {
     // compare all characters, so that the time does not depend on the content
     uint8_t diff = pwd.size() == password.size() ? 0 : 1;
     for (size_t j = 0; j < pwd.size() && !password.empty(); j++) {
@@ -475,13 +475,13 @@ class RedisDatabase : public RedisZSetCommands {
           "default user. Are you sure your configuration is correct?");
     }
     bool hasUser = c.a.size() == 3;
-    if (login(c, hasUser ? c.a[1] : RedisString("default"), c.a.back())) {
+    if (login(c, hasUser ? c.a[1] : StoredString("default"), c.a.back())) {
       c.out.status("OK");
     }
   }
 
   void cmdHello(Context& c) {
-    RedisString name;
+    StoredString name;
     bool hasName = false;
     if (c.a.size() > 1) {
       int64_t version;
@@ -501,7 +501,7 @@ class RedisDatabase : public RedisZSetCommands {
         name = c.a[++j];
         hasName = true;
       } else {
-        RedisString error("ERR Syntax error in HELLO option '");
+        StoredString error("ERR Syntax error in HELLO option '");
         error += c.a[j];
         error += "'";
         return c.out.error(error);
@@ -549,7 +549,7 @@ class RedisDatabase : public RedisZSetCommands {
     c.out.status("RESET");
   }
 
-  void clientInfo(RedisSession& s, RedisString& result) {
+  void clientInfo(RedisSession& s, StoredString& result) {
     result += "id=";
     result += fromInt(s.id);
     result += " name=";
@@ -559,12 +559,12 @@ class RedisDatabase : public RedisZSetCommands {
     result += " psub=";
     result += fromInt((int64_t)s.patterns.size());
     result += " multi=";
-    result += s.multi ? fromInt((int64_t)s.queue.size()) : RedisString("-1");
+    result += s.multi ? fromInt((int64_t)s.queue.size()) : StoredString("-1");
     result += " resp=2\n";
   }
 
   void cmdClient(Context& c) {
-    const RedisString& sub = c.a[1];
+    const StoredString& sub = c.a[1];
     if (is(sub, "id") && c.a.size() == 2) {
       c.out.integer(c.session.id);
     } else if (is(sub, "getname") && c.a.size() == 2) {
@@ -581,11 +581,11 @@ class RedisDatabase : public RedisZSetCommands {
       c.session.name = c.a[2];
       c.out.status("OK");
     } else if (is(sub, "info") && c.a.size() == 2) {
-      RedisString text;
+      StoredString text;
       clientInfo(c.session, text);
       c.out.bulk(text);
     } else if (is(sub, "list") && c.a.size() == 2) {
-      RedisString text;
+      StoredString text;
       for (RedisSession* s = sessions; s != nullptr; s = s->next) {
         clientInfo(*s, text);
       }
@@ -653,7 +653,7 @@ class RedisDatabase : public RedisZSetCommands {
 
   void cmdConfig(Context& c) {
     if (is(c.a[1], "get") && c.a.size() >= 3) {
-      const std::pair<const char*, RedisString> parameters[] = {
+      const std::pair<const char*, StoredString> parameters[] = {
           {"appendonly", "no"},
           {"databases", "1"},
           {"maxclients", fromInt(REDIS_MAX_CLIENTS)},
@@ -669,8 +669,8 @@ class RedisDatabase : public RedisZSetCommands {
       for (size_t j = 0; j < count; j++) {
         selected[j] = false;
         for (size_t i = 2; i < c.a.size(); i++) {
-          RedisString pattern = lower(c.a[i].c_str());
-          if (RedisUtil::match(pattern, RedisString(parameters[j].first))) {
+          StoredString pattern = lower(c.a[i].c_str());
+          if (RedisUtil::match(pattern, StoredString(parameters[j].first))) {
             selected[j] = true;
           }
         }
@@ -696,7 +696,7 @@ class RedisDatabase : public RedisZSetCommands {
         }
         maxMemory = (size_t)value;
       } else {
-        RedisString error("ERR Unknown option or number of arguments for "
+        StoredString error("ERR Unknown option or number of arguments for "
                           "CONFIG SET - '");
         error += c.a[2];
         error += "'";
@@ -719,8 +719,8 @@ class RedisDatabase : public RedisZSetCommands {
       return c.out.error(errors::kSyntax);
     }
     for (RedisSession* s = sessions; s != nullptr; s = s->next) {
-      for (const RedisString& key : s->watched) {
-        if (keys.count(RedisKey(key)) > 0) s->watchChanged = true;
+      for (const StoredString& key : s->watched) {
+        if (keys.count(StoredKey(key)) > 0) s->watchChanged = true;
       }
     }
     if (storage != nullptr) {
@@ -745,8 +745,8 @@ class RedisDatabase : public RedisZSetCommands {
     c.out.status("OK");
   }
 
-  static void infoLine(RedisString& text, const char* name,
-                       const RedisString& value) {
+  static void infoLine(StoredString& text, const char* name,
+                       const StoredString& value) {
     text += name;
     text += ':';
     text += value;
@@ -754,7 +754,7 @@ class RedisDatabase : public RedisZSetCommands {
   }
 
   void cmdInfo(Context& c) {
-    RedisString text;
+    StoredString text;
     auto section = [&](const char* name) {
       bool active = c.a.size() == 1;
       for (size_t j = 1; j < c.a.size(); j++) {
@@ -806,7 +806,7 @@ class RedisDatabase : public RedisZSetCommands {
       for (auto& entry : keys) {
         if (entry.second.expires != 0) expires++;
       }
-      RedisString info("keys=");
+      StoredString info("keys=");
       info += fromInt((int64_t)keys.size());
       info += ",expires=";
       info += fromInt(expires);
@@ -843,8 +843,8 @@ class RedisDatabase : public RedisZSetCommands {
     RedisSession& s = c.session;
     if (!s.multi) return c.out.error("ERR EXEC without MULTI");
     // this marks the transaction as changed if a watched key has expired
-    RedisSet watched = s.watched;
-    for (const RedisString& key : watched) find(key);
+    StoredSet watched = s.watched;
+    for (const StoredString& key : watched) find(key);
     bool failed = s.multiFailed;
     bool changed = s.watchChanged;
     decltype(s.queue) queue;
@@ -883,7 +883,7 @@ class RedisDatabase : public RedisZSetCommands {
 
   void cmdPublish(Context& c) { c.out.integer(publish(c.a[1], c.a[2])); }
 
-  void subscriptionReply(Context& c, const char* kind, const RedisString* name) {
+  void subscriptionReply(Context& c, const char* kind, const StoredString* name) {
     c.out.array(3);
     c.out.bulk(kind);
     if (name == nullptr) {
@@ -896,7 +896,7 @@ class RedisDatabase : public RedisZSetCommands {
 
   void cmdSubscribe(Context& c) {
     bool isPattern = is(c.a[0], "psubscribe");
-    RedisSet& target = isPattern ? c.session.patterns : c.session.channels;
+    StoredSet& target = isPattern ? c.session.patterns : c.session.channels;
     for (size_t j = 1; j < c.a.size(); j++) {
       target.insert(c.a[j]);
       subscriptionReply(c, isPattern ? "psubscribe" : "subscribe", &c.a[j]);
@@ -906,7 +906,7 @@ class RedisDatabase : public RedisZSetCommands {
   void cmdUnsubscribe(Context& c) {
     bool isPattern = is(c.a[0], "punsubscribe");
     const char* kind = isPattern ? "punsubscribe" : "unsubscribe";
-    RedisSet& target = isPattern ? c.session.patterns : c.session.channels;
+    StoredSet& target = isPattern ? c.session.patterns : c.session.channels;
     if (c.a.size() > 1) {
       for (size_t j = 1; j < c.a.size(); j++) {
         target.erase(c.a[j]);
@@ -916,7 +916,7 @@ class RedisDatabase : public RedisZSetCommands {
       subscriptionReply(c, kind, nullptr);
     } else {
       while (!target.empty()) {
-        RedisString name = *target.begin();
+        StoredString name = *target.begin();
         target.erase(target.begin());
         subscriptionReply(c, kind, &name);
       }
@@ -925,9 +925,9 @@ class RedisDatabase : public RedisZSetCommands {
 
   void cmdPubSub(Context& c) {
     if (is(c.a[1], "channels") && c.a.size() <= 3) {
-      RedisSet result;
+      StoredSet result;
       for (RedisSession* s = sessions; s != nullptr; s = s->next) {
-        for (const RedisString& channel : s->channels) {
+        for (const StoredString& channel : s->channels) {
           if (c.a.size() == 2 || RedisUtil::match(c.a[2], channel)) {
             result.insert(channel);
           }
@@ -945,7 +945,7 @@ class RedisDatabase : public RedisZSetCommands {
         c.out.integer(count);
       }
     } else if (is(c.a[1], "numpat") && c.a.size() == 2) {
-      RedisSet result;
+      StoredSet result;
       for (RedisSession* s = sessions; s != nullptr; s = s->next) {
         result.insert(s->patterns.begin(), s->patterns.end());
       }

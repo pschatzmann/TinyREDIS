@@ -7,13 +7,13 @@ namespace tinyredis {
 class RedisHashCommands : public RedisStringCommands {
  protected:
   /// Provides the field or nullptr
-  static RedisString* findField(RedisValue* v, const RedisString& field) {
+  static StoredString* findField(StoredValue* v, const StoredString& field) {
     if (v == nullptr) return nullptr;
     auto it = v->hash().find(field);
     return it == v->hash().end() ? nullptr : &it->second;
   }
 
-  static void writeField(Context& c, const RedisString* value) {
+  static void writeField(Context& c, const StoredString* value) {
     if (value == nullptr) {
       c.out.nil();
     } else {
@@ -27,7 +27,7 @@ class RedisHashCommands : public RedisStringCommands {
     if (c.a.size() % 2 != 0) {
       return c.out.error(wrongArgs(isHmset ? "hmset" : "hset"));
     }
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Hash, v)) return;
     if (v == nullptr) v = &create(c.a[1], RedisType::Hash);
     size_t before = v->hash().size();
@@ -43,7 +43,7 @@ class RedisHashCommands : public RedisStringCommands {
   }
 
   void cmdHSetNx(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Hash, v)) return;
     if (findField(v, c.a[2]) != nullptr) return c.out.integer(0);
     if (v == nullptr) v = &create(c.a[1], RedisType::Hash);
@@ -53,13 +53,13 @@ class RedisHashCommands : public RedisStringCommands {
   }
 
   void cmdHGet(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Hash, v)) return;
     writeField(c, findField(v, c.a[2]));
   }
 
   void cmdHMGet(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Hash, v)) return;
     c.out.array(c.a.size() - 2);
     for (size_t j = 2; j < c.a.size(); j++) {
@@ -71,7 +71,7 @@ class RedisHashCommands : public RedisStringCommands {
   void cmdHGetAll(Context& c) {
     bool withKeys = !is(c.a[0], "hvals");
     bool withValues = !is(c.a[0], "hkeys");
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Hash, v)) return;
     if (v == nullptr) return c.out.array(0);
     c.out.array(v->hash().size() * (withKeys && withValues ? 2 : 1));
@@ -82,7 +82,7 @@ class RedisHashCommands : public RedisStringCommands {
   }
 
   void cmdHDel(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Hash, v)) return;
     if (v == nullptr) return c.out.integer(0);
     int64_t count = 0;
@@ -94,30 +94,30 @@ class RedisHashCommands : public RedisStringCommands {
   }
 
   void cmdHExists(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Hash, v)) return;
     c.out.integer(findField(v, c.a[2]) != nullptr ? 1 : 0);
   }
 
   void cmdHLen(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Hash, v)) return;
     c.out.integer(v == nullptr ? 0 : (int64_t)v->hash().size());
   }
 
   void cmdHStrLen(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Hash, v)) return;
-    RedisString* value = findField(v, c.a[2]);
+    StoredString* value = findField(v, c.a[2]);
     c.out.integer(value == nullptr ? 0 : (int64_t)value->size());
   }
 
   void cmdHIncrBy(Context& c) {
     int64_t delta, value = 0;
     if (!argInt(c, c.a[3], delta)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Hash, v)) return;
-    RedisString* field = findField(v, c.a[2]);
+    StoredString* field = findField(v, c.a[2]);
     if (field != nullptr &&
         !argInt(c, *field, value, "ERR hash value is not an integer")) {
       return;
@@ -135,9 +135,9 @@ class RedisHashCommands : public RedisStringCommands {
     double delta, value = 0;
     if (!argDouble(c, c.a[3], delta)) return;
     if (isinf(delta)) return c.out.error("ERR value is NaN or Infinity");
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Hash, v)) return;
-    RedisString* field = findField(v, c.a[2]);
+    StoredString* field = findField(v, c.a[2]);
     if (field != nullptr &&
         !argDouble(c, *field, value, "ERR hash value is not a float")) {
       return;
@@ -145,7 +145,7 @@ class RedisHashCommands : public RedisStringCommands {
     value += delta;
     if (isnan(value) || isinf(value)) return c.out.error(errors::kNaN);
     if (v == nullptr) v = &create(c.a[1], RedisType::Hash);
-    RedisString& result = v->hash()[c.a[2]];
+    StoredString& result = v->hash()[c.a[2]];
     result = fromDouble(value);
     keyChanged(c.a[1]);
     c.out.bulk(result);
@@ -155,7 +155,7 @@ class RedisHashCommands : public RedisStringCommands {
   void cmdHScan(Context& c) {
     ScanOptions opt;
     if (!parseScan(c, 2, opt)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Hash, v)) return;
     size_t count = 0;
     if (v != nullptr) {

@@ -53,6 +53,7 @@ void setup() {
   run("storage", runStorageTests);
   run("server", runServerTests);
   run("network", runNetworkTests);
+  run("collections", runCollectionTests);
   Serial.println("=== end of tests");
 }
 

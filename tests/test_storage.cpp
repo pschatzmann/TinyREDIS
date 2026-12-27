@@ -259,7 +259,7 @@ TEST_CASE(damaged_files) {
 
 TEST_CASE(hash_collisions) {
   // both names have the same FNV-1a hash
-  CHECK(RedisKey::hashOf("costarring") == RedisKey::hashOf("liquid"));
+  CHECK(StoredKey::hashOf("costarring") == StoredKey::hashOf("liquid"));
   Fixture f;
   f.run("SET costarring 1");
   f.run("SET liquid 2");

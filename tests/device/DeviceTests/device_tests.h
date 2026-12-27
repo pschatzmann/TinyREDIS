@@ -7,11 +7,13 @@
 #include <WiFi.h>
 #include <stdio.h>
 
+#include <algorithm>
 #include <atomic>
 #include <deque>
 #include <functional>
 #include <map>
 #include <memory>
+#include <numeric>
 #include <set>
 #include <string>
 #include <thread>
@@ -20,6 +22,7 @@
 // the desktop is executing 200000 random commands
 #define TEST_FUZZ_COUNT 20000
 
+#include "RedisCollections.h"
 #include "TinyREDIS.h"
 
 int runUtilTests();
@@ -27,3 +30,4 @@ int runDatabaseTests();
 int runStorageTests();
 int runServerTests();
 int runNetworkTests();
+int runCollectionTests();

@@ -6,11 +6,11 @@ namespace tinyredis {
 /// List commands
 class RedisListCommands : public RedisHashCommands {
  protected:
-  static bool isLeft(const RedisString& cmd) {
+  static bool isLeft(const StoredString& cmd) {
     return cmd[0] == 'l' || cmd[0] == 'L';
   }
 
-  static void push(RedisList& list, bool left, RedisString& value) {
+  static void push(StoredList& list, bool left, StoredString& value) {
     if (left) {
       list.push_front(std::move(value));
     } else {
@@ -18,8 +18,8 @@ class RedisListCommands : public RedisHashCommands {
     }
   }
 
-  static RedisString pop(RedisList& list, bool left) {
-    RedisString result = std::move(left ? list.front() : list.back());
+  static StoredString pop(StoredList& list, bool left) {
+    StoredString result = std::move(left ? list.front() : list.back());
     if (left) {
       list.pop_front();
     } else {
@@ -29,7 +29,7 @@ class RedisListCommands : public RedisHashCommands {
   }
 
   /// Iterator for a valid index: starts from the closer end
-  static RedisList::iterator at(RedisList& list, size_t index) {
+  static StoredList::iterator at(StoredList& list, size_t index) {
     if (index <= list.size() / 2) {
       return std::next(list.begin(), (long)index);
     }
@@ -47,7 +47,7 @@ class RedisListCommands : public RedisHashCommands {
   /// LPUSH, RPUSH, LPUSHX, RPUSHX
   void cmdPush(Context& c) {
     bool onlyExisting = c.a[0].size() == 6;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::List, v)) return;
     if (v == nullptr) {
       if (onlyExisting) return c.out.integer(0);
@@ -68,7 +68,7 @@ class RedisListCommands : public RedisHashCommands {
       return c.out.error(wrongArgs(isLeft(c.a[0]) ? "lpop" : "rpop"));
     }
     if (hasCount && !argCount(c, c.a[2], count)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::List, v)) return;
     if (v == nullptr) {
       if (hasCount) {
@@ -88,7 +88,7 @@ class RedisListCommands : public RedisHashCommands {
   }
 
   void cmdLLen(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::List, v)) return;
     c.out.integer(v == nullptr ? 0 : (int64_t)v->list().size());
   }
@@ -96,7 +96,7 @@ class RedisListCommands : public RedisHashCommands {
   void cmdLRange(Context& c) {
     int64_t start, stop;
     if (!argInt(c, c.a[2], start) || !argInt(c, c.a[3], stop)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::List, v)) return;
     size_t from, to;
     if (v == nullptr || !toRange(start, stop, v->list().size(), from, to)) {
@@ -110,7 +110,7 @@ class RedisListCommands : public RedisHashCommands {
   void cmdLIndex(Context& c) {
     int64_t index;
     size_t pos;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::List, v)) return;
     if (v == nullptr) return c.out.nil();
     if (!argInt(c, c.a[2], index)) return;
@@ -121,7 +121,7 @@ class RedisListCommands : public RedisHashCommands {
   void cmdLSet(Context& c) {
     int64_t index;
     size_t pos;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::List, v)) return;
     if (v == nullptr) return c.out.error(errors::kNoKey);
     if (!argInt(c, c.a[2], index)) return;
@@ -136,10 +136,10 @@ class RedisListCommands : public RedisHashCommands {
   void cmdLRem(Context& c) {
     int64_t limit;
     if (!argInt(c, c.a[2], limit)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::List, v)) return;
     if (v == nullptr) return c.out.integer(0);
-    RedisList& list = v->list();
+    StoredList& list = v->list();
     int64_t removed = 0;
     if (limit >= 0) {
       for (auto it = list.begin();
@@ -169,10 +169,10 @@ class RedisListCommands : public RedisHashCommands {
   void cmdLTrim(Context& c) {
     int64_t start, stop;
     if (!argInt(c, c.a[2], start) || !argInt(c, c.a[3], stop)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::List, v)) return;
     if (v != nullptr) {
-      RedisList& list = v->list();
+      StoredList& list = v->list();
       size_t from, to;
       if (toRange(start, stop, list.size(), from, to)) {
         list.erase(at(list, to), list.end());
@@ -188,10 +188,10 @@ class RedisListCommands : public RedisHashCommands {
   void cmdLInsert(Context& c) {
     bool after = is(c.a[2], "after");
     if (!after && !is(c.a[2], "before")) return c.out.error(errors::kSyntax);
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::List, v)) return;
     if (v == nullptr) return c.out.integer(0);
-    RedisList& list = v->list();
+    StoredList& list = v->list();
     for (auto it = list.begin(); it != list.end(); ++it) {
       if (*it != c.a[3]) continue;
       if (after) ++it;
@@ -213,12 +213,12 @@ class RedisListCommands : public RedisHashCommands {
         return c.out.error(errors::kSyntax);
       }
     }
-    RedisValue *source, *target;
+    StoredValue *source, *target;
     if (!find(c, c.a[1], RedisType::List, source)) return;
     if (source == nullptr) return c.out.nil();
     if (!find(c, c.a[2], RedisType::List, target)) return;
     if (target == nullptr) target = &create(c.a[2], RedisType::List);
-    RedisString value = pop(source->list(), fromLeft);
+    StoredString value = pop(source->list(), fromLeft);
     c.out.bulk(value);
     push(target->list(), toLeft, value);
     keyChanged(c.a[2]);

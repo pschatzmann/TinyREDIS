@@ -44,7 +44,7 @@ class RedisConnection {
         db.execute(session, parser.args());
         parser.reset();
       } else if (result == RespRequestParser::Result::Error) {
-        RedisString error("ERR Protocol error: ");
+        StoredString error("ERR Protocol error: ");
         error += parser.error();
         writer.error(error);
         session.close = true;

@@ -15,35 +15,35 @@
 namespace tinyredis {
 
 /// Binary save string
-using RedisString =
+using StoredString =
     std::basic_string<char, std::char_traits<char>, RedisAllocator<char>>;
 /// Command with its arguments
-using RedisArgs = std::vector<RedisString, RedisAllocator<RedisString>>;
-using RedisList = std::list<RedisString, RedisAllocator<RedisString>>;
-using RedisHash =
-    std::map<RedisString, RedisString, std::less<RedisString>,
-             RedisAllocator<std::pair<const RedisString, RedisString>>>;
-using RedisSet = std::set<RedisString, std::less<RedisString>,
-                          RedisAllocator<RedisString>>;
+using RedisArgs = std::vector<StoredString, RedisAllocator<StoredString>>;
+using StoredList = std::list<StoredString, RedisAllocator<StoredString>>;
+using StoredHash =
+    std::map<StoredString, StoredString, std::less<StoredString>,
+             RedisAllocator<std::pair<const StoredString, StoredString>>>;
+using StoredSet = std::set<StoredString, std::less<StoredString>,
+                          RedisAllocator<StoredString>>;
 
 /**
  * @brief Sorted set: a vector which is sorted by score and member. This needs
  * much less memory than the skiplist + hashtable of the official server; the
  * lookup of a member is linear.
  */
-class RedisZSet {
+class StoredZSet {
  public:
   /// Member with its score
   struct Item {
     double score;
-    RedisString member;
+    StoredString member;
   };
 
   size_t size() const { return items.size(); }
   const Item& operator[](size_t idx) const { return items[idx]; }
 
   /// Provides the index of the member or -1
-  int find(const RedisString& member) const {
+  int find(const StoredString& member) const {
     for (size_t j = 0; j < items.size(); j++) {
       if (items[j].member == member) return (int)j;
     }
@@ -51,7 +51,7 @@ class RedisZSet {
   }
 
   /// Adds a member which must not exist yet
-  void insert(double score, const RedisString& member) {
+  void insert(double score, const StoredString& member) {
     size_t lo = 0, hi = items.size();
     while (lo < hi) {
       size_t mid = (lo + hi) / 2;
@@ -92,41 +92,41 @@ class RedisZSet {
 enum class RedisType : uint8_t { None, String, List, Hash, Set, ZSet };
 
 /// Value of a key with its (optional) expiration time
-class RedisValue {
+class StoredValue {
  public:
-  RedisValue() = default;
-  explicit RedisValue(RedisType t) : type_(t) {
+  StoredValue() = default;
+  explicit StoredValue(RedisType t) : type_(t) {
     switch (t) {
-      case RedisType::String: ptr = create<RedisString>(); break;
-      case RedisType::List: ptr = create<RedisList>(); break;
-      case RedisType::Hash: ptr = create<RedisHash>(); break;
-      case RedisType::Set: ptr = create<RedisSet>(); break;
-      case RedisType::ZSet: ptr = create<RedisZSet>(); break;
+      case RedisType::String: ptr = create<StoredString>(); break;
+      case RedisType::List: ptr = create<StoredList>(); break;
+      case RedisType::Hash: ptr = create<StoredHash>(); break;
+      case RedisType::Set: ptr = create<StoredSet>(); break;
+      case RedisType::ZSet: ptr = create<StoredZSet>(); break;
       case RedisType::None: break;
     }
   }
-  RedisValue(RedisValue&& other) { swap(other); }
-  RedisValue& operator=(RedisValue&& other) {
+  StoredValue(StoredValue&& other) { swap(other); }
+  StoredValue& operator=(StoredValue&& other) {
     swap(other);
     return *this;
   }
-  RedisValue(const RedisValue&) = delete;
-  RedisValue& operator=(const RedisValue&) = delete;
-  ~RedisValue() {
+  StoredValue(const StoredValue&) = delete;
+  StoredValue& operator=(const StoredValue&) = delete;
+  ~StoredValue() {
     if (ptr == nullptr) return;
     switch (type_) {
-      case RedisType::String: destroy<RedisString>(); break;
-      case RedisType::List: destroy<RedisList>(); break;
-      case RedisType::Hash: destroy<RedisHash>(); break;
-      case RedisType::Set: destroy<RedisSet>(); break;
-      case RedisType::ZSet: destroy<RedisZSet>(); break;
+      case RedisType::String: destroy<StoredString>(); break;
+      case RedisType::List: destroy<StoredList>(); break;
+      case RedisType::Hash: destroy<StoredHash>(); break;
+      case RedisType::Set: destroy<StoredSet>(); break;
+      case RedisType::ZSet: destroy<StoredZSet>(); break;
       case RedisType::None: break;
     }
   }
 
   /// Value which is only available in the storage
-  static RedisValue unloaded(RedisType type) {
-    RedisValue result;
+  static StoredValue unloaded(RedisType type) {
+    StoredValue result;
     result.type_ = type;
     return result;
   }
@@ -135,20 +135,20 @@ class RedisValue {
 
   /// Releases the memory of a value which is available in the storage
   void unload() {
-    RedisValue tmp;
+    StoredValue tmp;
     std::swap(tmp.ptr, ptr);
     tmp.type_ = type_;
   }
 
   /// Takes over the content of another value with the same type
-  void setContent(RedisValue& other) { std::swap(ptr, other.ptr); }
+  void setContent(StoredValue& other) { std::swap(ptr, other.ptr); }
 
   RedisType type() const { return type_; }
-  RedisString& str() { return *static_cast<RedisString*>(ptr); }
-  RedisList& list() { return *static_cast<RedisList*>(ptr); }
-  RedisHash& hash() { return *static_cast<RedisHash*>(ptr); }
-  RedisSet& set() { return *static_cast<RedisSet*>(ptr); }
-  RedisZSet& zset() { return *static_cast<RedisZSet*>(ptr); }
+  StoredString& str() { return *static_cast<StoredString*>(ptr); }
+  StoredList& list() { return *static_cast<StoredList*>(ptr); }
+  StoredHash& hash() { return *static_cast<StoredHash*>(ptr); }
+  StoredSet& set() { return *static_cast<StoredSet*>(ptr); }
+  StoredZSet& zset() { return *static_cast<StoredZSet*>(ptr); }
 
   /// Collections without any entries must be removed from the database
   bool isEmptyCollection() {
@@ -163,8 +163,8 @@ class RedisValue {
   }
 
   /// Provides a deep copy
-  RedisValue clone() {
-    RedisValue result(type_);
+  StoredValue clone() {
+    StoredValue result(type_);
     result.expires = expires;
     switch (type_) {
       case RedisType::String: result.str() = str(); break;
@@ -192,7 +192,7 @@ class RedisValue {
   RedisType type_ = RedisType::None;
   void* ptr = nullptr;
 
-  void swap(RedisValue& other) {
+  void swap(StoredValue& other) {
     std::swap(expires, other.expires);
     std::swap(type_, other.type_);
     std::swap(ptr, other.ptr);
@@ -211,28 +211,28 @@ class RedisValue {
 
 /// Key with its hash. The keys are sorted by hash, so that the hash can be used
 /// as cursor by SCAN: it stays valid when keys are added or deleted
-struct RedisKey {
-  explicit RedisKey(const RedisString& key) : hash(hashOf(key)), name(key) {}
+struct StoredKey {
+  explicit StoredKey(const StoredString& key) : hash(hashOf(key)), name(key) {}
   /// Smallest possible key for the indicated hash
-  explicit RedisKey(uint32_t h) : hash(h) {}
+  explicit StoredKey(uint32_t h) : hash(h) {}
 
-  bool operator<(const RedisKey& other) const {
+  bool operator<(const StoredKey& other) const {
     return hash != other.hash ? hash < other.hash : name < other.name;
   }
 
   /// FNV-1a: 0 is not used because it marks the start and end of a SCAN
-  static uint32_t hashOf(const RedisString& key) {
+  static uint32_t hashOf(const StoredString& key) {
     uint32_t h = 2166136261u;
     for (char c : key) h = (h ^ (uint8_t)c) * 16777619u;
     return h == 0 ? 1 : h;
   }
 
   uint32_t hash;
-  RedisString name;
+  StoredString name;
 };
 
 using RedisKeyspace =
-    std::map<RedisKey, RedisValue, std::less<RedisKey>,
-             RedisAllocator<std::pair<const RedisKey, RedisValue>>>;
+    std::map<StoredKey, StoredValue, std::less<StoredKey>,
+             RedisAllocator<std::pair<const StoredKey, StoredValue>>>;
 
 }  // namespace tinyredis

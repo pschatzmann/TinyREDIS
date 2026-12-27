@@ -63,7 +63,7 @@ class RespRequestParser {
   /// Prepares the parser for the next command
   void reset() {
     RedisArgs().swap(args_);
-    RedisString().swap(line);
+    StoredString().swap(line);
     state = State::Start;
     total = 0;
   }
@@ -72,7 +72,7 @@ class RespRequestParser {
   enum class State { Start, BulkSize, Data, DataEnd };
   State state = State::Start;
   RedisArgs args_;
-  RedisString line;
+  StoredString line;
   size_t expected = 0;
   size_t bulkLen = 0;
   size_t total = 0;
@@ -140,7 +140,7 @@ class RespRequestParser {
       if (pos >= len) return true;
       if (args_.size() >= (size_t)REDIS_MAX_ARGS) return false;
       args_.emplace_back();
-      RedisString& arg = args_.back();
+      StoredString& arg = args_.back();
       char quote = 0;
       while (true) {
         if (pos >= len) {

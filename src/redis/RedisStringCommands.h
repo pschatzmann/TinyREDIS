@@ -6,16 +6,16 @@ namespace tinyredis {
 /// String commands
 class RedisStringCommands : public RedisKeyCommands {
  protected:
-  void setString(const RedisString& key, RedisString& value,
+  void setString(const StoredString& key, StoredString& value,
                  uint64_t expires = 0) {
-    RedisValue& v = create(key, RedisType::String);
+    StoredValue& v = create(key, RedisType::String);
     v.str() = std::move(value);
     v.expires = expires;
     keyChanged(key);
   }
 
   /// Replies with the string or nil
-  void writeString(Context& c, RedisValue* v) {
+  void writeString(Context& c, StoredValue* v) {
     if (v == nullptr) {
       c.out.nil();
     } else {
@@ -24,13 +24,13 @@ class RedisStringCommands : public RedisKeyCommands {
   }
 
   void cmdGet(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (find(c, c.a[1], RedisType::String, v)) writeString(c, v);
   }
 
   /// Processes the options EX, PX, EXAT, PXAT.
   /// @return false if this is a different option
-  bool isExpireOption(const RedisString& option, int& unit, bool& absolute) {
+  bool isExpireOption(const StoredString& option, int& unit, bool& absolute) {
     bool ex = is(option, "ex"), exat = is(option, "exat");
     bool px = is(option, "px"), pxat = is(option, "pxat");
     if (!ex && !exat && !px && !pxat) return false;
@@ -40,7 +40,7 @@ class RedisStringCommands : public RedisKeyCommands {
   }
 
   /// Converts the expiration of SET, SETEX, GETEX: it must be > 0
-  bool parseExpires(Context& c, const RedisString& arg, int unit,
+  bool parseExpires(Context& c, const StoredString& arg, int unit,
                     bool absolute, int64_t& expires) {
     int64_t value;
     if (!argInt(c, arg, value)) return false;
@@ -55,7 +55,7 @@ class RedisStringCommands : public RedisKeyCommands {
     bool nx = false, xx = false, get = false, keepTtl = false;
     bool absolute = false;
     int unit = 0;
-    const RedisString* expireArg = nullptr;
+    const StoredString* expireArg = nullptr;
     for (size_t j = 3; j < c.a.size(); j++) {
       if (is(c.a[j], "nx") && !xx) {
         nx = true;
@@ -77,7 +77,7 @@ class RedisStringCommands : public RedisKeyCommands {
         !parseExpires(c, *expireArg, unit, absolute, expires)) {
       return;
     }
-    RedisValue* v = find(c.a[1]);
+    StoredValue* v = find(c.a[1]);
     if (get) {
       if (v != nullptr && v->type() != RedisType::String) {
         return c.out.error(errors::kWrongType);
@@ -113,14 +113,14 @@ class RedisStringCommands : public RedisKeyCommands {
   }
 
   void cmdGetSet(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::String, v)) return;
     writeString(c, v);
     setString(c.a[1], c.a[2]);
   }
 
   void cmdGetDel(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::String, v)) return;
     writeString(c, v);
     if (v != nullptr) remove(c.a[1]);
@@ -135,7 +135,7 @@ class RedisStringCommands : public RedisKeyCommands {
     if (c.a.size() > 2 && !persist && !hasExpire) {
       return c.out.error(errors::kSyntax);
     }
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::String, v)) return;
     if (v == nullptr) return c.out.nil();
     int64_t expires = 0;
@@ -152,7 +152,7 @@ class RedisStringCommands : public RedisKeyCommands {
   void cmdMGet(Context& c) {
     c.out.array(c.a.size() - 1);
     for (size_t j = 1; j < c.a.size(); j++) {
-      RedisValue* v = find(c.a[j]);
+      StoredValue* v = find(c.a[j]);
       if (v != nullptr && v->type() != RedisType::String) v = nullptr;
       writeString(c, v);
     }
@@ -176,7 +176,7 @@ class RedisStringCommands : public RedisKeyCommands {
   }
 
   void cmdAppend(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::String, v)) return;
     if (v == nullptr) v = &create(c.a[1], RedisType::String);
     if (v->str().size() + c.a[2].size() > (size_t)REDIS_MAX_BULK) {
@@ -188,7 +188,7 @@ class RedisStringCommands : public RedisKeyCommands {
   }
 
   void cmdStrLen(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::String, v)) return;
     c.out.integer(v == nullptr ? 0 : (int64_t)v->str().size());
   }
@@ -203,7 +203,7 @@ class RedisStringCommands : public RedisKeyCommands {
       }
       delta = -delta;
     }
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::String, v)) return;
     if (v != nullptr && !argInt(c, v->str(), value)) return;
     if (addOverflows(value, delta)) {
@@ -217,7 +217,7 @@ class RedisStringCommands : public RedisKeyCommands {
 
   void cmdIncrByFloat(Context& c) {
     double value = 0, delta;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::String, v)) return;
     if (v != nullptr && !argDouble(c, v->str(), value)) return;
     if (!argDouble(c, c.a[2], delta)) return;
@@ -229,10 +229,10 @@ class RedisStringCommands : public RedisKeyCommands {
     c.out.bulk(v->str());
   }
 
-  static RedisString fromDouble(double value) {
+  static StoredString fromDouble(double value) {
     char tmp[RedisUtil::kPlainSize];
     size_t len = RedisUtil::formatDouble(value, tmp, true);
-    return RedisString(tmp, len);
+    return StoredString(tmp, len);
   }
 
   /// Converts a range with negative indexes to from (inclusive) - to
@@ -253,7 +253,7 @@ class RedisStringCommands : public RedisKeyCommands {
   void cmdGetRange(Context& c) {
     int64_t start, stop;
     if (!argInt(c, c.a[2], start) || !argInt(c, c.a[3], stop)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::String, v)) return;
     size_t from = 0, to = 0;
     if (v == nullptr || !toByteRange(start, stop, v->str().size(), from, to)) {
@@ -266,9 +266,9 @@ class RedisStringCommands : public RedisKeyCommands {
     int64_t offset;
     if (!argInt(c, c.a[2], offset)) return;
     if (offset < 0) return c.out.error("ERR offset is out of range");
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::String, v)) return;
-    const RedisString& data = c.a[3];
+    const StoredString& data = c.a[3];
     if (data.empty()) {
       return c.out.integer(v == nullptr ? 0 : (int64_t)v->str().size());
     }
@@ -276,7 +276,7 @@ class RedisStringCommands : public RedisKeyCommands {
       return c.out.error(errors::kTooBig);
     }
     if (v == nullptr) v = &create(c.a[1], RedisType::String);
-    RedisString& str = v->str();
+    StoredString& str = v->str();
     size_t end = (size_t)offset + data.size();
     if (str.size() < end) str.resize(end, 0);
     str.replace((size_t)offset, data.size(), data);
@@ -296,7 +296,7 @@ class RedisStringCommands : public RedisKeyCommands {
   void cmdGetBit(Context& c) {
     int64_t offset;
     if (!parseBitOffset(c, offset)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::String, v)) return;
     size_t pos = (size_t)(offset / 8);
     if (v == nullptr || pos >= v->str().size()) return c.out.integer(0);
@@ -309,10 +309,10 @@ class RedisStringCommands : public RedisKeyCommands {
     if (!toInt(c.a[3], bit) || bit < 0 || bit > 1) {
       return c.out.error("ERR bit is not an integer or out of range");
     }
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::String, v)) return;
     if (v == nullptr) v = &create(c.a[1], RedisType::String);
-    RedisString& str = v->str();
+    StoredString& str = v->str();
     size_t pos = (size_t)(offset / 8);
     if (str.size() <= pos) str.resize(pos + 1, 0);
     uint8_t mask = (uint8_t)(1 << (7 - offset % 8));
@@ -338,10 +338,10 @@ class RedisStringCommands : public RedisKeyCommands {
         }
       }
     }
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::String, v)) return;
     if (v == nullptr) return c.out.integer(0);
-    const RedisString& str = v->str();
+    const StoredString& str = v->str();
     size_t from, to;
     if (!toByteRange(start, stop, str.size() * (isBit ? 8 : 1), from, to)) {
       return c.out.integer(0);

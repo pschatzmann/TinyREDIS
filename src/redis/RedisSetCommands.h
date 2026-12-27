@@ -6,12 +6,12 @@ namespace tinyredis {
 /// Set commands
 class RedisSetCommands : public RedisListCommands {
  protected:
-  static bool contains(RedisValue* v, const RedisString& member) {
+  static bool contains(StoredValue* v, const StoredString& member) {
     return v != nullptr && v->set().count(member) > 0;
   }
 
   void cmdSAdd(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Set, v)) return;
     if (v == nullptr) v = &create(c.a[1], RedisType::Set);
     size_t before = v->set().size();
@@ -24,7 +24,7 @@ class RedisSetCommands : public RedisListCommands {
   }
 
   void cmdSRem(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Set, v)) return;
     if (v == nullptr) return c.out.integer(0);
     int64_t count = 0;
@@ -36,13 +36,13 @@ class RedisSetCommands : public RedisListCommands {
   }
 
   void cmdSIsMember(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Set, v)) return;
     c.out.integer(contains(v, c.a[2]) ? 1 : 0);
   }
 
   void cmdSMIsMember(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Set, v)) return;
     c.out.array(c.a.size() - 2);
     for (size_t j = 2; j < c.a.size(); j++) {
@@ -51,19 +51,19 @@ class RedisSetCommands : public RedisListCommands {
   }
 
   void cmdSMembers(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Set, v)) return;
     if (v == nullptr) return c.out.array(0);
     writeAll(c, v->set());
   }
 
   void cmdSCard(Context& c) {
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Set, v)) return;
     c.out.integer(v == nullptr ? 0 : (int64_t)v->set().size());
   }
 
-  static RedisSet::iterator randomMember(RedisSet& set) {
+  static StoredSet::iterator randomMember(StoredSet& set) {
     return std::next(set.begin(), (long)randomNumber(set.size()));
   }
 
@@ -72,7 +72,7 @@ class RedisSetCommands : public RedisListCommands {
     bool hasCount = c.a.size() == 3;
     if (c.a.size() > 3) return c.out.error(errors::kSyntax);
     if (hasCount && !argCount(c, c.a[2], count)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Set, v)) return;
     if (v == nullptr) {
       if (hasCount) {
@@ -82,7 +82,7 @@ class RedisSetCommands : public RedisListCommands {
       }
       return;
     }
-    RedisSet& set = v->set();
+    StoredSet& set = v->set();
     if (count > (int64_t)set.size()) count = (int64_t)set.size();
     if (hasCount) c.out.array((size_t)count);
     if (count == 0) return;
@@ -103,7 +103,7 @@ class RedisSetCommands : public RedisListCommands {
     if (count < -(int64_t)(REDIS_MAX_BULK)) {
       return c.out.error("ERR value is out of range");
     }
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Set, v)) return;
     if (v == nullptr) {
       if (hasCount) {
@@ -113,7 +113,7 @@ class RedisSetCommands : public RedisListCommands {
       }
       return;
     }
-    RedisSet& set = v->set();
+    StoredSet& set = v->set();
     if (!hasCount) return c.out.bulk(*randomMember(set));
     if (count < 0) {
       c.out.array((size_t)-count);
@@ -133,7 +133,7 @@ class RedisSetCommands : public RedisListCommands {
   }
 
   void cmdSMove(Context& c) {
-    RedisValue *source, *target;
+    StoredValue *source, *target;
     if (!find(c, c.a[1], RedisType::Set, source)) return;
     if (source == nullptr) return c.out.integer(0);
     if (!find(c, c.a[2], RedisType::Set, target)) return;
@@ -154,11 +154,11 @@ class RedisSetCommands : public RedisListCommands {
     bool store = c.a[0].size() > 6;
     size_t first = store ? 2 : 1;
     // check the types first, because the errors must have no side effects
-    RedisValue* v;
+    StoredValue* v;
     for (size_t j = first; j < c.a.size(); j++) {
       if (!find(c, c.a[j], RedisType::Set, v)) return;
     }
-    RedisSet result;
+    StoredSet result;
     for (size_t j = first; j < c.a.size(); j++) {
       v = find(c.a[j]);
       if (j == first || op == 'u') {
@@ -187,11 +187,11 @@ class RedisSetCommands : public RedisListCommands {
   void cmdSScan(Context& c) {
     ScanOptions opt;
     if (!parseScan(c, 2, opt)) return;
-    RedisValue* v;
+    StoredValue* v;
     if (!find(c, c.a[1], RedisType::Set, v)) return;
     size_t count = 0;
     if (v != nullptr) {
-      for (const RedisString& member : v->set()) {
+      for (const StoredString& member : v->set()) {
         if (opt.isMatch(member)) count++;
       }
     }
@@ -199,7 +199,7 @@ class RedisSetCommands : public RedisListCommands {
     c.out.bulk("0");
     c.out.array(count);
     if (v == nullptr) return;
-    for (const RedisString& member : v->set()) {
+    for (const StoredString& member : v->set()) {
       if (opt.isMatch(member)) c.out.bulk(member);
     }
   }

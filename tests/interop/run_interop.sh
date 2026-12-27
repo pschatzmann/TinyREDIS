@@ -32,6 +32,10 @@ echo "--- same replies with the data in files"
 python3 "$DIR/compare.py" $OFFICIAL $((TINY + 1)) "$COUNT" || rc=1
 echo "--- RedisClient with the official server"
 REDIS_TEST_PORT=$OFFICIAL "$BIN/redis-interop-client" || rc=1
+echo "--- collections with the official server"
+REDIS_TEST_PORT=$OFFICIAL "$BIN/redis-interop-collections" || rc=1
+echo "--- collections with TinyREDIS"
+REDIS_TEST_PORT=$TINY "$BIN/redis-interop-collections" || rc=1
 echo "--- redis-cli with TinyREDIS"
 cli redis-cli -p $TINY flushall > /dev/null
 [ "$(cli redis-cli -p $TINY set hello world)" = "OK" ] || { echo "FAIL set"; rc=1; }
