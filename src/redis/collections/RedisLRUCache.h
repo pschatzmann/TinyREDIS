@@ -207,7 +207,9 @@ class RedisLRUCache : public RedisKey {
   }
 
   /// Watches the values and determines the entries which must be removed
-  /// @param isNew there are no values yet
+  /// @param id key which will be written
+  /// @param oldest result: keys to remove
+  /// @param isNew result: there are no values yet
   bool findOldest(const std::string& id, std::vector<std::string>& oldest, bool& isNew) {
     long from = (long)maxSize - 1;
     if (!client.send("WATCH", name) || !client.send("HEXISTS", name, id) ||
