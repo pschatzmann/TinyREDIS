@@ -1,7 +1,7 @@
 var searchData=
 [
   ['map_0',['map',['../classtinyredis_1_1RedisMap_1_1Reference.html#a392344f410ba443ca71701560ebe5b40',1,'tinyredis::RedisMap::Reference']]],
-  ['mapped_5ftype_1',['mapped_type',['../classtinyredis_1_1RedisMap.html#a5c9d46cc06e33cd18150c8ba29b815e8',1,'tinyredis::RedisMap']]],
+  ['mapped_5ftype_1',['mapped_type',['../classtinyredis_1_1RedisLRUCache.html#aedfaa1ed998d7870e9346f9efe691d98',1,'tinyredis::RedisLRUCache::mapped_type'],['../classtinyredis_1_1RedisMap.html#a5c9d46cc06e33cd18150c8ba29b815e8',1,'tinyredis::RedisMap::mapped_type']]],
   ['mark_2',['mark',['../classtinyredis_1_1RespWriter.html#afa0014ab967b18aee0e536d645b1f676',1,'tinyredis::RespWriter']]],
   ['markflushes_3',['markFlushes',['../classtinyredis_1_1RespWriter.html#a8b2745327b711b97c4c81b1bd54687eb',1,'tinyredis::RespWriter']]],
   ['markposition_4',['markPosition',['../classtinyredis_1_1RespWriter.html#a1b5301be8117715267368b47cf49d448',1,'tinyredis::RespWriter']]],
@@ -12,7 +12,7 @@ var searchData=
   ['maxexclusive_9',['maxExclusive',['../structtinyredis_1_1RedisZSetCommands_1_1ScoreRange.html#ac619c53cbb2620795dea3158804e1ba1',1,'tinyredis::RedisZSetCommands::ScoreRange']]],
   ['maxline_10',['maxLine',['../classtinyredis_1_1RespRequestParser.html#aecb74da5de639713cf7b3dc42ba2cb00',1,'tinyredis::RespRequestParser']]],
   ['maxmemory_11',['maxMemory',['../classtinyredis_1_1RedisStore.html#a6b703801533eac3ea3421cf263a2c466',1,'tinyredis::RedisStore']]],
-  ['maxsize_12',['maxSize',['../classtinyredis_1_1RedisRingBuffer.html#a8847fbabe7a620459cc72adb35a64fde',1,'tinyredis::RedisRingBuffer']]],
+  ['maxsize_12',['maxsize',['../classtinyredis_1_1RedisLRUCache.html#a78e7ca48e75b9ae617ad5484223e7bcb',1,'tinyredis::RedisLRUCache::maxSize'],['../classtinyredis_1_1RedisRingBuffer.html#a8847fbabe7a620459cc72adb35a64fde',1,'tinyredis::RedisRingBuffer::maxSize']]],
   ['member_13',['member',['../structtinyredis_1_1StoredZSet_1_1Item.html#a0f1fcb62b0ef7de28b3900b1e2b2c2a3',1,'tinyredis::StoredZSet::Item']]],
   ['messagecallback_14',['MessageCallback',['../classtinyredis_1_1RedisClient.html#ac3761add3003529d4a8664e5a8e3d15c',1,'tinyredis::RedisClient']]],
   ['millisoverflows_15',['millisOverflows',['../classtinyredis_1_1RedisStore.html#a735d3b3ec198ef75f394a7662fb89d13',1,'tinyredis::RedisStore']]],

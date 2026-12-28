@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['data_0',['data',['../classtinyredis_1_1RedisArg.html#ad12d4b26f20dbd591da48dab3d204e72',1,'tinyredis::RedisArg::data()'],['../classtinyredis_1_1RespRequestParser.html#ab7c4b574acb2ddb78630b4755d68bf49af6068daa29dbb05a7ead1e3b5a48bbee',1,'tinyredis::RespRequestParser::Data'],['../structtinyredis_1_1RedisLocalConnection_1_1Output.html#ab68070b6b8bd16c2844d26186f665dec',1,'tinyredis::RedisLocalConnection::Output::data']]],
+  ['data_0',['data',['../structtinyredis_1_1RedisLocalConnection_1_1Output.html#ab68070b6b8bd16c2844d26186f665dec',1,'tinyredis::RedisLocalConnection::Output::data'],['../classtinyredis_1_1RedisArg.html#ad12d4b26f20dbd591da48dab3d204e72',1,'tinyredis::RedisArg::data()'],['../classtinyredis_1_1RespRequestParser.html#ab7c4b574acb2ddb78630b4755d68bf49af6068daa29dbb05a7ead1e3b5a48bbee',1,'tinyredis::RespRequestParser::Data']]],
   ['database_1',['database',['../classtinyredis_1_1RedisServer.html#ac4c4839c9905cd3b1ef1eb61d51f384b',1,'tinyredis::RedisServer']]],
   ['dataend_2',['DataEnd',['../classtinyredis_1_1RespRequestParser.html#ab7c4b574acb2ddb78630b4755d68bf49a6891531d1ec9133d55c9194bb09485f4',1,'tinyredis::RespRequestParser']]],
   ['db_3',['db',['../classtinyredis_1_1RedisConnection.html#a443c4f34418573b6a36fb2f59be7d3ee',1,'tinyredis::RedisConnection::db'],['../classtinyredis_1_1RedisServer.html#ae20ddf4247e2b444e1a61402df5187f4',1,'tinyredis::RedisServer::db']]],
