@@ -17,6 +17,7 @@ RedisSet	KEYWORD1
 RedisSortedSet	KEYWORD1
 RedisPriorityQueue	KEYWORD1
 RedisKeys	KEYWORD1
+RedisLRUCache	KEYWORD1
 RedisTopic	KEYWORD1
 RedisTransaction	KEYWORD1
 begin	KEYWORD2

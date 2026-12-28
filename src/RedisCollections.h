@@ -6,6 +6,7 @@
 #include "redis/collections/RedisDeque.h"
 #include "redis/collections/RedisKey.h"
 #include "redis/collections/RedisKeys.h"
+#include "redis/collections/RedisLRUCache.h"
 #include "redis/collections/RedisMap.h"
 #include "redis/collections/RedisPriorityQueue.h"
 #include "redis/collections/RedisQueue.h"

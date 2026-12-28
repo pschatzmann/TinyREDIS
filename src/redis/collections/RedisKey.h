@@ -117,6 +117,8 @@ class RedisKey {
 
   /// The commands are collected and do not provide any values
   bool isTransaction() const { return client.isTransaction; }
+  /// Prevents a new connection, because it would not know the open transaction
+  void setTransaction(bool active) { client.isTransaction = active; }
 
   /// Pipelining is not possible if the sketch is using it already
   bool isPipelineAvailable() const {

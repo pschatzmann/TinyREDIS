@@ -805,6 +805,120 @@ TEST_CASE(conflicts) {
   CHECK(s == "xabc");
 }
 
+template <typename Cache>
+static std::string content(const Cache& cache) {
+  std::string result;
+  for (auto& entry : cache) {
+    result += std::string(entry.first.c_str()) + "=" + std::to_string(entry.second) + ";";
+  }
+  return result;
+}
+
+TEST_CASE(lru_cache) {
+  Fixture f;
+  RedisLRUCache<String, int> cache(f.redis, "c", 3), same(f.other, "c", 3);
+  int value = -1;
+  CHECK(cache.capacity() == 3 && cache.empty() && !cache.full());
+  CHECK(!cache.get("a", value) && value == -1 && cache.get("a") == 0);
+  CHECK(cache.erase("a") == 0 && content(cache) == "");
+  CHECK(cache.put("a", 1) && cache.put("b", 2) && cache.put("c", 3));
+  CHECK(cache.full());
+  CHECK_STR(content(cache), "c=3;b=2;a=1;");
+  // using an entry protects it from being removed
+  CHECK(same.get("a", value) && value == 1);
+  CHECK_STR(content(cache), "a=1;c=3;b=2;");
+  CHECK(cache.put("d", 4));
+  CHECK_STR(content(cache), "d=4;a=1;c=3;");
+  CHECK(!cache.contains("b") && cache.contains("c") && cache.size() == 3);
+  // these do not change the order
+  CHECK(cache.peek("c", value) && value == 3 && !cache.peek("b", value));
+  CHECK_STR(content(cache), "d=4;a=1;c=3;");
+  // replacing a value does not remove anything: last, middle and first
+  CHECK(cache.put("c", 30) && cache.put("d", 40) && cache.put("d", 41));
+  CHECK_STR(content(cache), "d=41;c=30;a=1;");
+  CHECK(same.erase("c") == 1 && same.erase("c") == 0);
+  CHECK_STR(content(cache), "d=41;a=1;");
+  CHECK(cache.put("e", 5) && cache.size() == 3);
+  // a miss has no impact on the following commands
+  CHECK(!cache.get("x", value) && f.redis.llen("c:lru").toInt() == 3);
+  CHECK(cache.expire(100) && cache.ttl() > 90 && f.redis.ttl("c:lru").toInt() > 90);
+  CHECK(cache.put("e", 6) && cache.ttl() > 90);
+  CHECK(cache.persist() && cache.ttl() == -1 && f.redis.ttl("c:lru").toInt() == -1);
+  CHECK(cache.rename("c2") && !same.exists() && !f.redis.exists("c:lru"));
+  CHECK_STR(content(cache), "e=6;d=41;a=1;");
+  // the values have expired before the order
+  CHECK(f.redis.del("c2").toInt() == 1);
+  CHECK(cache.put("n", 1) && f.redis.llen("c2:lru").toInt() == 1);
+  CHECK(cache.clear() && !cache.exists() && !f.redis.exists("c2:lru"));
+}
+
+TEST_CASE(lru_cache_sizes) {
+  Fixture f;
+  RedisLRUCache<int, std::string> one(f.redis, "one", 0);
+  CHECK(one.capacity() == 1);
+  CHECK(one.put(1, "a") && one.put(1, "b") && one.put(2, "c"));
+  CHECK(one.size() == 1 && one.get(2) == "c" && !one.contains(1));
+  // compare with a simple implementation
+  RedisLRUCache<int, int> cache(f.redis, "big", 40);
+  std::vector<int> expected;
+  auto use = [&](int key) {
+    auto it = std::find(expected.begin(), expected.end(), key);
+    bool isFound = it != expected.end();
+    if (isFound) expected.erase(it);
+    return isFound;
+  };
+  uint32_t seed = 1;
+  for (int j = 0; j < 400; j++) {
+    seed = seed * 1103515245 + 12345;
+    int key = (seed >> 16) % 60, value = 0;
+    if (cache.get(key, value)) {
+      CHECK(value == key * 2 && use(key));
+    } else {
+      CHECK(!use(key));
+      CHECK(cache.put(key, key * 2));
+      if (expected.size() == 40) expected.pop_back();
+    }
+    expected.insert(expected.begin(), key);
+  }
+  std::vector<int> actual;
+  for (auto& entry : cache) actual.push_back(entry.first);
+  CHECK(actual == expected && cache.size() == 40);
+  // a smaller capacity removes the surplus entries step by step
+  RedisLRUCache<int, int> small(f.redis, "big", 5);
+  for (int j = 0; j < 4; j++) CHECK(small.put(100, j));
+  CHECK(small.size() == 5 && f.redis.llen("big:lru").toInt() == 5);
+  CHECK(small.begin()->first == 100);
+}
+
+TEST_CASE(lru_cache_errors) {
+  Fixture f;
+  RedisLRUCache<String, int> cache(f.redis, "c", 2);
+  int value = 5;
+  CHECK(cache.put("a", 1));
+  {
+    RedisTransaction tx(f.redis);
+    CHECK(tx.begin());
+    CHECK(!cache.put("b", 2) && !cache.get("a", value) && value == 5);
+    CHECK_STR(cache.lastError(), "ERR this is not possible in a transaction");
+    cache.erase("a");
+    CHECK(cache.clear());
+    CHECK(tx.commit());
+  }
+  CHECK(!cache.exists() && !f.redis.exists("c:lru"));
+  CHECK(f.redis.set("c", "text"));
+  CHECK(!cache.put("a", 1) && !cache.get("a", value) && cache.size() == 0);
+  CHECK(!f.redis.exists("c:lru"));
+  CHECK(f.redis.del("c").toInt() == 1);
+  CHECK(f.redis.hset("c", "a", "text").toInt() == 1);
+  CHECK(!cache.get("a", value));
+  CHECK_STR(cache.lastError(), "ERR the value can not be converted");
+  // no WATCH is left: the change of the other client is no conflict
+  CHECK(f.other.hset("c", "z", 1).toInt() == 1);
+  CHECK(f.redis.command("MULTI").str() == "OK");
+  f.redis.command("PING");
+  CHECK(f.redis.command("EXEC").isArray());
+}
+
 int main() {
 #ifdef REDIS_TEST_NETWORK
   if (getenv("REDIS_TEST_PORT") == nullptr) {
